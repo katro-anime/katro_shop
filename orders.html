@@ -36,10 +36,42 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11
 .note{background:#fff8e8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
 .cancel-note{background:#f5eaff;color:#6b21a8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
 @media(max-width:480px){.detail-row{display:block}.detail-row strong{display:block;text-align:right;max-width:100%}}
+.site-cart-button{
+    position:fixed;
+    left:16px;
+    bottom:155px;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#00b7ff;
+    color:#00131c;
+    text-decoration:none;
+    padding:12px 17px;
+    border-radius:999px;
+    font-weight:bold;
+    box-shadow:0 5px 18px rgba(0,0,0,.28);
+}
+.site-cart-count{
+    background:#ef4444;
+    color:#fff;
+    border-radius:50%;
+    min-width:23px;
+    height:23px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 6px;
+    font-size:12px;
+}
 </style>
 </head>
 <body>
 <header><div class="logo">KATRO <span>SHOP</span></div><a class="home" href="account.html">حسابي ↩</a></header>
+<a class="site-cart-button" href="game.html?cart=1" aria-label="فتح سلة المشتريات">
+    🛒 السلة
+    <span class="site-cart-count" id="siteCartCount">0</span>
+</a>
 <main>
 <h1>📦 طلباتي</h1>
 <p class="subtitle">هنا تظهر جميع طلبات الشراء وطلبات شحن المحفظة في مكان واحد.</p>
@@ -135,6 +167,30 @@ function showDetails(i){
 }
 function closeDetails(){document.getElementById("detailsModal").classList.remove("show")}
 loadOrders();
+</script>
+<script>
+(function(){
+    function refreshKatroCartCount(){
+        let items=[];
+        try{
+            items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
+            if(!Array.isArray(items))items=[];
+        }catch(e){
+            items=[];
+        }
+
+        const count=items.reduce(
+            (sum,item)=>sum+(Number(item.quantity)||1),0
+        );
+
+        const badge=document.getElementById("siteCartCount");
+        if(badge)badge.textContent=String(count);
+    }
+
+    refreshKatroCartCount();
+    window.addEventListener("pageshow",refreshKatroCartCount);
+    window.addEventListener("storage",refreshKatroCartCount);
+})();
 </script>
 </body>
 </html>
