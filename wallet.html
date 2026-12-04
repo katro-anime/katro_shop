@@ -667,6 +667,36 @@ body{
 
 }
 
+/* KATRO CART */
+.site-cart-button{
+    position:fixed;
+    left:16px;
+    bottom:155px;
+    z-index:10000;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#00b7ff;
+    color:#00131c;
+    text-decoration:none;
+    padding:12px 17px;
+    border-radius:999px;
+    font-weight:bold;
+    box-shadow:0 5px 18px rgba(0,0,0,.28);
+}
+
+.site-cart-count{
+    background:#ef4444;
+    color:#fff;
+    border-radius:50%;
+    min-width:23px;
+    height:23px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 6px;
+    font-size:12px;
+}
 </style>
 
 </head>
@@ -905,7 +935,12 @@ body{
 <!-- =========================
      BOTTOM NAV
 ========================= -->
-
+<a class="site-cart-button"
+   href="game.html?cart=1"
+   aria-label="فتح سلة المشتريات">
+    🛒 السلة
+    <span class="site-cart-count" id="siteCartCount">0</span>
+</a>
 <nav class="bottom-nav">
 
 
@@ -1602,7 +1637,36 @@ initWallet();
 
 </script>
 
+<script>
+(function(){
+    function refreshKatroCartCount(){
+        let items = [];
 
+        try{
+            items = JSON.parse(
+                localStorage.getItem("katro_cart") || "[]"
+            );
+
+            if(!Array.isArray(items)) items = [];
+        }catch(e){
+            items = [];
+        }
+
+        const count = items.reduce((sum,item)=>{
+            return sum + (Number(item.quantity) || 1);
+        },0);
+
+        const badge = document.getElementById("siteCartCount");
+
+        if(badge) badge.textContent = String(count);
+    }
+
+    refreshKatroCartCount();
+
+    window.addEventListener("pageshow",refreshKatroCartCount);
+    window.addEventListener("storage",refreshKatroCartCount);
+})();
+</script>
 </body>
 
                 </html>
