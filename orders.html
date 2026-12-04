@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي | KATRO SHOP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f4f6fa;color:#172033}
+header{background:#080b12;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#00b7ff}
+a{color:#0875dc}
+.home{color:white;text-decoration:none;background:#172033;padding:10px;border-radius:10px}
+main{max-width:850px;margin:25px auto;padding:0 14px 50px}
+h1{font-size:27px}
+.subtitle{color:#778195;margin-bottom:22px}
+.orders{display:grid;gap:14px}
+.order,.notice,.empty,.loading,.error{background:white;border:1px solid #e5eaf1;border-radius:16px;padding:17px}
+.order-head,.order-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.order-head{margin-bottom:14px}
+.order-no{font-weight:bold;font-size:17px}
+.status{font-size:12px;font-weight:bold;padding:7px 11px;border-radius:20px;background:#eef2f7}
+.pending{background:#fff4d9;color:#9a6500}
+.processing{background:#e8f1ff;color:#1756a8}
+.completed{background:#e3f8eb;color:#14733b}
+.rejected{background:#ffe8e8;color:#b42318}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#778195;font-size:14px}
+.summary strong{display:block;color:#172033;margin-top:5px}
+.order-foot{margin-top:15px;padding-top:13px;border-top:1px solid #edf0f5}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
+.details-btn{background:#0d6efd;color:white}
+.refresh-btn{background:#eaf2ff;color:#1554a3}
+.modal{display:none;position:fixed;inset:0;background:#07101dcc;z-index:20;padding:15px;overflow:auto}
+.modal.show{display:flex;align-items:center;justify-content:center}
+.modal-box{background:white;width:100%;max-width:600px;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:#eee;font-size:20px}
+.detail-row{padding:12px 0;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:15px;line-height:1.7}
+.detail-row span{color:#758095}
+.detail-row strong{text-align:left;overflow-wrap:anywhere;max-width:65%}
+.note{background:#fff8e8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
+@media(max-width:480px){.detail-row{display:block}.detail-row strong{display:block;text-align:right;max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KATRO <span>SHOP</span></div>
+<a class="home" href="account.html">حسابي ↩</a>
+</header>
+
+<main>
+<h1>📦 طلباتي</h1>
+<p class="subtitle">تابع طلبات الشراء واضغط على أي طلب لمشاهدة تفاصيله.</p>
+<div style="text-align:left;margin-bottom:14px">
+<button class="refresh-btn" onclick="loadOrders()">تحديث الطلبات ↻</button>
+</div>
+<div id="orders" class="orders">
+<div class="loading">جاري تحميل طلباتك...</div>
+</div>
+</main>
+
+<div id="detailsModal" class="modal" onclick="if(event.target===this)closeDetails()">
+<div class="modal-box">
+<div class="modal-head">
+<h2>تفاصيل الطلب</h2>
+<button class="close" onclick="closeDetails()">×</button>
+</div>
+<div id="detailsContent"></div>
+</div>
+</div>
+
+<script>
+const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
+const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentOrders=[];
+
+function esc(v){
+return String(v??"—")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+}
+
+function statusInfo(s){
+const m={
+pending:["جديد","pending"],
+processing:["جارٍ التنفيذ","processing"],
+completed:["مكتمل","completed"],
+rejected:["مرفوض","rejected"]
+};
+return m[s]||[s||"غير محدد",""];
+}
+
+function dateText(v){
+if(!v)return "—";
+const d=new Date(v);
+return isNaN(d)?"—":d.toLocaleString("ar-EG");
+}
+
+async function loadOrders(){
+const box=document.getElementById("orders");
+box.innerHTML='<div class="loading">جاري تحميل طلباتك...</div>';
+
+const {data:{session},error:sessionError}=
+await supabaseClient.auth.getSession();
+
+if(sessionError||!session?.user){
+box.innerHTML='<div class="notice">يجب تسجيل الدخول أولاً.<br><br><a href="login.html">تسجيل الدخول</a></div>';
+return;
+}
+
+const {data,error}=await supabaseClient
+.from("orders")
+.select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,created_at")
+.eq("user_id",session.user.id)
+.order("created_at",{ascending:false});
+
+if(error){
+console.error(error);
+box.innerHTML='<div class="error">تعذر تحميل الطلبات. قد تحتاج إلى صلاحية قراءة طلبات المستخدم في Supabase (RLS).</div>';
+return;
+}
+
+currentOrders=data||[];
+
+if(!currentOrders.length){
+box.innerHTML='<div class="empty">لا توجد طلبات شراء في حسابك حتى الآن.</div>';
+return;
+}
+
+box.innerHTML="";
+
+currentOrders.forEach((o,i)=>{
+const [label,cls]=statusInfo(o.status);
+const card=document.createElement("article");
+card.className="order";
+
+card.innerHTML=
+'<div class="order-head">'+
+'<div class="order-no">طلب #'+esc(o.order_number||o.id)+'</div>'+
+'<span class="status '+cls+'">'+esc(label)+'</span>'+
+'</div>'+
+'<div class="summary">'+
+'<div>المنتج<strong>'+esc(o.product_name)+'</strong></div>'+
+'<div>الكمية<strong>'+esc(o.quantity)+'</strong></div>'+
+'<div>الإجمالي<strong>'+Number(o.total_price||0).toLocaleString("en-US")+' ج.س</strong></div>'+
+'<div>تاريخ الطلب<strong>'+esc(dateText(o.created_at))+'</strong></div>'+
+'</div>'+
+'<div class="order-foot">'+
+'<span style="color:#788397;font-size:13px">عرض تفاصيل الطلب</span>'+
+'<button class="details-btn" onclick="showDetails('+i+')">مشاهدة الطلب</button>'+
+'</div>';
+
+box.appendChild(card);
+});
+}
+
+function addRow(label,value){
+return '<div class="detail-row"><span>'+esc(label)+'</span><strong>'+esc(value||"—")+'</strong></div>';
+}
+
+function showDetails(i){
+const o=currentOrders[i];
+if(!o)return;
+
+const [label]=statusInfo(o.status);
+
+let html=
+addRow("رقم الطلب",o.order_number||o.id)+
+addRow("المنتج",o.product_name)+
+addRow("القسم",o.game_key)+
+addRow("حالة الطلب",label)+
+addRow("الكمية",o.quantity)+
+addRow("سعر الوحدة",Number(o.unit_price||0).toLocaleString("en-US")+" ج.س")+
+addRow("الإجمالي",Number(o.total_price||0).toLocaleString("en-US")+" ج.س")+
+addRow("رقم اللاعب / UID",o.player_id)+
+addRow("رقم التواصل",o.contact_phone)+
+addRow("تاريخ الطلب",dateText(o.created_at));
+
+const info=o.account_info||{};
+
+if(info.account_type)html+=addRow("نوع الحساب",info.account_type);
+if(info.username)html+=addRow("اسم المستخدم",info.username);
+if(info.email)html+=addRow("البريد الإلكتروني",info.email);
+if(info.phone)html+=addRow("هاتف الحساب",info.phone);
+if(info.other)html+=addRow("معلومات إضافية",info.other);
+
+if(o.admin_note){
+html+='<div class="note"><strong>ملاحظة المتجر:</strong><br>'+esc(o.admin_note)+'</div>';
+}
+
+document.getElementById("detailsContent").innerHTML=html;
+document.getElementById("detailsModal").classList.add("show");
+}
+
+function closeDetails(){
+document.getElementById("detailsModal").classList.remove("show");
+}
+
+loadOrders();
+</script>
+</body>
+</html>
