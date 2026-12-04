@@ -2272,11 +2272,12 @@ async function completePurchase(){
         }
 
 
-        cart = [];
+        // الاحتفاظ بعناصر شحن الهاتف في السلة
+cart = cart.filter(item => item.mobile_topup === true);
 
-        saveCart();
+saveCart();
 
-        updateCartUI();
+updateCartUI();
 
 
         await loadBalance();
@@ -2391,20 +2392,23 @@ async function init(){
 
     setGameTitle();
 
-
     if(checkMobileTopup()){
-
         return;
-
     }
-
 
     await checkUser();
 
-    await loadProducts();
+    if(gameKey){
+        await loadProducts();
+    }else{
+        document.getElementById("products").innerHTML="";
+    }
 
+    // فتح السلة تلقائياً عند استخدام رابط السلة
+    if(params.get("cart")==="1"){
+        openCart();
+    }
 }
-
 
 init();
 
