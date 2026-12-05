@@ -59,7 +59,7 @@ body{
 }
 .balance-title{font-size:16px;font-weight:bold;opacity:.95;margin-bottom:13px}
 .balance{
- font-size:34px;font-weight:bold;direction:rtl;
+ font-size:34px;font-weight:bold;direction:ltr;text-align:right;
  margin-bottom:14px;position:relative;z-index:1
 }
 .currency{
@@ -72,7 +72,7 @@ body{
  display:flex;align-items:center;justify-content:space-between;
  gap:10px;position:relative;z-index:1
 }
-.wallet-number{font-size:16px;word-break:break-word}
+.wallet-number{font-size:16px;word-break:break-word;direction:ltr;text-align:left}
 .copy-btn{
  border:0;border-radius:13px;background:#ffffff28;color:#fff;
  padding:11px 15px;font-size:16px;font-weight:bold;cursor:pointer
@@ -117,6 +117,50 @@ body{
  box-shadow:0 4px 15px #17385c08
 }
 .main-action span{font-size:25px}
+
+/* قسم التحويل */
+.transfer-section{
+ background:#fff;border:1px solid #e8eef6;
+ border-radius:22px;padding:20px 18px;margin:20px 0;
+ box-shadow:0 5px 20px #17385c08
+}
+.transfer-title{
+ font-size:21px;font-weight:bold;margin-bottom:7px
+}
+.transfer-description{
+ color:#8291a5;font-size:13px;line-height:1.8;margin-bottom:18px
+}
+.transfer-field{margin-bottom:15px}
+.transfer-field label{
+ display:block;font-size:14px;font-weight:bold;margin-bottom:8px
+}
+.transfer-field input{
+ width:100%;height:52px;border:1px solid #dce6f1;
+ border-radius:13px;padding:0 14px;
+ font-size:17px;background:#f9fbfe;color:#14243a;
+ outline:none;direction:ltr;text-align:left;
+ font-family:Arial,sans-serif
+}
+.transfer-field input:focus{
+ border-color:#168bff;box-shadow:0 0 0 3px #168bff15
+}
+.transfer-field input::placeholder{
+ color:#a0adbc;text-align:right;direction:rtl
+}
+.transfer-btn{
+ width:100%;height:54px;border:0;border-radius:14px;
+ background:linear-gradient(120deg,#168bff,#45baff);
+ color:#fff;font-size:17px;font-weight:bold;cursor:pointer;
+ box-shadow:0 6px 16px #168bff25
+}
+.transfer-btn:disabled{opacity:.6;cursor:not-allowed}
+.transfer-message{
+ display:none;margin-top:13px;padding:13px;
+ border-radius:12px;font-size:14px;line-height:1.7
+}
+.transfer-message.success{display:block;background:#e9f9f1;color:#087c50}
+.transfer-message.error{display:block;background:#fff1f2;color:#be123c}
+
 .section{
  background:#fff;border:1px solid #e8eef6;
  border-radius:22px;overflow:hidden;margin-top:18px;
@@ -134,10 +178,16 @@ body{
 .transaction:last-child{border-bottom:0}
 .transaction-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .transaction-description{font-size:15px;font-weight:bold;line-height:1.6}
-.transaction-amount{white-space:nowrap;font-size:16px;font-weight:bold}
+.transaction-amount{
+ white-space:nowrap;font-size:16px;font-weight:bold;
+ direction:ltr;text-align:left
+}
 .transaction-in{color:#0aa66a}
 .transaction-out{color:#e34c58}
-.transaction-date{color:#91a0b2;font-size:12px;margin-top:7px}
+.transaction-date{
+ color:#91a0b2;font-size:12px;margin-top:7px;
+ direction:ltr;text-align:right
+}
 .empty,.loading{padding:27px;text-align:center;color:#8998aa;line-height:1.8}
 .error-box{
  background:#fff1f2;color:#be123c;padding:16px;
@@ -172,7 +222,8 @@ body{
 .site-cart-count{
  background:#fff;color:#168bff;border-radius:50%;
  min-width:22px;height:22px;display:inline-flex;
- align-items:center;justify-content:center;padding:0 5px;font-size:12px
+ align-items:center;justify-content:center;padding:0 5px;font-size:12px;
+ direction:ltr
 }
 @media(max-width:500px){
  .container{padding:17px 13px 30px}
@@ -254,6 +305,46 @@ body{
   </a>
  </div>
 
+ <!-- التحويل بين المحافظ -->
+ <div class="transfer-section" id="transfer">
+  <div class="transfer-title">⇄ تحويل من محفظة إلى محفظة</div>
+  <p class="transfer-description">
+   أرسل الأموال إلى أي مستخدم عبر رقم محفظته. تأكد من رقم المستلم قبل تأكيد التحويل.
+  </p>
+
+  <div class="transfer-field">
+   <label for="recipientWallet">رقم محفظة المستلم</label>
+   <input
+    id="recipientWallet"
+    type="text"
+    inputmode="numeric"
+    dir="ltr"
+    placeholder="أدخل رقم المحفظة"
+    autocomplete="off"
+    oninput="this.value=toEnglishDigits(this.value)"
+   >
+  </div>
+
+  <div class="transfer-field">
+   <label for="transferAmount">المبلغ بالجنيه السوداني</label>
+   <input
+    id="transferAmount"
+    type="text"
+    inputmode="decimal"
+    dir="ltr"
+    placeholder="مثال: 1000"
+    autocomplete="off"
+    oninput="this.value=toEnglishDigits(this.value).replace(/[^0-9.]/g,'')"
+   >
+  </div>
+
+  <button class="transfer-btn" id="transferButton" onclick="sendTransfer()">
+   تأكيد التحويل
+  </button>
+
+  <div id="transferMessage" class="transfer-message"></div>
+ </div>
+
  <div class="section" id="transactions">
   <div class="section-header">
    <div class="section-title">آخر المعاملات</div>
@@ -300,6 +391,18 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
 let currentWalletNumber="";
 
+function toEnglishDigits(value){
+ return String(value??"").replace(/[٠-٩۰-۹]/g,function(digit){
+  return "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(digit)%10;
+ });
+}
+
+function formatNumber(value){
+ return Number(value||0).toLocaleString("en-US",{
+  maximumFractionDigits:2
+ });
+}
+
 function escapeHtml(value){
  return String(value??"")
  .replace(/&/g,"&amp;").replace(/</g,"&lt;")
@@ -314,18 +417,18 @@ async function initWallet(){
    window.location.href="login.html";
    return;
   }
+
   currentUser=data.user;
   await loadProfile();
   await loadBalance();
   await loadTransactions();
+
  }catch(error){
   console.error("Wallet Init Error:",error);
  }
 }
 
 async function loadProfile(){
- const userName=currentUser.user_metadata?.full_name||"مرحباً بك";
-
  const {data:profile,error}=await supabaseClient
   .from("profiles")
   .select("id,full_name,phone,wallet_number")
@@ -340,7 +443,7 @@ async function loadProfile(){
 
  if(profile?.wallet_number!==null&&profile?.wallet_number!==undefined
     &&String(profile.wallet_number).trim()!==""){
-  currentWalletNumber=String(profile.wallet_number);
+  currentWalletNumber=toEnglishDigits(String(profile.wallet_number));
   document.getElementById("walletNumber").textContent=
    "رقم الحساب: "+currentWalletNumber;
  }else{
@@ -364,7 +467,7 @@ async function loadBalance(){
  }
 
  const amount=data?.length?Number(data[0].balance||0):0;
- balanceElement.textContent=amount.toLocaleString("ar-EG")+" ج.س";
+ balanceElement.textContent=formatNumber(amount)+" ج.س";
 }
 
 async function loadTransactions(){
@@ -392,14 +495,16 @@ async function loadTransactions(){
 
  data.forEach(transaction=>{
   const amount=Number(transaction.amount||0);
-  const isIncoming=transaction.type==="transfer_in"||
-   transaction.type==="topup"||amount>0;
+  const isIncoming=
+   transaction.type==="transfer_in"||
+   transaction.type==="topup"||
+   transaction.type==="refund";
 
   const description=transaction.description||
    getTransactionName(transaction.type);
 
   const date=transaction.created_at?
-   new Date(transaction.created_at).toLocaleString("ar-EG"):"";
+   new Date(transaction.created_at).toLocaleString("en-GB"):"";
 
   const item=document.createElement("div");
   item.className="transaction";
@@ -408,7 +513,7 @@ async function loadTransactions(){
    <div class="transaction-top">
     <div class="transaction-description">${escapeHtml(description)}</div>
     <div class="transaction-amount ${isIncoming?"transaction-in":"transaction-out"}">
-     ${isIncoming?"+":"-"}${Math.abs(amount).toLocaleString("ar-EG")} ج.س
+     ${isIncoming?"+":"-"}${formatNumber(Math.abs(amount))} ج.س
     </div>
    </div>
    <div class="transaction-date">${escapeHtml(date)}</div>
@@ -429,17 +534,104 @@ function getTransactionName(type){
  return names[type]||"معاملة مالية";
 }
 
+async function sendTransfer(){
+ const recipientInput=document.getElementById("recipientWallet");
+ const amountInput=document.getElementById("transferAmount");
+ const button=document.getElementById("transferButton");
+ const message=document.getElementById("transferMessage");
+
+ const recipient=toEnglishDigits(recipientInput.value.trim());
+ const amountText=toEnglishDigits(amountInput.value.trim());
+ const amount=Number(amountText);
+
+ message.className="transfer-message";
+ message.textContent="";
+
+ if(!recipient){
+  showTransferMessage("أدخل رقم محفظة المستلم","error");
+  return;
+ }
+
+ if(!amountText||!Number.isFinite(amount)||amount<=0){
+  showTransferMessage("أدخل مبلغاً صحيحاً للتحويل","error");
+  return;
+ }
+
+ if(!/^\d+(\.\d{1,2})?$/.test(amountText)){
+  showTransferMessage("اكتب المبلغ بالأرقام الإنجليزية وبحد أقصى منزلتين عشريتين","error");
+  return;
+ }
+
+ if(currentWalletNumber&&recipient===currentWalletNumber){
+  showTransferMessage("لا يمكنك التحويل إلى محفظتك الخاصة","error");
+  return;
+ }
+
+ const confirmed=confirm(
+  "هل تريد تأكيد تحويل "+formatNumber(amount)+" ج.س إلى المحفظة رقم "+recipient+"؟"
+ );
+
+ if(!confirmed)return;
+
+ button.disabled=true;
+ button.textContent="جاري تنفيذ التحويل...";
+
+ try{
+  const {data,error}=await supabaseClient.rpc("transfer_wallet",{
+   p_recipient_wallet_number:recipient,
+   p_amount:amount
+  });
+
+  if(error){
+   console.error("Transfer Error:",error);
+   showTransferMessage(error.message||"تعذر تنفيذ التحويل","error");
+   return;
+  }
+
+  if(!data||data.success!==true){
+   showTransferMessage("لم يتم تأكيد نجاح التحويل","error");
+   return;
+  }
+
+  showTransferMessage(
+   "تم التحويل بنجاح. المبلغ: "+formatNumber(amount)+" ج.س",
+   "success"
+  );
+
+  recipientInput.value="";
+  amountInput.value="";
+
+  await loadBalance();
+  await loadTransactions();
+
+ }catch(error){
+  console.error("Transfer Exception:",error);
+  showTransferMessage("حدث خطأ أثناء التحويل. حاول مرة أخرى","error");
+ }finally{
+  button.disabled=false;
+  button.textContent="تأكيد التحويل";
+ }
+}
+
+function showTransferMessage(text,type){
+ const message=document.getElementById("transferMessage");
+ message.textContent=text;
+ message.className="transfer-message "+type;
+}
+
 async function copyWalletNumber(){
  if(!currentWalletNumber){
   alert("رقم المحفظة غير متوفر");
   return;
  }
+
  try{
   await navigator.clipboard.writeText(currentWalletNumber);
   alert("تم نسخ رقم المحفظة");
  }catch(error){
   const field=document.createElement("textarea");
   field.value=currentWalletNumber;
+  field.dir="ltr";
   document.body.appendChild(field);
   field.select();
   document.execCommand("copy");
@@ -465,6 +657,7 @@ initWallet();
   const badge=document.getElementById("siteCartCount");
   if(badge)badge.textContent=String(count);
  }
+
  refreshKatroCartCount();
  window.addEventListener("pageshow",refreshKatroCartCount);
  window.addEventListener("storage",refreshKatroCartCount);
