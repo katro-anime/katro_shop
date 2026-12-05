@@ -58,7 +58,7 @@ touch-action:pan-y
 .slider-track{
 display:flex;width:100%;height:100%;
 transition:transform .65s ease;
-direction:rtl
+direction:ltr
 }
 .slide{
 flex:0 0 100%;width:100%;height:100%;
@@ -427,12 +427,12 @@ const sliderDots = document.querySelectorAll(".slider-dot");
 const totalSlides = 2;
 
 function updateSlider(){
-sliderTrack.style.transform =
-"translateX(" + (-currentSlide * 100) + "%";
+  sliderTrack.style.transform =
+    "translateX(" + (-currentSlide * 100) + "%)";
 
-sliderDots.forEach((dot,index)=>{
-dot.classList.toggle("active",index === currentSlide);
-});
+  sliderDots.forEach((dot,index)=>{
+    dot.classList.toggle("active",index === currentSlide);
+  });
 }
 
 function goToSlide(index){
