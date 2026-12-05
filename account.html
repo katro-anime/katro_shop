@@ -5,78 +5,134 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>حسابي | KATRO SHOP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
 font-family:Tahoma,Arial,sans-serif;
-background:#f5f7fa;color:#222;min-height:100vh;padding-bottom:85px
+background:#f4f8fd;
+color:#172b45;
+min-height:100vh;
+padding-bottom:105px
 }
 
 /* HEADER */
 header{
-background:#080b12;color:white;height:82px;
-display:flex;align-items:center;justify-content:space-between;
-padding:0 22px;box-shadow:0 3px 15px rgba(0,0,0,.12)
+background:#fff;
+color:#172b45;
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
+border-bottom:1px solid #e6edf6;
+box-shadow:0 3px 15px rgba(20,50,80,.05)
 }
-.logo{font-size:27px;font-weight:bold}
-.logo span{color:#2563eb}
+.logo{font-size:25px;font-weight:bold;color:#168bff}
+.logo span{color:#55baff}
 .home-button{
-width:48px;height:48px;border-radius:50%;
-background:#111827;color:white;text-decoration:none;
-display:flex;align-items:center;justify-content:center;font-size:24px
+width:45px;height:45px;border-radius:15px;
+background:#eaf5ff;color:#168bff;
+text-decoration:none;display:flex;
+align-items:center;justify-content:center;font-size:24px
 }
 
 /* MAIN */
-main{max-width:700px;margin:auto;padding:25px 16px}
-.page-title{font-size:28px;font-weight:bold;margin-bottom:25px}
+main{max-width:650px;margin:auto;padding:23px 16px}
+.page-title{font-size:26px;font-weight:bold;margin-bottom:20px}
 
 /* USER CARD */
 .user-card{
-background:linear-gradient(135deg,#7c3aed,#ec4899,#ff6b35);
-color:white;border-radius:25px;padding:25px 20px;margin-bottom:22px;
-box-shadow:0 8px 25px rgba(124,58,237,.20)
+background:linear-gradient(125deg,#168bff,#48baff);
+color:white;border-radius:25px;padding:25px 20px;
+margin-bottom:22px;
+box-shadow:0 9px 25px rgba(22,139,255,.20);
+position:relative;overflow:hidden
 }
-.user-card-top{display:flex;align-items:center;gap:16px}
+.user-card:before{
+content:"";position:absolute;
+width:180px;height:180px;border:1px solid #ffffff45;
+border-radius:50%;top:-95px;left:-40px
+}
+.user-card-top{
+display:flex;align-items:center;gap:16px;
+position:relative;z-index:1
+}
 .avatar{
 width:75px;height:75px;border-radius:22px;
-background:rgba(255,255,255,.18);
+background:#ffffff28;border:1px solid #ffffff55;
 display:flex;align-items:center;justify-content:center;
 font-size:38px;flex-shrink:0
 }
 .user-info{min-width:0}
-.welcome{font-size:20px;font-weight:bold;margin-bottom:10px}
-.user-email{font-size:13px;opacity:.9;word-break:break-word}
+.welcome{font-size:19px;font-weight:bold;margin-bottom:10px}
+.user-email{font-size:13px;opacity:.95;word-break:break-word}
+
+/* USER DETAILS */
+.details-card{
+background:#fff;border:1px solid #e8eef6;
+border-radius:22px;padding:18px;margin-bottom:20px;
+box-shadow:0 5px 18px rgba(20,50,80,.04)
+}
+.detail-row{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;padding:11px 0;
+border-bottom:1px solid #edf1f6
+}
+.detail-row:last-child{border-bottom:0}
+.detail-label{font-size:14px;color:#8392a5}
+.detail-value{
+font-size:15px;font-weight:bold;color:#172b45;
+word-break:break-word;text-align:left
+}
+.wallet-number-value{color:#168bff;direction:ltr}
+
+/* SECTION */
+.section-heading{
+display:flex;align-items:center;
+justify-content:space-between;margin:25px 3px 15px
+}
+.section-heading h2{font-size:22px}
+.section-status{
+color:#0ba66b;background:#e8f9f1;
+border:1px solid #c9f0dc;padding:8px 13px;
+border-radius:30px;font-size:13px;font-weight:bold
+}
 
 /* ACCOUNT CARDS */
 .account-box{
-background:#fff;border-radius:25px;padding:14px;
-box-shadow:0 5px 20px rgba(0,0,0,.06)
+background:#fff;border:1px solid #e8eef6;
+border-radius:23px;padding:13px;
+box-shadow:0 5px 20px rgba(20,50,80,.05)
 }
 .account-item{
-width:100%;min-height:95px;display:flex;
+width:100%;min-height:85px;display:flex;
 align-items:center;justify-content:space-between;
-background:#fff;border:1px solid #edf0f4;
-border-radius:20px;margin-bottom:12px;
-text-decoration:none;color:#222;transition:.2s;overflow:hidden
+background:#fff;border:1px solid #edf1f6;
+border-radius:18px;margin-bottom:11px;
+text-decoration:none;color:#172b45;
+transition:.2s;overflow:hidden
 }
 .account-item:last-child{margin-bottom:0}
-.account-item:active{transform:scale(.98)}
-.account-right{display:flex;align-items:center;gap:18px}
+.account-item:active{transform:scale(.985)}
+.account-right{display:flex;align-items:center;gap:15px}
 .item-icon{
-width:65px;height:65px;margin-right:12px;border-radius:18px;
-display:flex;align-items:center;justify-content:center;
-color:white;font-size:28px
+width:58px;height:58px;margin-right:11px;
+border-radius:17px;display:flex;
+align-items:center;justify-content:center;
+font-size:26px;flex-shrink:0
 }
-.wallet-icon{background:linear-gradient(135deg,#ff8a00,#ff4d00)}
-.orders-icon{background:linear-gradient(135deg,#7c3aed,#4f46e5)}
-.settings-icon{background:linear-gradient(135deg,#ff7043,#ec4899)}
-.logout-icon{background:linear-gradient(135deg,#ef4444,#dc2626)}
-.item-text{font-size:18px;font-weight:bold}
-.item-arrow{font-size:28px;color:#9ca3af;margin-left:18px}
+.wallet-icon{background:#e8f4ff;color:#168bff}
+.orders-icon{background:#e9f9f2;color:#0ba66b}
+.settings-icon{background:#fff5e8;color:#ed9b25}
+.logout-icon{background:#fff0f1;color:#e34b58}
+.item-text{font-size:17px;font-weight:bold}
+.item-arrow{font-size:28px;color:#a2afbf;margin-left:15px}
 
 /* LOADING */
-.loading{text-align:center;padding:50px 20px;color:#777}
+.loading{text-align:center;padding:50px 20px;color:#8292a5}
 .error{
 background:#fff1f2;color:#be123c;padding:20px;
 border-radius:15px;text-align:center;line-height:1.8
@@ -84,87 +140,83 @@ border-radius:15px;text-align:center;line-height:1.8
 
 /* WHATSAPP */
 .whatsapp-float{
-position:fixed;left:22px;bottom:82px;width:62px;height:62px;
-border-radius:50%;background:#25D366;color:white;
+position:fixed;left:17px;bottom:95px;width:58px;height:58px;
+border-radius:50%;background:#25d366;color:white;
 display:flex;align-items:center;justify-content:center;
-text-decoration:none;z-index:9999;
-box-shadow:0 5px 20px rgba(0,0,0,.25);transition:.2s
+text-decoration:none;z-index:9997;
+box-shadow:0 5px 18px rgba(0,0,0,.16)
 }
-.whatsapp-float:hover{transform:scale(1.08)}
-.whatsapp-icon{width:36px;height:36px}
+.whatsapp-icon{width:35px;height:35px}
 
 /* CART BUTTON */
 .site-cart-button{
-position:fixed;left:16px;bottom:155px;z-index:10000;
+position:fixed;left:16px;bottom:175px;z-index:9996;
 display:flex;align-items:center;gap:8px;
-background:#00b7ff;color:#00131c;text-decoration:none;
-padding:12px 17px;border-radius:999px;font-weight:bold;
-box-shadow:0 5px 18px rgba(0,0,0,.28)
+background:#168bff;color:white;text-decoration:none;
+padding:11px 15px;border-radius:999px;font-weight:bold;
+box-shadow:0 5px 18px rgba(22,139,255,.30)
 }
 .site-cart-count{
-background:#ef4444;color:#fff;border-radius:50%;
+background:#fff;color:#168bff;border-radius:50%;
 min-width:23px;height:23px;display:inline-flex;
 align-items:center;justify-content:center;padding:0 6px;font-size:12px
 }
 
 /* BOTTOM NAV */
 .bottom-nav{
-position:fixed;bottom:0;right:0;left:0;height:72px;
-background:#0b0718;display:flex;justify-content:center;
-z-index:9000;box-shadow:0 -5px 20px rgba(0,0,0,.18)
+position:fixed;bottom:0;right:0;left:0;height:76px;
+background:#fff;display:flex;justify-content:center;
+z-index:9998;border-top:1px solid #e6edf6;
+box-shadow:0 -5px 20px rgba(20,50,80,.06)
 }
 .bottom-nav-inner{
 width:100%;max-width:650px;display:flex;
 align-items:center;justify-content:space-around
 }
 .nav-item{
-text-decoration:none;color:#aaa;display:flex;
+text-decoration:none;color:#8998aa;display:flex;
 flex-direction:column;align-items:center;gap:5px;
-font-size:11px;min-width:75px
+font-size:11px;min-width:65px;font-weight:bold
 }
-.nav-icon{font-size:24px}
-.nav-item.active{color:#a855f7;font-weight:bold}
-
-/* MOBILE */
-@media(max-width:600px){
-header{height:78px;padding:0 16px}
-.logo{font-size:24px}
-.home-button{width:45px;height:45px}
-main{padding:22px 15px 25px}
-.page-title{font-size:27px;margin-bottom:22px}
-.user-card{padding:22px 16px}
-.avatar{width:68px;height:68px;font-size:32px}
-.welcome{font-size:17px}
-.account-item{min-height:90px}
-.item-icon{width:58px;height:58px;font-size:25px}
-.item-text{font-size:17px}
-.whatsapp-float{left:18px;bottom:83px;width:58px;height:58px}
-}
+.nav-icon{font-size:23px}
+.nav-item.active{color:#168bff}
 
 /* LOGOUT MESSAGE */
 .logout-loading{
-position:fixed;inset:0;background:rgba(0,0,0,.65);
+position:fixed;inset:0;background:rgba(15,35,60,.45);
 display:none;align-items:center;justify-content:center;z-index:20000
 }
 .logout-box{
 background:white;width:85%;max-width:350px;
 border-radius:20px;padding:30px;text-align:center;
-box-shadow:0 10px 40px rgba(0,0,0,.3)
+box-shadow:0 10px 40px rgba(0,0,0,.15)
 }
-.logout-box h3{margin-bottom:10px}
-.logout-box p{color:#777}
+.logout-box h3{margin-bottom:10px;color:#172b45}
+.logout-box p{color:#8292a5}
+
+@media(max-width:600px){
+header{height:70px;padding:0 16px}
+.logo{font-size:23px}
+main{padding:20px 14px}
+.page-title{font-size:25px}
+.user-card{padding:22px 16px}
+.avatar{width:66px;height:66px;font-size:31px}
+.welcome{font-size:17px}
+.account-item{min-height:82px}
+.item-icon{width:55px;height:55px;font-size:24px}
+.item-text{font-size:16px}
+.section-heading h2{font-size:20px}
+}
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header>
-<a href="index.html" class="home-button" aria-label="الرئيسية">🏠</a>
+<a href="index.html" class="home-button" aria-label="الرئيسية">⌂</a>
 <div class="logo">KATRO <span>SHOP</span></div>
 </header>
 
-<!-- MAIN -->
 <main>
 <h1 class="page-title">حسابي</h1>
 
@@ -173,54 +225,44 @@ box-shadow:0 10px 40px rgba(0,0,0,.3)
 </div>
 </main>
 
-<!-- CART BUTTON -->
-<a class="site-cart-button" href="game.html?cart=1" aria-label="فتح سلة المشتريات">
+<a class="site-cart-button" href="game.html?cart=1" aria-label="فتح السلة">
 🛒 السلة <span class="site-cart-count" id="siteCartCount">0</span>
 </a>
 
-<!-- WHATSAPP -->
 <a class="whatsapp-float"
 href="https://wa.me/249924064977"
 target="_blank" rel="noopener"
 aria-label="التواصل عبر واتساب">
-
 <svg class="whatsapp-icon" viewBox="0 0 32 32"
 fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.45 1.75 6.34L3 29l6.82-1.7A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Z"
-stroke="white" stroke-width="2" fill="none"/>
+stroke="white" stroke-width="2"/>
 <path d="M11.4 9.9c.35-.38.74-.4 1.12-.17l1.72 1.02c.37.22.48.62.3 1l-.63 1.3c-.12.25-.1.5.06.72.57.78 1.26 1.47 2.04 2.04.22.16.47.18.72.06l1.3-.63c.38-.18.78-.07 1 .3l1.02 1.72c.23.38.21.77-.17 1.12-.53.49-1.2.75-1.91.75-1.64 0-3.7-.94-5.57-2.81-1.87-1.87-2.81-3.93-2.81-5.57 0-.71.26-1.38.75-1.91Z"
 fill="white"/>
 </svg>
 </a>
 
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
 <div class="bottom-nav-inner">
-
-<a href="index.html" class="nav-item">
-<span class="nav-icon">🏠</span>
-<span>الرئيسية</span>
-</a>
-
-<a href="wallet.html" class="nav-item">
-<span class="nav-icon">💰</span>
-<span>المحفظة</span>
-</a>
-
-<a href="orders.html" class="nav-item">
-<span class="nav-icon">🛍️</span>
-<span>الطلبات</span>
-</a>
-
 <a href="account.html" class="nav-item active">
 <span class="nav-icon">👤</span>
 <span>حسابي</span>
 </a>
-
+<a href="orders.html" class="nav-item">
+<span class="nav-icon">▤</span>
+<span>طلباتي</span>
+</a>
+<a href="index.html#services" class="nav-item">
+<span class="nav-icon">🎮</span>
+<span>الألعاب</span>
+</a>
+<a href="index.html" class="nav-item">
+<span class="nav-icon">⌂</span>
+<span>الرئيسية</span>
+</a>
 </div>
 </nav>
 
-<!-- LOGOUT POPUP -->
 <div id="logoutLoading" class="logout-loading">
 <div class="logout-box">
 <h3>جاري تسجيل الخروج</h3>
@@ -228,11 +270,7 @@ fill="white"/>
 </div>
 </div>
 
-<!-- SUPABASE -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-/* SUPABASE */
 const SUPABASE_URL =
 "https://uwmrzvsygeoequscpinx.supabase.co";
 
@@ -242,27 +280,23 @@ const SUPABASE_KEY =
 const supabaseClient =
 window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* ELEMENTS */
-const pageContent = document.getElementById("pageContent");
-const logoutLoading = document.getElementById("logoutLoading");
+const pageContent=document.getElementById("pageContent");
+const logoutLoading=document.getElementById("logoutLoading");
 
 /* CART COUNT */
 function refreshKatroCartCount(){
-let items = [];
-
+let items=[];
 try{
-items = JSON.parse(localStorage.getItem("katro_cart") || "[]");
-if(!Array.isArray(items)) items = [];
-}catch(e){
-items = [];
-}
+items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
+if(!Array.isArray(items))items=[];
+}catch(e){items=[];}
 
-const count = items.reduce((sum,item)=>{
-return sum + (Number(item.quantity) || 1);
+const count=items.reduce((sum,item)=>{
+return sum+(Number(item.quantity)||1);
 },0);
 
-const badge = document.getElementById("siteCartCount");
-if(badge) badge.textContent = String(count);
+const badge=document.getElementById("siteCartCount");
+if(badge)badge.textContent=String(count);
 }
 
 refreshKatroCartCount();
@@ -271,7 +305,7 @@ window.addEventListener("storage",refreshKatroCartCount);
 
 /* ESCAPE */
 function escapeHtml(value){
-return String(value ?? "")
+return String(value??"")
 .replace(/&/g,"&amp;")
 .replace(/</g,"&lt;")
 .replace(/>/g,"&gt;")
@@ -281,79 +315,93 @@ return String(value ?? "")
 
 /* LOAD ACCOUNT */
 async function loadAccount(){
-
 try{
-
-const {data:{session},error} =
+const {data:{session},error}=
 await supabaseClient.auth.getSession();
 
-if(error){
-console.error(error);
-window.location.href = "login.html";
+if(error||!session||!session.user){
+window.location.href="login.html";
 return;
 }
 
-if(!session || !session.user){
-window.location.href = "login.html";
-return;
-}
+const user=session.user;
+let profile=null;
 
-const user = session.user;
-let profile = null;
-
-/* PROFILE */
-const profileResult = await supabaseClient
+const profileResult=await supabaseClient
 .from("profiles")
 .select("full_name,phone,wallet_number,role")
 .eq("id",user.id)
 .maybeSingle();
 
 if(!profileResult.error){
-profile = profileResult.data;
+profile=profileResult.data;
 }
 
-const fullName =
-profile?.full_name ||
-user.user_metadata?.full_name ||
+const fullName=
+profile?.full_name||
+user.user_metadata?.full_name||
 "العميل";
 
-const phone =
-profile?.phone ||
-user.user_metadata?.phone ||
-"";
+const phone=
+profile?.phone||
+user.user_metadata?.phone||
+"غير مسجل";
 
-const email = user.email || "";
+const email=user.email||"غير متوفر";
 
-const walletNumber =
-profile?.wallet_number ||
-"غير متوفر";
+const walletNumber=
+profile?.wallet_number||"غير متوفر";
 
-/* RENDER */
-pageContent.innerHTML = `
+pageContent.innerHTML=`
 
 <div class="user-card">
 <div class="user-card-top">
-
 <div class="avatar">👤</div>
-
 <div class="user-info">
 <div class="welcome">
-👋 مرحباً بك يا ${escapeHtml(fullName)}
+مرحباً بك يا ${escapeHtml(fullName)}
 </div>
-
 <div class="user-email">
-${escapeHtml(email || phone || "حساب KATRO SHOP")}
+${escapeHtml(email)}
+</div>
+</div>
 </div>
 </div>
 
+<div class="details-card">
+<div class="detail-row">
+<div class="detail-label">الاسم</div>
+<div class="detail-value">${escapeHtml(fullName)}</div>
 </div>
+
+<div class="detail-row">
+<div class="detail-label">البريد الإلكتروني</div>
+<div class="detail-value">${escapeHtml(email)}</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">رقم الهاتف</div>
+<div class="detail-value">${escapeHtml(phone)}</div>
+</div>
+
+<div class="detail-row">
+<div class="detail-label">رقم المحفظة</div>
+<div class="detail-value wallet-number-value">
+${escapeHtml(walletNumber)}
+</div>
+</div>
+</div>
+
+<div class="section-heading">
+<h2>إدارة الحساب</h2>
+<span class="section-status">● حسابي</span>
 </div>
 
 <div class="account-box">
 
 <a href="wallet.html" class="account-item">
 <div class="account-right">
-<div class="item-icon wallet-icon">💰</div>
+<div class="item-icon wallet-icon">▣</div>
 <div class="item-text">محفظتي</div>
 </div>
 <div class="item-arrow">‹</div>
@@ -361,7 +409,7 @@ ${escapeHtml(email || phone || "حساب KATRO SHOP")}
 
 <a href="orders.html" class="account-item">
 <div class="account-right">
-<div class="item-icon orders-icon">📦</div>
+<div class="item-icon orders-icon">▤</div>
 <div class="item-text">طلباتي</div>
 </div>
 <div class="item-arrow">‹</div>
@@ -369,104 +417,61 @@ ${escapeHtml(email || phone || "حساب KATRO SHOP")}
 
 <a href="account-settings.html" class="account-item">
 <div class="account-right">
-<div class="item-icon settings-icon">⚙️</div>
+<div class="item-icon settings-icon">⚙</div>
 <div class="item-text">إعدادات الحساب</div>
 </div>
 <div class="item-arrow">‹</div>
 </a>
 
-<a href="#" class="account-item" onclick="logout();return false;">
+<a href="#" class="account-item"
+onclick="logout();return false;">
 <div class="account-right">
-<div class="item-icon logout-icon">🚪</div>
-<div class="item-text" style="color:#dc2626">تسجيل الخروج</div>
+<div class="item-icon logout-icon">⇥</div>
+<div class="item-text" style="color:#dc4654">
+تسجيل الخروج
+</div>
 </div>
 <div class="item-arrow">‹</div>
 </a>
 
 </div>
-
-<div style="
-background:white;margin-top:20px;border-radius:20px;
-padding:20px;text-align:center;
-box-shadow:0 5px 20px rgba(0,0,0,.05);
-">
-<div style="color:#777;font-size:14px;margin-bottom:8px">
-رقم المحفظة
-</div>
-<div style="color:#2563eb;font-size:22px;font-weight:bold;direction:ltr">
-${escapeHtml(walletNumber)}
-</div>
-</div>
-
-${
-phone
-? `
-<div style="
-background:white;margin-top:14px;border-radius:20px;
-padding:20px;text-align:center;
-box-shadow:0 5px 20px rgba(0,0,0,.05);
-">
-<div style="color:#777;font-size:14px;margin-bottom:8px">
-رقم الهاتف
-</div>
-<div style="font-size:18px;font-weight:bold;direction:ltr">
-${escapeHtml(phone)}
-</div>
-</div>
-`
-: ""
-}
-
 `;
 
 }catch(error){
-
 console.error("Account Error:",error);
-
-pageContent.innerHTML = `
+pageContent.innerHTML=`
 <div class="error">
 حدث خطأ أثناء تحميل الحساب.
 <br>
 حاول تحديث الصفحة.
-</div>
-`;
-
+</div>`;
 }
-
 }
 
 /* LOGOUT */
 async function logout(){
+const confirmed=confirm("هل تريد تسجيل الخروج من حسابك؟");
+if(!confirmed)return;
 
-const confirmed = confirm("هل تريد تسجيل الخروج من حسابك؟");
-
-if(!confirmed) return;
-
-logoutLoading.style.display = "flex";
+logoutLoading.style.display="flex";
 
 try{
-
-const {error} = await supabaseClient.auth.signOut();
+const {error}=await supabaseClient.auth.signOut();
 
 if(error){
-
 console.error("Logout Error:",error);
-logoutLoading.style.display = "none";
+logoutLoading.style.display="none";
 alert("تعذر تسجيل الخروج. حاول مرة أخرى.");
 return;
-
 }
 
 window.location.replace("index.html");
 
 }catch(error){
-
 console.error(error);
-logoutLoading.style.display = "none";
+logoutLoading.style.display="none";
 alert("حدث خطأ أثناء تسجيل الخروج.");
-
 }
-
 }
 
 /* START */
