@@ -151,7 +151,34 @@ input{
 input:focus{
     border-color:#00a86b;
 }
-
+.fee-summary{
+    display:none;
+    margin-top:12px;
+    padding:15px;
+    background:#f0f8ff;
+    border:1px solid #cfe8ff;
+    border-radius:14px;
+    line-height:1.9;
+}
+.fee-row{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+}
+.fee-value{
+    direction:ltr;
+    text-align:left;
+    font-weight:bold;
+}
+.fee-deduction{color:#dc2626}
+.fee-net{
+    border-top:1px solid #d5e8f8;
+    margin-top:8px;
+    padding-top:8px;
+    font-weight:bold;
+    color:#087443;
+    font-size:18px;
+    }
 /* FILE */
 
 .file-box{
@@ -458,7 +485,22 @@ type="number"
 id="amount"
 placeholder="أدخل المبلغ بالجنيه السوداني"
 min="1">
+<div id="feeSummary" class="fee-summary">
+    <div class="fee-row">
+        <span>المبلغ المحوّل</span>
+        <span class="fee-value" id="grossAmount">0</span>
+    </div>
 
+    <div class="fee-row fee-deduction">
+        <span>خصم ماي كاشي (4%)</span>
+        <span class="fee-value" id="feeAmount">0</span>
+    </div>
+
+    <div class="fee-row fee-net">
+        <span>صافي المبلغ الذي سيضاف لمحفظتك</span>
+        <span class="fee-value" id="netAmount">0</span>
+    </div>
+</div>
 
 <label>
 اسم المرسل
