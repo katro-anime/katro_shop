@@ -1,1672 +1,474 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محفظتي - KATRO SHOP</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-/* =========================
-   RESET
-========================= */
-
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-    font-family:
-        Arial,
-        Tahoma,
-        sans-serif;
-
-    background:#f5f6f8;
-
-    color:#151515;
-
-    min-height:100vh;
-
-    padding-bottom:105px;
+ font-family:Arial,Tahoma,sans-serif;
+ background:#f4f8fd;color:#14243a;
+ min-height:100vh;padding-bottom:105px
 }
-
-
-/* =========================
-   HEADER
-========================= */
-
 .header{
-
-    height:72px;
-
-    background:#080b12;
-
-    color:white;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    padding:0 20px;
+ height:70px;background:#fff;color:#14243a;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 20px;border-bottom:1px solid #e7eef7;
+ box-shadow:0 2px 12px #102b4d08
 }
-
-.logo{
-
-    font-size:23px;
-
-    font-weight:bold;
-
-    letter-spacing:.5px;
-}
-
+.logo{font-size:22px;font-weight:bold;color:#168bff}
 .home-btn{
-
-    width:48px;
-
-    height:48px;
-
-    border-radius:50%;
-
-    background:#151c2b;
-
-    color:white;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    text-decoration:none;
-
-    font-size:27px;
-
-    transition:.2s;
+ width:44px;height:44px;border-radius:14px;
+ background:#eaf5ff;color:#168bff;
+ display:flex;align-items:center;justify-content:center;
+ text-decoration:none;font-size:27px
 }
-
-.home-btn:active{
-
-    transform:scale(.92);
+.container{width:100%;max-width:650px;margin:auto;padding:22px 16px 35px}
+.wallet-shell{
+ background:#fff;border:1px solid #e6edf6;border-radius:27px;
+ overflow:hidden;box-shadow:0 8px 28px #17385c0d
 }
-
-
-/* =========================
-   CONTAINER
-========================= */
-
-.container{
-
-    width:100%;
-
-    max-width:650px;
-
-    margin:auto;
-
-    padding:22px 18px 40px;
+.wallet-heading{
+ display:flex;align-items:center;gap:14px;padding:23px 22px 17px
 }
-
-
-/* =========================
-   PAGE TITLE
-========================= */
-
-.page-title{
-
-    font-size:32px;
-
-    font-weight:bold;
-
-    margin:5px 0 25px;
-
-    text-align:right;
+.wallet-heading-icon{
+ width:60px;height:60px;border-radius:19px;
+ background:#e8f4ff;color:#168bff;
+ display:flex;align-items:center;justify-content:center;font-size:30px
 }
-
-
-/* =========================
-   USER CARD
-========================= */
-
-.user-card{
-
-    background:
-        linear-gradient(
-            135deg,
-            #7138ff,
-            #ff6840
-        );
-
-    color:white;
-
-    border-radius:28px;
-
-    padding:28px 25px;
-
-    margin-bottom:18px;
-
-    box-shadow:
-        0 10px 30px
-        rgba(0,0,0,.12);
-}
-
-.user-name{
-
-    font-size:25px;
-
-    font-weight:bold;
-
-    margin-bottom:13px;
-
-    word-break:break-word;
-}
-
-.wallet-number{
-
-    font-size:18px;
-
-    opacity:.95;
-
-    word-break:break-word;
-}
-
-
-/* =========================
-   BALANCE
-========================= */
-
+.wallet-heading h2{font-size:22px;margin-bottom:5px}
+.wallet-heading p{font-size:14px;color:#8191a5}
 .balance-card{
-
-    background:white;
-
-    border-radius:27px;
-
-    padding:30px 20px;
-
-    text-align:center;
-
-    margin-bottom:20px;
-
-    box-shadow:
-        0 5px 25px
-        rgba(0,0,0,.06);
+ margin:0 18px 18px;padding:25px 22px;
+ border-radius:25px;color:#fff;
+ background:linear-gradient(125deg,#168bff,#45baff);
+ box-shadow:0 10px 25px #168bff35;position:relative;overflow:hidden
 }
-
-.balance-title{
-
-    color:#777;
-
-    font-size:18px;
-
-    margin-bottom:12px;
+.balance-card:before{
+ content:"";position:absolute;width:190px;height:190px;
+ border:1px solid #ffffff35;border-radius:50%;
+ top:-95px;left:-45px
 }
-
+.balance-card:after{
+ content:"";position:absolute;width:130px;height:130px;
+ background:#ffffff12;border-radius:50%;bottom:-85px;right:-35px
+}
+.balance-title{font-size:16px;font-weight:bold;opacity:.95;margin-bottom:13px}
 .balance{
-
-    color:#00a86b;
-
-    font-size:32px;
-
-    font-weight:bold;
-
-    direction:rtl;
+ font-size:34px;font-weight:bold;direction:rtl;
+ margin-bottom:14px;position:relative;z-index:1
 }
-
-
-/* =========================
-   ACTIONS
-========================= */
-
-.actions{
-
-    background:white;
-
-    border-radius:28px;
-
-    padding:10px;
-
-    box-shadow:
-        0 5px 25px
-        rgba(0,0,0,.06);
+.currency{
+ display:inline-block;padding:8px 14px;
+ border:1px solid #ffffff55;background:#ffffff20;
+ border-radius:30px;font-size:14px;font-weight:bold
 }
-
-.wallet-action{
-
-    width:100%;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:space-between;
-
-    background:white;
-
-    border:1px solid #eeeeee;
-
-    border-radius:20px;
-
-    padding:17px;
-
-    margin:9px 0;
-
-    text-decoration:none;
-
-    color:#222;
-
-    font-size:20px;
-
-    font-weight:bold;
-
-    transition:.2s;
+.wallet-number-row{
+ border-top:1px dashed #ffffff70;margin-top:22px;padding-top:17px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;position:relative;z-index:1
 }
-
-.wallet-action:hover{
-
-    background:#fafafa;
+.wallet-number{font-size:16px;word-break:break-word}
+.copy-btn{
+ border:0;border-radius:13px;background:#ffffff28;color:#fff;
+ padding:11px 15px;font-size:16px;font-weight:bold;cursor:pointer
 }
-
-.wallet-action:active{
-
-    transform:scale(.98);
+.wallet-shortcuts{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ border-top:1px solid #e9eff7;padding:15px 8px 17px
 }
-
-.wallet-action-right{
-
-    display:flex;
-
-    align-items:center;
-
-    gap:15px;
+.shortcut{
+ text-decoration:none;color:#24364c;text-align:center;
+ padding:5px 3px;font-weight:bold;font-size:14px
 }
-
-.wallet-action-icon{
-
-    width:56px;
-
-    height:56px;
-
-    border-radius:17px;
-
-    background:#e7f9ef;
-
-    color:#00a86b;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    font-size:30px;
-
-    font-weight:bold;
-
-    flex-shrink:0;
+.shortcut-icon{
+ width:54px;height:54px;border-radius:17px;margin:0 auto 9px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:25px;background:#eaf5ff;color:#168bff
 }
-
-.arrow{
-
-    color:#999;
-
-    font-size:30px;
-
-    line-height:1;
+.shortcut:nth-child(2) .shortcut-icon{background:#e9f9f1;color:#0ba76b}
+.shortcut:nth-child(3) .shortcut-icon{background:#fff4e7;color:#f39a25}
+.page-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:28px 4px 17px;gap:10px
 }
-
-
-/* =========================
-   TRANSACTIONS
-========================= */
-
+.page-heading h2{font-size:24px}
+.status{
+ color:#08a66b;background:#e8f9f1;border:1px solid #c9f0dc;
+ padding:8px 13px;border-radius:30px;font-size:13px;font-weight:bold
+}
+.description{color:#8291a5;font-size:14px;margin-top:6px}
+.action-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:24px
+}
+.main-action{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ min-height:82px;padding:14px;border-radius:19px;
+ text-decoration:none;font-size:18px;font-weight:bold;
+ background:#168bff;color:white;
+ box-shadow:0 6px 17px #168bff25
+}
+.main-action.secondary{
+ background:#fff;color:#168bff;border:1px solid #dcecff;
+ box-shadow:0 4px 15px #17385c08
+}
+.main-action span{font-size:25px}
 .section{
-
-    background:white;
-
-    border-radius:25px;
-
-    margin-top:22px;
-
-    overflow:hidden;
-
-    box-shadow:
-        0 5px 25px
-        rgba(0,0,0,.06);
+ background:#fff;border:1px solid #e8eef6;
+ border-radius:22px;overflow:hidden;margin-top:18px;
+ box-shadow:0 5px 20px #17385c08
 }
-
-.section-title{
-
-    padding:20px;
-
-    font-size:23px;
-
-    font-weight:bold;
-
-    border-bottom:1px solid #eee;
+.section-header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:19px 18px;border-bottom:1px solid #edf1f6
 }
-
+.section-title{font-size:21px;font-weight:bold}
+.show-all{color:#168bff;text-decoration:none;font-weight:bold;font-size:14px}
 .transaction{
-
-    padding:17px 20px;
-
-    border-bottom:1px solid #eee;
+ padding:17px 18px;border-bottom:1px solid #edf1f6
 }
-
-.transaction:last-child{
-
-    border-bottom:0;
-}
-
-.transaction-top{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    gap:10px;
-}
-
-.transaction-description{
-
-    font-size:16px;
-
-    font-weight:bold;
-
-    line-height:1.6;
-}
-
-.transaction-amount{
-
-    white-space:nowrap;
-
-    font-size:17px;
-
-    font-weight:bold;
-}
-
-.transaction-in{
-
-    color:#00a86b;
-}
-
-.transaction-out{
-
-    color:#d62828;
-}
-
-.transaction-date{
-
-    color:#999;
-
-    font-size:13px;
-
-    margin-top:7px;
-}
-
-.empty{
-
-    padding:30px;
-
-    text-align:center;
-
-    color:#888;
-
-    line-height:1.8;
-}
-
-.loading{
-
-    padding:25px;
-
-    text-align:center;
-
-    color:#888;
-}
-
-
-/* =========================
-   ERROR
-========================= */
-
+.transaction:last-child{border-bottom:0}
+.transaction-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.transaction-description{font-size:15px;font-weight:bold;line-height:1.6}
+.transaction-amount{white-space:nowrap;font-size:16px;font-weight:bold}
+.transaction-in{color:#0aa66a}
+.transaction-out{color:#e34c58}
+.transaction-date{color:#91a0b2;font-size:12px;margin-top:7px}
+.empty,.loading{padding:27px;text-align:center;color:#8998aa;line-height:1.8}
 .error-box{
-
-    background:#fff1f2;
-
-    color:#be123c;
-
-    padding:18px;
-
-    border-radius:15px;
-
-    text-align:center;
-
-    margin-top:15px;
-
-    line-height:1.8;
+ background:#fff1f2;color:#be123c;padding:16px;
+ border-radius:15px;text-align:center;margin-top:15px
 }
-
-
-/* =========================
-   WHATSAPP
-========================= */
-
 .whatsapp-float{
-
-    position:fixed;
-
-    left:20px;
-
-    bottom:92px;
-
-    width:62px;
-
-    height:62px;
-
-    border-radius:50%;
-
-    background:#25D366;
-
-    display:flex;
-
-    align-items:center;
-
-    justify-content:center;
-
-    text-decoration:none;
-
-    box-shadow:
-        0 5px 20px
-        rgba(0,0,0,.25);
-
-    z-index:9999;
-
-    transition:.2s;
+ position:fixed;left:17px;bottom:95px;width:58px;height:58px;
+ border-radius:50%;background:#25d366;display:flex;
+ align-items:center;justify-content:center;text-decoration:none;
+ box-shadow:0 5px 18px #0002;z-index:9997
 }
-
-.whatsapp-float:active{
-
-    transform:scale(.92);
-}
-
-.whatsapp-float svg{
-
-    width:39px;
-
-    height:39px;
-
-    fill:white;
-}
-
-
-/* =========================
-   BOTTOM NAV
-========================= */
-
+.whatsapp-float svg{width:36px;height:36px;fill:white}
 .bottom-nav{
-
-    position:fixed;
-
-    left:14px;
-
-    right:14px;
-
-    bottom:10px;
-
-    height:74px;
-
-    background:#0b081b;
-
-    border-radius:30px;
-
-    display:flex;
-
-    justify-content:space-around;
-
-    align-items:center;
-
-    z-index:9998;
-
-    box-shadow:
-        0 8px 30px
-        rgba(0,0,0,.3);
+ position:fixed;left:0;right:0;bottom:0;height:76px;
+ background:#fff;border-top:1px solid #e6edf6;
+ display:flex;justify-content:space-around;align-items:center;
+ z-index:9998;box-shadow:0 -5px 20px #18395c0a
 }
-
 .nav-item{
-
-    width:25%;
-
-    color:#999;
-
-    text-decoration:none;
-
-    text-align:center;
-
-    font-size:12px;
-
-    font-weight:bold;
-
-    padding:5px 0;
+ width:25%;color:#8998aa;text-decoration:none;text-align:center;
+ font-size:12px;font-weight:bold;padding:7px 0
 }
-
-.nav-icon{
-
-    display:block;
-
-    font-size:25px;
-
-    margin-bottom:4px;
-
-    line-height:1;
-}
-
-.nav-item.active{
-
-    color:#a855f7;
-}
-
-
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width:500px){
-
-    .header{
-
-        height:68px;
-
-        padding:0 16px;
-    }
-
-    .logo{
-
-        font-size:21px;
-    }
-
-    .home-btn{
-
-        width:44px;
-
-        height:44px;
-
-        font-size:25px;
-    }
-
-    .container{
-
-        padding:
-            20px 14px 35px;
-    }
-
-    .page-title{
-
-        font-size:30px;
-
-        margin-bottom:22px;
-    }
-
-    .user-card{
-
-        border-radius:26px;
-
-        padding:25px 21px;
-    }
-
-    .user-name{
-
-        font-size:23px;
-    }
-
-    .wallet-number{
-
-        font-size:17px;
-    }
-
-    .balance{
-
-        font-size:29px;
-    }
-
-    .wallet-action{
-
-        font-size:18px;
-
-        padding:15px;
-    }
-
-    .wallet-action-icon{
-
-        width:52px;
-
-        height:52px;
-
-        font-size:27px;
-    }
-
-    .whatsapp-float{
-
-        left:18px;
-
-        bottom:92px;
-
-        width:60px;
-
-        height:60px;
-    }
-
-}
-
-/* KATRO CART */
+.nav-icon{display:block;font-size:24px;margin-bottom:5px;line-height:1}
+.nav-item.active{color:#168bff}
 .site-cart-button{
-    position:fixed;
-    left:16px;
-    bottom:155px;
-    z-index:10000;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:#00b7ff;
-    color:#00131c;
-    text-decoration:none;
-    padding:12px 17px;
-    border-radius:999px;
-    font-weight:bold;
-    box-shadow:0 5px 18px rgba(0,0,0,.28);
+ position:fixed;left:16px;bottom:180px;z-index:9996;
+ display:flex;align-items:center;gap:8px;
+ background:#168bff;color:#fff;text-decoration:none;
+ padding:11px 15px;border-radius:999px;font-weight:bold;
+ box-shadow:0 5px 18px #168bff40
 }
-
 .site-cart-count{
-    background:#ef4444;
-    color:#fff;
-    border-radius:50%;
-    min-width:23px;
-    height:23px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:0 6px;
-    font-size:12px;
+ background:#fff;color:#168bff;border-radius:50%;
+ min-width:22px;height:22px;display:inline-flex;
+ align-items:center;justify-content:center;padding:0 5px;font-size:12px
+}
+@media(max-width:500px){
+ .container{padding:17px 13px 30px}
+ .wallet-heading{padding:19px 17px 15px}
+ .wallet-heading h2{font-size:20px}
+ .balance-card{margin:0 13px 14px;padding:23px 18px}
+ .balance{font-size:30px}
+ .wallet-number{font-size:14px}
+ .copy-btn{padding:10px 12px;font-size:14px}
+ .page-heading h2{font-size:21px}
+ .main-action{font-size:16px;min-height:75px}
+ .shortcut{font-size:12px}
+ .shortcut-icon{width:49px;height:49px}
 }
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
 <header class="header">
-
-    <div class="logo">
-        KATRO SHOP
-    </div>
-
-    <a
-        href="index.html"
-        class="home-btn"
-        aria-label="الرئيسية">
-
-        ⌂
-
-    </a>
-
+ <div class="logo">KATRO SHOP</div>
+ <a href="index.html" class="home-btn" aria-label="الرئيسية">⌂</a>
 </header>
-
-
-<!-- =========================
-     CONTENT
-========================= -->
 
 <main class="container">
 
-
-    <div class="page-title">
-        محفظتي
-    </div>
-
-
-    <!-- =========================
-         USER CARD
-    ========================= -->
-
-    <div class="user-card">
-
-        <div
-            class="user-name"
-            id="userName">
-
-            جاري التحميل...
-
-        </div>
-
-
-        <div
-            class="wallet-number"
-            id="walletNumber">
-
-            رقم المحفظة: جاري التحميل...
-
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         BALANCE
-    ========================= -->
-
-    <div class="balance-card">
-
-        <div class="balance-title">
-
-            رصيد المحفظة
-
-        </div>
-
-
-        <div
-            class="balance"
-            id="balance">
-
-            جاري التحميل...
-
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         ACTIONS
-    ========================= -->
-
-    <div class="actions">
-
-
-        <!-- شحن -->
-
-        <a
-            href="wallet-topup.html"
-            class="wallet-action">
-
-            <div class="wallet-action-right">
-
-                <div class="wallet-action-icon">
-                    +
-                </div>
-
-                <span>
-                    شحن المحفظة
-                </span>
-
-            </div>
-
-
-            <span class="arrow">
-                ‹
-            </span>
-
-        </a>
-
-
-        <!-- تحويل -->
-
-        <a
-            href="wallet-transfer.html"
-            class="wallet-action">
-
-            <div class="wallet-action-right">
-
-                <div class="wallet-action-icon">
-                    ↔
-                </div>
-
-                <span>
-                    تحويل الرصيد
-                </span>
-
-            </div>
-
-
-            <span class="arrow">
-                ‹
-            </span>
-
-        </a>
-
-
-        <!-- سجل المعاملات -->
-
-        <a
-            href="#transactions"
-            class="wallet-action">
-
-            <div class="wallet-action-right">
-
-                <div class="wallet-action-icon">
-                    ☷
-                </div>
-
-                <span>
-                    سجل المعاملات
-                </span>
-
-            </div>
-
-
-            <span class="arrow">
-                ‹
-            </span>
-
-        </a>
-
-
-    </div>
-
-
-    <!-- =========================
-         TRANSACTIONS
-    ========================= -->
-
-    <div
-        class="section"
-        id="transactions">
-
-
-        <div class="section-title">
-
-            سجل المعاملات
-
-        </div>
-
-
-        <div
-            id="transactionsList">
-
-            <div class="loading">
-
-                جاري تحميل المعاملات...
-
-            </div>
-
-        </div>
-
-    </div>
-
+ <div class="wallet-shell">
+
+  <div class="wallet-heading">
+   <div class="wallet-heading-icon">▣</div>
+   <div>
+    <h2>محفظة KATRO</h2>
+    <p>محفظتك الرقمية وإدارة رصيدك</p>
+   </div>
+  </div>
+
+  <div class="balance-card">
+   <div class="balance-title">الرصيد المتاح</div>
+   <div class="balance" id="balance">جاري التحميل...</div>
+   <div class="currency">● الجنيه السوداني (SDG)</div>
+
+   <div class="wallet-number-row">
+    <div class="wallet-number" id="walletNumber">رقم الحساب: جاري التحميل...</div>
+    <button class="copy-btn" onclick="copyWalletNumber()">نسخ ▢</button>
+   </div>
+  </div>
+
+  <div class="wallet-shortcuts">
+   <a href="wallet.html" class="shortcut">
+    <div class="shortcut-icon">⌂</div>
+    الرئيسية
+   </a>
+   <a href="wallet-topup.html" class="shortcut">
+    <div class="shortcut-icon">⊕</div>
+    شحن المحفظة
+   </a>
+   <a href="#transactions" class="shortcut">
+    <div class="shortcut-icon">☷</div>
+    سجل المعاملات
+   </a>
+  </div>
+
+ </div>
+
+ <div class="page-heading">
+  <div>
+   <h2>لوحة المحفظة</h2>
+   <p class="description">إدارة رصيدك ومعاملاتك بسهولة</p>
+  </div>
+  <span class="status">● محفظتي</span>
+ </div>
+
+ <div class="action-grid">
+  <a href="wallet-topup.html" class="main-action">
+   <span>⊕</span> شحن المحفظة
+  </a>
+  <a href="#transactions" class="main-action secondary">
+   <span>☷</span> سجل المعاملات
+  </a>
+ </div>
+
+ <div class="section" id="transactions">
+  <div class="section-header">
+   <div class="section-title">آخر المعاملات</div>
+   <a href="#transactions" class="show-all">عرض الكل ›</a>
+  </div>
+  <div id="transactionsList">
+   <div class="loading">جاري تحميل المعاملات...</div>
+  </div>
+ </div>
 
 </main>
 
-
-<!-- =========================
-     WHATSAPP
-========================= -->
-
-<a
-    class="whatsapp-float"
-    href="https://wa.me/249924064977"
-    target="_blank"
-    rel="noopener"
-    aria-label="التواصل عبر واتساب">
-
-    <svg
-        viewBox="0 0 32 32"
-        aria-hidden="true">
-
-        <path d="M16 3C8.82 3 3 8.37 3 15c0 2.37.7 4.58 1.91 6.44L3.1 29l7.77-1.75A13.08 13.08 0 0 0 16 27c7.18 0 13-5.37 13-12S23.18 3 16 3zm0 21.8c-1.58 0-3.13-.42-4.49-1.21l-.32-.19-4.61 1.04 1.07-4.35-.21-.34A10.34 10.34 0 0 1 5.7 15C5.7 9.72 10.3 5.4 16 5.4S26.3 9.72 26.3 15 21.7 24.8 16 24.8zm5.65-7.19c-.31-.16-1.83-.91-2.11-1.01-.28-.1-.49-.16-.7.16-.21.31-.8 1.01-.98 1.22-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.49-1.54-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53h-.6c-.21 0-.55.08-.83.39-.28.31-1.09 1.07-1.09 2.61s1.12 3.03 1.27 3.24c.16.21 2.2 3.31 5.33 4.64.75.32 1.33.51 1.79.65.75.23 1.43.2 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.28-.21-.59-.37z"/>
-
-    </svg>
-
+<a class="whatsapp-float" href="https://wa.me/249924064977"
+ target="_blank" rel="noopener" aria-label="واتساب">
+ <svg viewBox="0 0 32 32">
+  <path d="M16 3C8.82 3 3 8.37 3 15c0 2.37.7 4.58 1.91 6.44L3.1 29l7.77-1.75A13.08 13.08 0 0 0 16 27c7.18 0 13-5.37 13-12S23.18 3 16 3zm0 21.8c-1.58 0-3.13-.42-4.49-1.21l-.32-.19-4.61 1.04 1.07-4.35-.21-.34A10.34 10.34 0 0 1 5.7 15C5.7 9.72 10.3 5.4 16 5.4S26.3 9.72 26.3 15 21.7 24.8 16 24.8zm5.65-7.19c-.31-.16-1.83-.91-2.11-1.01-.28-.1-.49-.16-.7.16-.21.31-.8 1.01-.98 1.22-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.49-1.54-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.7-1.68-.96-2.3-.25-.6-.51-.52-.7-.53h-.6c-.21 0-.55.08-.83.39-.28.31-1.09 1.07-1.09 2.61s1.12 3.03 1.27 3.24c.16.21 2.2 3.31 5.33 4.64.75.32 1.33.51 1.79.65.75.23 1.43.2 1.97.12.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.35.18-1.48-.08-.13-.28-.21-.59-.37z"/>
+ </svg>
 </a>
 
-
-<!-- =========================
-     BOTTOM NAV
-========================= -->
-<a class="site-cart-button"
-   href="game.html?cart=1"
-   aria-label="فتح سلة المشتريات">
-    🛒 السلة
-    <span class="site-cart-count" id="siteCartCount">0</span>
+<a class="site-cart-button" href="game.html?cart=1" aria-label="فتح السلة">
+ 🛒 السلة <span class="site-cart-count" id="siteCartCount">0</span>
 </a>
+
 <nav class="bottom-nav">
-
-
-    <!-- حسابي -->
-
-    <a
-        href="account.html"
-        class="nav-item">
-
-        <span class="nav-icon">
-            👤
-        </span>
-
-        حسابي
-
-    </a>
-
-
-    <!-- الطلبات -->
-
-    <a
-        href="orders.html"
-        class="nav-item">
-
-        <span class="nav-icon">
-            🛍
-        </span>
-
-        الطلبات
-
-    </a>
-
-
-    <!-- المحفظة -->
-
-    <a
-        href="wallet.html"
-        class="nav-item active">
-
-        <span class="nav-icon">
-            ▣
-        </span>
-
-        المحفظة
-
-    </a>
-
-
-    <!-- الرئيسية -->
-
-    <a
-        href="index.html"
-        class="nav-item">
-
-        <span class="nav-icon">
-            ⌂
-        </span>
-
-        الرئيسية
-
-    </a>
-
-
+ <a href="account.html" class="nav-item">
+  <span class="nav-icon">👤</span>حسابي
+ </a>
+ <a href="orders.html" class="nav-item">
+  <span class="nav-icon">▤</span>طلباتي
+ </a>
+ <a href="index.html#services" class="nav-item">
+  <span class="nav-icon">🎮</span>الألعاب
+ </a>
+ <a href="index.html" class="nav-item">
+  <span class="nav-icon">⌂</span>الرئيسية
+ </a>
 </nav>
 
-
-<!-- =========================
-     SUPABASE
-========================= -->
-
 <script>
+const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
+const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* =========================
-   SUPABASE CONFIG
-========================= */
-
-const SUPABASE_URL =
-    "https://uwmrzvsygeoequscpinx.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
-
-
-const supabaseClient =
-    window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
-
-/* =========================
-   CURRENT USER
-========================= */
-
-let currentUser = null;
-
-
-/* =========================
-   ESCAPE HTML
-========================= */
+let currentUser=null;
+let currentWalletNumber="";
 
 function escapeHtml(value){
-
-    return String(value ?? "")
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
+ return String(value??"")
+ .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
 }
-
-
-/* =========================
-   INIT
-========================= */
 
 async function initWallet(){
-
-    try{
-
-        const {
-            data,
-            error
-        } =
-        await supabaseClient
-            .auth
-            .getUser();
-
-
-        if(error){
-
-            console.error(
-                "Auth Error:",
-                error
-            );
-
-            window.location.href =
-                "login.html";
-
-            return;
-        }
-
-
-        const user =
-            data?.user;
-
-
-        if(!user){
-
-            window.location.href =
-                "login.html";
-
-            return;
-        }
-
-
-        currentUser =
-            user;
-
-
-        await loadProfile();
-
-        await loadBalance();
-
-        await loadTransactions();
-
-    }
-
-    catch(error){
-
-        console.error(
-            "Wallet Init Error:",
-            error
-        );
-
-    }
-
+ try{
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error||!data?.user){
+   window.location.href="login.html";
+   return;
+  }
+  currentUser=data.user;
+  await loadProfile();
+  await loadBalance();
+  await loadTransactions();
+ }catch(error){
+  console.error("Wallet Init Error:",error);
+ }
 }
-
-
-/* =========================
-   LOAD PROFILE
-========================= */
 
 async function loadProfile(){
+ const userName=currentUser.user_metadata?.full_name||"مرحباً بك";
 
-    const userName =
-        document.getElementById(
-            "userName"
-        );
+ const {data:profile,error}=await supabaseClient
+  .from("profiles")
+  .select("id,full_name,phone,wallet_number")
+  .eq("id",currentUser.id)
+  .maybeSingle();
 
+ if(error){
+  console.error("Profile Error:",error);
+  document.getElementById("walletNumber").textContent="رقم الحساب غير متوفر";
+  return;
+ }
 
-    const walletNumber =
-        document.getElementById(
-            "walletNumber"
-        );
-
-
-    /*
-       مهم:
-       هنا نستخدم id وليس uses_id
-       ولا user_id.
-    */
-
-    const {
-        data: profile,
-        error
-    } =
-    await supabaseClient
-        .from("profiles")
-        .select(
-            "id,full_name,phone,wallet_number"
-        )
-        .eq(
-            "id",
-            currentUser.id
-        )
-        .maybeSingle();
-
-
-    if(error){
-
-        console.error(
-            "Profile Error:",
-            error
-        );
-
-
-        userName.textContent =
-            currentUser
-                .user_metadata
-                ?.full_name
-            ||
-            "مرحباً بك";
-
-
-        walletNumber.textContent =
-            "رقم المحفظة غير متوفر";
-
-
-        return;
-    }
-
-
-    /*
-       لا يوجد ملف profile
-    */
-
-    if(!profile){
-
-        userName.textContent =
-            currentUser
-                .user_metadata
-                ?.full_name
-            ||
-            "مرحباً بك";
-
-
-        walletNumber.textContent =
-            "رقم المحفظة غير متوفر";
-
-
-        return;
-    }
-
-
-    /*
-       الاسم
-    */
-
-    userName.textContent =
-        profile.full_name
-        ||
-        currentUser
-            .user_metadata
-            ?.full_name
-        ||
-        "مرحباً بك";
-
-
-    /*
-       رقم المحفظة
-    */
-
-    if(
-
-        profile.wallet_number !== null
-
-        &&
-
-        profile.wallet_number !== undefined
-
-        &&
-
-        String(
-            profile.wallet_number
-        ).trim() !== ""
-
-    ){
-
-        walletNumber.textContent =
-
-            "رقم المحفظة: "
-
-            +
-
-            String(
-                profile.wallet_number
-            );
-
-    }
-
-    else{
-
-        walletNumber.textContent =
-            "رقم المحفظة غير متوفر";
-
-    }
-
+ if(profile?.wallet_number!==null&&profile?.wallet_number!==undefined
+    &&String(profile.wallet_number).trim()!==""){
+  currentWalletNumber=String(profile.wallet_number);
+  document.getElementById("walletNumber").textContent=
+   "رقم الحساب: "+currentWalletNumber;
+ }else{
+  document.getElementById("walletNumber").textContent="رقم الحساب غير متوفر";
+ }
 }
-
-
-/* =========================
-   LOAD BALANCE
-========================= */
 
 async function loadBalance(){
+ const balanceElement=document.getElementById("balance");
 
-    const balanceElement =
-        document.getElementById(
-            "balance"
-        );
+ const {data,error}=await supabaseClient
+  .from("wallets")
+  .select("balance")
+  .eq("user_id",currentUser.id)
+  .limit(1);
 
+ if(error){
+  console.error("Wallet Error:",error);
+  balanceElement.textContent="تعذر تحميل الرصيد";
+  return;
+ }
 
-    const {
-        data,
-        error
-    } =
-    await supabaseClient
-        .from("wallets")
-        .select(
-            "balance"
-        )
-        .eq(
-            "user_id",
-            currentUser.id
-        )
-        .limit(1);
-
-
-    if(error){
-
-        console.error(
-            "Wallet Error:",
-            error
-        );
-
-
-        balanceElement.textContent =
-            "تعذر تحميل الرصيد";
-
-
-        return;
-    }
-
-
-    if(
-        !data ||
-        data.length === 0
-    ){
-
-        balanceElement.textContent =
-            "0 ج.س";
-
-
-        return;
-    }
-
-
-    const amount =
-        Number(
-            data[0].balance || 0
-        );
-
-
-    balanceElement.textContent =
-
-        amount.toLocaleString(
-            "ar-EG"
-        )
-
-        +
-
-        " ج.س";
-
+ const amount=data?.length?Number(data[0].balance||0):0;
+ balanceElement.textContent=amount.toLocaleString("ar-EG")+" ج.س";
 }
-
-
-/* =========================
-   LOAD TRANSACTIONS
-========================= */
 
 async function loadTransactions(){
-
-    const box =
-        document.getElementById(
-            "transactionsList"
-        );
-
-
-    const {
-        data,
-        error
-    } =
-    await supabaseClient
-        .from("wallet_transactions")
-        .select(
-            "id,type,amount,balance_before,balance_after,description,created_at"
-        )
-        .eq(
-            "user_id",
-            currentUser.id
-        )
-        .order(
-            "created_at",
-            {
-                ascending:false
-            }
-        )
-        .limit(50);
-
-
-    if(error){
-
-        console.error(
-            "Transactions Error:",
-            error
-        );
-
-
-        box.innerHTML = `
-
-            <div class="empty">
-
-                تعذر تحميل سجل المعاملات
-
-            </div>
-
-        `;
-
-
-        return;
-    }
-
-
-    if(
-        !data ||
-        data.length === 0
-    ){
-
-        box.innerHTML = `
-
-            <div class="empty">
-
-                لا توجد معاملات حتى الآن
-
-            </div>
-
-        `;
-
-
-        return;
-    }
-
-
-    box.innerHTML = "";
-
-
-    data.forEach(
-        transaction => {
-
-
-            const amount =
-                Number(
-                    transaction.amount || 0
-                );
-
-
-            /*
-               التحويل الوارد موجب
-               والتحويل الصادر سالب.
-
-               topup موجب.
-            */
-
-            const isIncoming =
-
-                transaction.type ===
-                "transfer_in"
-
-                ||
-
-                transaction.type ===
-                "topup"
-
-                ||
-
-                amount > 0;
-
-
-            const description =
-
-                transaction.description
-
-                ||
-
-                getTransactionName(
-                    transaction.type
-                );
-
-
-            const date =
-
-                transaction.created_at
-
-                ?
-
-                new Date(
-                    transaction.created_at
-                ).toLocaleString(
-                    "ar-EG"
-                )
-
-                :
-
-                "";
-
-
-            const item =
-                document.createElement(
-                    "div"
-                );
-
-
-            item.className =
-                "transaction";
-
-
-            item.innerHTML = `
-
-                <div class="transaction-top">
-
-                    <div class="transaction-description">
-
-                        ${escapeHtml(
-                            description
-                        )}
-
-                    </div>
-
-
-                    <div class="transaction-amount ${
-                        isIncoming
-                        ? "transaction-in"
-                        : "transaction-out"
-                    }">
-
-                        ${
-                            isIncoming
-                            ? "+"
-                            : "-"
-                        }
-
-                        ${Math.abs(amount)
-                            .toLocaleString(
-                                "ar-EG"
-                            )}
-
-                        ج.س
-
-                    </div>
-
-                </div>
-
-
-                <div class="transaction-date">
-
-                    ${escapeHtml(date)}
-
-                </div>
-
-            `;
-
-
-            box.appendChild(
-                item
-            );
-
-        }
-    );
-
+ const box=document.getElementById("transactionsList");
+
+ const {data,error}=await supabaseClient
+  .from("wallet_transactions")
+  .select("id,type,amount,balance_before,balance_after,description,created_at")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false})
+  .limit(50);
+
+ if(error){
+  console.error("Transactions Error:",error);
+  box.innerHTML='<div class="empty">تعذر تحميل سجل المعاملات</div>';
+  return;
+ }
+
+ if(!data||data.length===0){
+  box.innerHTML='<div class="empty">لا توجد معاملات حتى الآن</div>';
+  return;
+ }
+
+ box.innerHTML="";
+
+ data.forEach(transaction=>{
+  const amount=Number(transaction.amount||0);
+  const isIncoming=transaction.type==="transfer_in"||
+   transaction.type==="topup"||amount>0;
+
+  const description=transaction.description||
+   getTransactionName(transaction.type);
+
+  const date=transaction.created_at?
+   new Date(transaction.created_at).toLocaleString("ar-EG"):"";
+
+  const item=document.createElement("div");
+  item.className="transaction";
+
+  item.innerHTML=`
+   <div class="transaction-top">
+    <div class="transaction-description">${escapeHtml(description)}</div>
+    <div class="transaction-amount ${isIncoming?"transaction-in":"transaction-out"}">
+     ${isIncoming?"+":"-"}${Math.abs(amount).toLocaleString("ar-EG")} ج.س
+    </div>
+   </div>
+   <div class="transaction-date">${escapeHtml(date)}</div>
+  `;
+
+  box.appendChild(item);
+ });
 }
 
-
-/* =========================
-   TRANSACTION NAMES
-========================= */
-
-function getTransactionName(
-    type
-){
-
-    if(
-        type ===
-        "transfer_in"
-    ){
-
-        return "تحويل وارد";
-
-    }
-
-
-    if(
-        type ===
-        "transfer_out"
-    ){
-
-        return "تحويل صادر";
-
-    }
-
-
-    if(
-        type ===
-        "topup"
-    ){
-
-        return "شحن المحفظة";
-
-    }
-
-
-    if(
-        type ===
-        "purchase"
-    ){
-
-        return "شراء";
-
-    }
-
-
-    if(
-        type ===
-        "refund"
-    ){
-
-        return "استرجاع مبلغ";
-
-    }
-
-
-    return "معاملة مالية";
-
+function getTransactionName(type){
+ const names={
+  transfer_in:"تحويل وارد",
+  transfer_out:"تحويل صادر",
+  topup:"شحن المحفظة",
+  purchase:"شراء",
+  refund:"استرجاع مبلغ"
+ };
+ return names[type]||"معاملة مالية";
 }
 
-
-/* =========================
-   START
-========================= */
+async function copyWalletNumber(){
+ if(!currentWalletNumber){
+  alert("رقم المحفظة غير متوفر");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(currentWalletNumber);
+  alert("تم نسخ رقم المحفظة");
+ }catch(error){
+  const field=document.createElement("textarea");
+  field.value=currentWalletNumber;
+  document.body.appendChild(field);
+  field.select();
+  document.execCommand("copy");
+  field.remove();
+  alert("تم نسخ رقم المحفظة");
+ }
+}
 
 initWallet();
 
-</script>
-
-<script>
 (function(){
-    function refreshKatroCartCount(){
-        let items = [];
+ function refreshKatroCartCount(){
+  let items=[];
+  try{
+   items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
+   if(!Array.isArray(items))items=[];
+  }catch(e){items=[];}
 
-        try{
-            items = JSON.parse(
-                localStorage.getItem("katro_cart") || "[]"
-            );
+  const count=items.reduce((sum,item)=>{
+   return sum+(Number(item.quantity)||1);
+  },0);
 
-            if(!Array.isArray(items)) items = [];
-        }catch(e){
-            items = [];
-        }
-
-        const count = items.reduce((sum,item)=>{
-            return sum + (Number(item.quantity) || 1);
-        },0);
-
-        const badge = document.getElementById("siteCartCount");
-
-        if(badge) badge.textContent = String(count);
-    }
-
-    refreshKatroCartCount();
-
-    window.addEventListener("pageshow",refreshKatroCartCount);
-    window.addEventListener("storage",refreshKatroCartCount);
+  const badge=document.getElementById("siteCartCount");
+  if(badge)badge.textContent=String(count);
+ }
+ refreshKatroCartCount();
+ window.addEventListener("pageshow",refreshKatroCartCount);
+ window.addEventListener("storage",refreshKatroCartCount);
 })();
 </script>
 </body>
-
-                </html>
+</html>
