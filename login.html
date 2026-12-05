@@ -1,8 +1,15 @@
-<!DOCTYPE html><html dir="rtl" lang="ar"><head>
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KATRO SHOP - تسجيل الدخول</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&display=swap');
+<title>KATRO SHOP - تسجيل الدخول</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
 
 *{
     font-family:'Tajawal',sans-serif;
@@ -12,101 +19,175 @@
 }
 
 body{
-    background:#f4f0ff;
+    background:#f4f7fb;
     min-height:100vh;
+    color:#172033;
 }
 
 .top{
-    background:#6a33ff;
-    color:#fff;
-    padding:14px;
+    background:#fff;
+    color:#172033;
+    padding:16px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    border-bottom:1px solid #e8edf4;
+    box-shadow:0 3px 12px rgba(0,0,0,.04);
+}
+
+.top b{
+    font-size:21px;
+    font-weight:800;
 }
 
 .top a{
-    color:#fff;
+    color:#168cff;
     text-decoration:none;
-    font-size:20px;
+    font-size:23px;
+    background:#f1f7ff;
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
 }
 
 .tabs{
     display:flex;
     background:#fff;
-    margin:14px 12px;
+    margin:18px 12px;
     border-radius:14px;
     overflow:hidden;
-    border:1px solid #e8deff;
+    border:1px solid #e5eaf1;
 }
 
 .tabs div{
     flex:1;
     text-align:center;
-    padding:13px;
+    padding:14px;
     font-weight:800;
     cursor:pointer;
+    color:#64748b;
+    transition:.2s;
 }
 
 .tabs div.active{
-    background:#6a33ff;
+    background:#168cff;
     color:#fff;
 }
 
 .box{
     background:#fff;
-    margin:12px;
-    border-radius:18px;
-    padding:18px;
-    box-shadow:0 4px 16px rgba(0,0,0,.07);
+    margin:12px auto;
+    width:calc(100% - 24px);
+    max-width:480px;
+    border-radius:20px;
+    padding:22px 18px;
+    box-shadow:0 5px 22px rgba(0,0,0,.05);
+    border:1px solid #e8edf4;
 }
 
 .logo{
     width:70px;
     height:70px;
     border-radius:20px;
-    background:linear-gradient(135deg,#6a33ff,#ff8a00);
+    background:linear-gradient(135deg,#168cff,#65c5ff);
     color:#fff;
     display:grid;
     place-items:center;
-    margin:0 auto 12px;
-    font-size:22px;
+    margin:0 auto 14px;
+    font-size:25px;
     font-weight:900;
 }
 
 .subtitle{
     text-align:center;
-    color:#777;
+    color:#7b8798;
     font-size:13px;
-    margin-bottom:18px;
+    margin:9px 0 18px;
+}
+
+.google-btn{
+    width:100%;
+    background:#fff;
+    color:#333;
+    border:1px solid #dce3eb;
+    padding:13px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    margin:8px 0 17px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    transition:.2s;
+}
+
+.google-btn:active{
+    background:#f5f9ff;
+    transform:scale(.99);
+}
+
+.google-btn img{
+    width:23px;
+    height:23px;
+}
+
+.google-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#9aa4b2;
+    font-size:12px;
+    margin:4px 0 12px;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    height:1px;
+    background:#e5eaf1;
+    flex:1;
 }
 
 .inp{
     width:100%;
-    padding:13px;
-    border:1px solid #e3dcf5;
+    padding:14px;
+    border:1px solid #dce4ee;
     border-radius:12px;
-    margin:6px 0;
-    background:#faf8ff;
+    margin:7px 0;
+    background:#f8fafc;
     outline:none;
     font-size:14px;
+    color:#172033;
+    transition:.2s;
 }
 
 .inp:focus{
-    border-color:#6a33ff;
+    border-color:#168cff;
+    background:#fff;
+    box-shadow:0 0 0 3px rgba(22,140,255,.08);
 }
 
 .mainbtn{
     width:100%;
-    background:linear-gradient(90deg,#6a33ff,#ff8a00);
+    background:linear-gradient(90deg,#168cff,#43b5ff);
     color:#fff;
     border:none;
     padding:14px;
-    border-radius:14px;
+    border-radius:13px;
     font-weight:800;
-    margin-top:10px;
+    margin-top:12px;
     cursor:pointer;
     font-size:15px;
+    box-shadow:0 4px 12px rgba(22,140,255,.18);
 }
 
 .mainbtn:disabled{
@@ -116,12 +197,12 @@ body{
 
 .msg{
     display:none;
-    padding:11px;
+    padding:12px;
     border-radius:10px;
-    margin-top:12px;
+    margin-top:13px;
     font-size:13px;
     text-align:center;
-    line-height:1.6;
+    line-height:1.7;
     white-space:pre-line;
 }
 
@@ -137,110 +218,153 @@ body{
 
 .note{
     text-align:center;
-    color:#888;
+    color:#929baa;
     font-size:11px;
-    margin-top:14px;
-    line-height:1.7;
+    margin-top:18px;
+    line-height:1.8;
 }
-</style></head><body><div class="top">
+
+@media(max-width:400px){
+    .box{
+        padding:18px 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
     <b>KATRO SHOP</b>
-    <a href="index.html">🏠</a>
-</div><div class="tabs"><div id="tabReg"
-     class="active"
-     onclick="switchMode('reg')">
-    التسجيل
+    <a href="index.html">⌂</a>
 </div>
 
-<div id="tabLog"
-     onclick="switchMode('log')">
-    تسجيل الدخول
+<div class="tabs">
+    <div id="tabReg"
+         class="active"
+         onclick="switchMode('reg')">
+        التسجيل
+    </div>
+
+    <div id="tabLog"
+         onclick="switchMode('log')">
+        تسجيل الدخول
+    </div>
 </div>
 
-</div><div class="box"><div class="logo">
-    K
-</div>
+<div class="box">
 
-<h3 style="text-align:center;">
-    مرحباً بك في KATRO SHOP
-</h3>
+    <div class="logo">K</div>
 
-<div class="subtitle">
-    أنشئ حسابك وابدأ باستخدام المتجر
-</div>
+    <h3 style="text-align:center;">
+        مرحباً بك في KATRO SHOP
+    </h3>
 
-<div id="regFields">
+    <div class="subtitle">
+        أنشئ حسابك وابدأ باستخدام المتجر
+    </div>
 
-    <input
-        id="fname"
-        class="inp"
-        type="text"
-        placeholder="الاسم الأول *">
-
-    <input
-        id="phone"
-        class="inp"
-        type="tel"
-        placeholder="رقم الهاتف *">
-
-    <input
-        id="email"
-        class="inp"
-        type="email"
-        placeholder="البريد الإلكتروني *">
-
-    <input
-        id="pass"
-        class="inp"
-        type="password"
-        placeholder="كلمة السر *">
-
-    <input
-        id="cpass"
-        class="inp"
-        type="password"
-        placeholder="تأكيد كلمة السر *">
-
+    <!-- GOOGLE LOGIN -->
     <button
-        id="registerBtn"
-        class="mainbtn"
-        onclick="doRegister()">
-        إنشاء حساب جديد ✅
+        class="google-btn"
+        id="googleBtn"
+        onclick="signInWithGoogle()">
+
+        <img
+            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+            alt="Google">
+
+        المتابعة باستخدام Google
     </button>
 
+    <div class="divider">أو باستخدام البريد الإلكتروني</div>
+
+    <!-- REGISTER -->
+    <div id="regFields">
+
+        <input
+            id="fname"
+            class="inp"
+            type="text"
+            placeholder="الاسم الأول *"
+            autocomplete="given-name">
+
+        <input
+            id="phone"
+            class="inp"
+            type="tel"
+            placeholder="رقم الهاتف *"
+            autocomplete="tel">
+
+        <input
+            id="email"
+            class="inp"
+            type="email"
+            placeholder="البريد الإلكتروني *"
+            autocomplete="email">
+
+        <input
+            id="pass"
+            class="inp"
+            type="password"
+            placeholder="كلمة السر *"
+            autocomplete="new-password">
+
+        <input
+            id="cpass"
+            class="inp"
+            type="password"
+            placeholder="تأكيد كلمة السر *"
+            autocomplete="new-password">
+
+        <button
+            id="registerBtn"
+            class="mainbtn"
+            onclick="doRegister()">
+
+            إنشاء حساب جديد ✅
+        </button>
+
+    </div>
+
+    <!-- LOGIN -->
+    <div id="logFields" style="display:none">
+
+        <input
+            id="logEmail"
+            class="inp"
+            type="email"
+            placeholder="البريد الإلكتروني"
+            autocomplete="email">
+
+        <input
+            id="logPass"
+            class="inp"
+            type="password"
+            placeholder="كلمة السر"
+            autocomplete="current-password">
+
+        <button
+            id="loginBtn"
+            class="mainbtn"
+            onclick="doLogin()">
+
+            تسجيل الدخول 🔓
+        </button>
+
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <div class="note">
+        بيانات الحساب يتم التعامل معها من خلال Supabase.
+        <br>
+        لا تشارك كلمة السر مع أي شخص.
+    </div>
+
 </div>
 
-<div id="logFields" style="display:none">
-
-    <input
-        id="logEmail"
-        class="inp"
-        type="email"
-        placeholder="البريد الإلكتروني">
-
-    <input
-        id="logPass"
-        class="inp"
-        type="password"
-        placeholder="كلمة السر">
-
-    <button
-        id="loginBtn"
-        class="mainbtn"
-        onclick="doLogin()">
-        تسجيل الدخول 🔓
-    </button>
-
-</div>
-
-<div id="msg" class="msg"></div>
-
-<div class="note">
-    بيانات الحساب يتم التعامل معها من خلال Supabase.
-    <br>
-    لا تشارك كلمة السر مع أي شخص.
-</div>
-
-</div><script>
+<script>
 
 const SUPABASE_URL =
     'https://uwmrzvsygeoequscpinx.supabase.co';
@@ -254,6 +378,69 @@ const supabaseClient =
         SUPABASE_PUBLISHABLE_KEY
     );
 
+
+/* GOOGLE LOGIN */
+
+async function signInWithGoogle(){
+
+    clearMessage();
+
+    const button =
+        document.getElementById('googleBtn');
+
+    button.disabled = true;
+
+    button.innerHTML = 'جاري الانتقال إلى Google...';
+
+    try{
+
+        const {error} =
+            await supabaseClient.auth.signInWithOAuth({
+
+                provider:'google',
+
+                options:{
+                    redirectTo:
+                        window.location.origin + '/wallet.html'
+                }
+
+            });
+
+        if(error){
+
+            showMessage(
+                'تعذر تسجيل الدخول بواسطة Google:\n' +
+                error.message,
+                'error'
+            );
+
+            button.disabled = false;
+
+            button.innerHTML =
+                '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> المتابعة باستخدام Google';
+
+        }
+
+    }catch(error){
+
+        console.error(error);
+
+        showMessage(
+            'حدث خطأ أثناء تسجيل الدخول بواسطة Google.',
+            'error'
+        );
+
+        button.disabled = false;
+
+        button.innerHTML =
+            '<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"> المتابعة باستخدام Google';
+
+    }
+
+}
+
+
+/* SWITCH MODE */
 
 function switchMode(mode){
 
@@ -274,23 +461,29 @@ function switchMode(mode){
     if(mode === 'reg'){
 
         tabReg.classList.add('active');
+
         tabLog.classList.remove('active');
 
         regFields.style.display = '';
+
         logFields.style.display = 'none';
 
     }else{
 
         tabLog.classList.add('active');
+
         tabReg.classList.remove('active');
 
         logFields.style.display = '';
+
         regFields.style.display = 'none';
 
     }
 
 }
 
+
+/* SHOW MESSAGE */
 
 function showMessage(message,type){
 
@@ -299,13 +492,14 @@ function showMessage(message,type){
 
     box.innerText = message;
 
-    box.className =
-        'msg ' + type;
+    box.className = 'msg ' + type;
 
     box.style.display = 'block';
 
 }
 
+
+/* CLEAR MESSAGE */
 
 function clearMessage(){
 
@@ -318,6 +512,8 @@ function clearMessage(){
 
 }
 
+
+/* REGISTER */
 
 async function doRegister(){
 
@@ -410,13 +606,12 @@ async function doRegister(){
 
     button.disabled = true;
 
-    button.innerText =
-        'جاري إنشاء الحساب...';
+    button.innerText = 'جاري إنشاء الحساب...';
 
 
     try{
 
-        const { data, error } =
+        const {data,error} =
             await supabaseClient.auth.signUp({
 
                 email:email,
@@ -479,8 +674,7 @@ async function doRegister(){
 
         setTimeout(function(){
 
-            window.location.href =
-                'wallet.html';
+            window.location.href = 'wallet.html';
 
         },1000);
 
@@ -498,13 +692,14 @@ async function doRegister(){
 
         button.disabled = false;
 
-        button.innerText =
-            'إنشاء حساب جديد ✅';
+        button.innerText = 'إنشاء حساب جديد ✅';
 
     }
 
 }
 
+
+/* LOGIN */
 
 async function doLogin(){
 
@@ -544,18 +739,17 @@ async function doLogin(){
 
     button.disabled = true;
 
-    button.innerText =
-        'جاري تسجيل الدخول...';
+    button.innerText = 'جاري تسجيل الدخول...';
 
 
     try{
 
-        const { data, error } =
+        const {data,error} =
             await supabaseClient.auth.signInWithPassword({
 
-                email: email,
+                email:email,
 
-                password: password
+                password:password
 
             });
 
@@ -596,8 +790,7 @@ async function doLogin(){
 
         setTimeout(function(){
 
-            window.location.href =
-                'wallet.html';
+            window.location.href = 'wallet.html';
 
         },700);
 
@@ -619,19 +812,20 @@ async function doLogin(){
 
         button.disabled = false;
 
-        button.innerText =
-            'تسجيل الدخول 🔓';
+        button.innerText = 'تسجيل الدخول 🔓';
 
     }
 
 }
 
 
+/* CHECK EXISTING SESSION */
+
 async function checkExistingSession(){
 
     try{
 
-        const { data } =
+        const {data} =
             await supabaseClient.auth.getSession();
 
 
@@ -645,8 +839,7 @@ async function checkExistingSession(){
 
             if(go){
 
-                window.location.href =
-                    'wallet.html';
+                window.location.href = 'wallet.html';
 
             }
 
@@ -663,5 +856,7 @@ async function checkExistingSession(){
 
 checkExistingSession();
 
-</script></body>
-    </html>
+</script>
+
+</body>
+</html>
