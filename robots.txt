@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://katro-anime.github.io/katro_shop/sitemap.xml
