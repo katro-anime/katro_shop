@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -318,18 +319,28 @@ function renderOrders(){
   const [label,cls]=statusLabel(x.status,"order");
   const c=document.createElement("div");c.className="card";
   let account={};
-  try{account=typeof x.account_info==="string"?JSON.parse(x.account_info||"{}"):(x.account_info||{});}catch(e){account={};}
+  try{
+   account=typeof x.account_info==="string"
+    ?JSON.parse(x.account_info||"{}")
+    :(x.account_info||{});
+  }catch(e){account={};}
+
+  /* كلمة المرور محفوظة في username داخل account_info */
   const details=[
    ["نوع الشحن",account.account_type],
    ["طريقة الطلب",account.delivery_method],
    ["المنصة",account.platform],
    ["البريد الإلكتروني",account.email],
-   ["اسم المستخدم",account.username],
+   ["كلمة المرور",account.username],
    ["رقم التواصل",x.contact_phone||account.contact_phone||account.phone],
    ["ID اللاعب",x.player_id||account.player_id]
   ];
-  const detailsHtml=details.filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
-   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`).join("");
+
+  const detailsHtml=details
+   .filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
+   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`)
+   .join("");
+
   c.innerHTML=`
    <div class="info">
     <h3>طلب شراء #${escapeHtml(x.order_number||x.id)}</h3>
@@ -483,4 +494,4 @@ async function logout(){
 document.addEventListener("DOMContentLoaded",loadAll);
 </script>
 </body>
- </html>
+</html>
