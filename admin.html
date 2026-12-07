@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,172 +5,83 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة الإدارة | KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
- --blue:#168bff;
- --blue-dark:#0873dc;
- --black:#111827;
- --text:#202938;
- --muted:#687386;
- --border:#e5eaf1;
- --bg:#f5f7fa;
- --white:#fff;
-}
-body{
- font-family:Arial,Tahoma,sans-serif;
- background:var(--bg);
- color:var(--text);
- min-height:100vh;
-}
-header{
- background:#fff;
- padding:15px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:sticky;
- top:0;
- z-index:5;
- border-bottom:1px solid var(--border);
- box-shadow:0 2px 10px #00000008;
-}
+:root{--blue:#168bff;--blue-dark:#0873dc;--black:#111827;--text:#202938;--muted:#687386;--border:#e5eaf1;--bg:#f5f7fa;--white:#fff}
+body{font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border);box-shadow:0 2px 10px #00000008}
 .logo{font-size:22px;font-weight:bold;color:var(--blue)}
-.header-left,.actions,.price-tools{
- display:flex;gap:8px;flex-wrap:wrap;align-items:center
-}
-button{
- border:0;cursor:pointer;font-family:inherit;
- border-radius:9px;padding:10px 14px;font-weight:bold;
- transition:.2s;
-}
+.header-left,.actions,.price-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{border:0;cursor:pointer;font-family:inherit;border-radius:9px;padding:10px 14px;font-weight:bold;transition:.2s}
 button:hover{filter:brightness(.95);transform:translateY(-1px)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .logout,.reject,.admin-cancel{background:#dc3545;color:#fff}
 .refresh{background:var(--blue);color:#fff}
 .approve,.save-price{background:#111827;color:#fff}
+.save-method{background:#168bff;color:#fff}
 .view{background:#e8f3ff;color:#0873dc}
-.nav{
- display:flex;gap:8px;flex-wrap:wrap;
- margin-bottom:18px;
-}
-.nav button{
- background:#fff;color:#303b4c;
- border:1px solid var(--border);
- padding:12px 17px;
-}
-.nav button.active{
- background:var(--blue);color:#fff;border-color:var(--blue)
-}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.nav button{background:#fff;color:#303b4c;border:1px solid var(--border);padding:12px 17px}
+.nav button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .container{width:min(1100px,94%);margin:24px auto}
-.welcome,.section,.stat{
- background:#fff;border:1px solid var(--border);
- border-radius:15px;padding:19px;margin-bottom:18px;
-}
-.welcome{
- border-top:4px solid var(--blue);
-}
+.welcome,.section,.stat{background:#fff;border:1px solid var(--border);border-radius:15px;padding:19px;margin-bottom:18px}
+.welcome{border-top:4px solid var(--blue)}
 .welcome h2{color:#111827;margin-bottom:8px}
-.welcome p,.info p,.price-note{
- color:var(--muted);line-height:1.9;
-}
+.welcome p,.info p,.price-note{color:var(--muted);line-height:1.9}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stat-title{color:var(--muted);font-size:14px}
-.stat-number{
- color:var(--blue);font-size:27px;font-weight:bold;margin-top:8px
-}
-.section-title{
- font-size:20px;font-weight:bold;margin-bottom:15px;color:#111827
-}
-.card{
- background:#fff;border:1px solid var(--border);
- border-radius:12px;padding:16px;margin:10px 0;
- box-shadow:0 3px 12px #00000005;
-}
-.row{
- display:flex;justify-content:space-between;
- gap:12px;align-items:center;flex-wrap:wrap;
-}
+.stat-number{color:var(--blue);font-size:27px;font-weight:bold;margin-top:8px}
+.section-title{font-size:20px;font-weight:bold;margin-bottom:15px;color:#111827}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 3px 12px #00000005}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .info{flex:1;min-width:220px}
 .info h3{margin-bottom:8px;color:#111827}
 .amount{color:var(--blue);font-weight:bold}
 .actions{margin-top:12px}
-.status{
- display:inline-block;padding:5px 9px;border-radius:7px;
- font-size:12px;margin-top:7px;font-weight:bold;
-}
+.status{display:inline-block;padding:5px 9px;border-radius:7px;font-size:12px;margin-top:7px;font-weight:bold}
 .pending{background:#fff4d6;color:#946200}
 .processing{background:#e8f3ff;color:#0873dc}
 .completed{background:#e4f8ec;color:#168348}
 .rejected{background:#ffe8e8;color:#c62828}
 .admin-cancelled{background:#f0eaff;color:#6941a5}
 .empty,.loading{text-align:center;color:#788395;padding:25px}
-.error,.success{
- padding:13px;border-radius:9px;margin-bottom:12px;
- display:none;white-space:pre-wrap;
-}
+.error,.success{padding:13px;border-radius:9px;margin-bottom:12px;display:none;white-space:pre-wrap}
 .error{background:#fff0f0;color:#bd2525;border:1px solid #ffd0d0}
 .success{background:#e9f9ef;color:#167b3e;border:1px solid #c6efd4}
 .price-tools{margin-bottom:12px}
-.price-search,.price-input{
- background:#fff;color:#111827;border:1px solid #dce3ec;
- border-radius:8px;padding:11px;font-family:inherit;
-}
+.price-search,.price-input,.delivery-select{background:#fff;color:#111827;border:1px solid #dce3ec;border-radius:8px;padding:11px;font-family:inherit;width:100%}
 .price-search{flex:1;min-width:180px}
-.price-item{
- display:grid;grid-template-columns:minmax(0,1fr) 150px auto;
- gap:10px;align-items:center;
-}
+.price-item{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;align-items:center}
 .price-item p{color:var(--muted);font-size:13px;line-height:1.7}
 .price-input{width:100%}
 .price-note{margin-bottom:12px}
-.modal{
- position:fixed;inset:0;background:#0009;
- display:none;align-items:center;justify-content:center;
- padding:15px;z-index:10;
-}
-.modal-box{
- background:#fff;border-radius:15px;padding:18px;
- width:min(600px,100%);max-height:90vh;overflow:auto;
-}
-.modal img{
- width:100%;max-height:480px;object-fit:contain;margin-top:12px
-}
-.cancel-reason{
- color:#7541a5;background:#f4edff;
- padding:9px;border-radius:8px;margin-top:8px;line-height:1.7;
-}
+.delivery-tools{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+.delivery-tools label{display:block;font-size:13px;font-weight:bold;color:#526174;margin-bottom:6px}
+.delivery-select{min-height:42px}
+.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
+.modal-box{background:#fff;border-radius:15px;padding:18px;width:min(600px,100%);max-height:90vh;overflow:auto}
+.modal img{width:100%;max-height:480px;object-fit:contain;margin-top:12px}
+.cancel-reason{color:#7541a5;background:#f4edff;padding:9px;border-radius:8px;margin-top:8px;line-height:1.7}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{
- background:#f0f3f7;color:#384456;
- border:1px solid #e3e8ef;
-}
-.tabs button.active{
- background:var(--blue);color:#fff;border-color:var(--blue)
-}
-.page{display:none}
-.page.active{display:block}
-.detail{
- background:#f7faff;border:1px solid #dceaff;
- border-radius:8px;padding:10px;margin-top:10px;line-height:1.9;
-}
+.tabs button{background:#f0f3f7;color:#384456;border:1px solid #e3e8ef}
+.tabs button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.page{display:none}.page.active{display:block}
+.detail{background:#f7faff;border:1px solid #dceaff;border-radius:8px;padding:10px;margin-top:10px;line-height:1.9}
 .detail b{color:var(--blue-dark)}
 @media(max-width:650px){
- .stats{grid-template-columns:1fr}
- .price-item{grid-template-columns:1fr 1fr}
- .price-product-info{grid-column:1/-1}
- .price-item .save-price{width:100%}
- header{padding:12px}
- .logo{font-size:18px}
- .nav button{flex:1}
- .header-left button{padding:9px}
+.stats{grid-template-columns:1fr}
+.price-item{grid-template-columns:1fr 1fr}
+.price-product-info{grid-column:1/-1}
+.price-item .save-price{width:100%}
+.delivery-tools{grid-template-columns:1fr}
+.delivery-tools button{width:100%}
+header{padding:12px}.logo{font-size:18px}
+.nav button{flex:1}
+.header-left button{padding:9px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">KATRO SHOP</div>
  <div class="header-left">
@@ -181,15 +91,12 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 </header>
 
 <div class="container">
-
  <div id="errorBox" class="error"></div>
  <div id="successBox" class="success"></div>
-
  <div class="welcome">
   <h2>لوحة تحكم KATRO SHOP</h2>
   <p id="adminName">جاري التحقق من الحساب...</p>
  </div>
-
  <nav class="nav">
   <button class="active" onclick="showPage('home',this)">الرئيسية</button>
   <button onclick="showPage('orders',this)">طلبات الشراء</button>
@@ -199,18 +106,9 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
  <section id="home" class="page active">
   <div class="stats">
-   <div class="stat">
-    <div class="stat-title">طلبات شحن المحفظة المعلقة</div>
-    <div class="stat-number" id="pendingCount">0</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">طلبات الشراء</div>
-    <div class="stat-number" id="ordersCount">0</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">إجمالي الشحنات المعلقة</div>
-    <div class="stat-number" id="pendingAmount">0</div>
-   </div>
+   <div class="stat"><div class="stat-title">طلبات شحن المحفظة المعلقة</div><div class="stat-number" id="pendingCount">0</div></div>
+   <div class="stat"><div class="stat-title">طلبات الشراء</div><div class="stat-number" id="ordersCount">0</div></div>
+   <div class="stat"><div class="stat-title">إجمالي الشحنات المعلقة</div><div class="stat-number" id="pendingAmount">0</div></div>
   </div>
  </section>
 
@@ -243,17 +141,15 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 
  <section id="products" class="page">
   <div class="section">
-   <div class="section-title">إدارة أسعار المنتجات</div>
-   <p class="price-note">عدّل السعر ثم اضغط حفظ السعر. سيتم تحديثه في المتجر بعد نجاح الحفظ.</p>
+   <div class="section-title">إدارة المنتجات والأسعار وطريقة الطلب</div>
+   <p class="price-note">يمكنك تعديل سعر كل منتج وتحديد طريقة الشحن الخاصة به بشكل مستقل، ثم حفظ كل إعداد بزرّه.</p>
    <div class="price-tools">
-    <input id="productSearch" class="price-search" type="search"
-     placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
+    <input id="productSearch" class="price-search" type="search" placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
     <button class="refresh" onclick="loadProducts()">تحديث المنتجات</button>
    </div>
    <div id="productsContainer" class="loading">جاري تحميل المنتجات...</div>
   </div>
  </section>
-
 </div>
 
 <div id="proofModal" class="modal" onclick="if(event.target===this)closeProof()">
@@ -276,296 +172,164 @@ let allTopups=[];
 let currentOrderFilter="all";
 let currentTopupFilter="pending";
 
+const DELIVERY_METHODS=[
+ {value:"auto",label:"تلقائي / النظام القديم"},
+ {value:"freefire_both",label:"Free Fire - الحساب و ID"},
+ {value:"account_only",label:"الشحن عبر الحساب فقط"},
+ {value:"player_id",label:"الشحن عبر ID اللاعب فقط"},
+ {value:"account_credentials",label:"بيانات حساب (منصة + بريد + كلمة مرور)"},
+ {value:"email",label:"البريد الإلكتروني فقط"},
+ {value:"phone",label:"رقم الهاتف"},
+ {value:"redeem_code",label:"كود شحن / استرداد"}
+];
+
 function escapeHtml(v){
- return String(v??"")
- .replace(/&/g,"&amp;")
- .replace(/</g,"&lt;")
- .replace(/>/g,"&gt;")
- .replace(/"/g,"&quot;")
- .replace(/'/g,"&#039;");
+ return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
-
 function formatDate(v){
- return v?new Date(v).toLocaleString("en-US",{
-  dateStyle:"medium",timeStyle:"short"
- }):"غير متوفر";
+ return v?new Date(v).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):"غير متوفر";
 }
-
 function showError(m){
- const e=document.getElementById("errorBox");
- e.textContent=m;
- e.style.display="block";
+ const e=document.getElementById("errorBox");e.textContent=m;e.style.display="block";
  document.getElementById("successBox").style.display="none";
 }
-
 function showSuccess(m){
- const e=document.getElementById("successBox");
- e.textContent=m;
- e.style.display="block";
+ const e=document.getElementById("successBox");e.textContent=m;e.style.display="block";
  document.getElementById("errorBox").style.display="none";
  setTimeout(()=>e.style.display="none",4500);
 }
-
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
 }
-
 async function checkAdmin(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
-
- if(sessionError||!session){
-  location.href="login.html";
-  return false;
- }
-
+ if(sessionError||!session){location.href="login.html";return false;}
  currentUser=session.user;
-
- const {data:p,error}=await supabaseClient
-  .from("profiles")
-  .select("full_name,role")
-  .eq("id",currentUser.id)
-  .single();
-
- if(error||!p){
-  showError("تعذر قراءة بيانات الحساب: "+(error?.message||""));
-  return false;
- }
-
+ const {data:p,error}=await supabaseClient.from("profiles").select("full_name,role").eq("id",currentUser.id).single();
+ if(error||!p){showError("تعذر قراءة بيانات الحساب: "+(error?.message||""));return false;}
  if(p.role!=="admin"){
   document.body.innerHTML="<h2 style='padding:40px;text-align:center;color:#111'>غير مصرح: هذا الحساب ليس حساب مدير.</h2>";
   return false;
  }
-
- document.getElementById("adminName").textContent=
-  "مرحباً "+(p.full_name||"مدير المتجر");
-
+ document.getElementById("adminName").textContent="مرحباً "+(p.full_name||"مدير المتجر");
  return true;
 }
-
 function statusLabel(s,kind){
  if(s==="admin_cancelled")return ["ملغي إداريًا","admin-cancelled"];
-
  if(kind==="topup"){
   if(s==="pending")return ["قيد المراجعة","pending"];
   if(s==="approved")return ["مكتمل","completed"];
   return [s||"غير محدد",""];
  }
-
- const map={
-  pending:["جديد","pending"],
-  processing:["جاري التنفيذ","processing"],
-  completed:["مكتمل","completed"],
-  rejected:["مرفوض","rejected"]
- };
-
+ const map={pending:["جديد","pending"],processing:["جاري التنفيذ","processing"],completed:["مكتمل","completed"],rejected:["مرفوض","rejected"]};
  return map[s]||[s||"غير محدد",""];
 }
 
 /* طلبات شحن المحفظة */
-
 async function loadTopups(){
  const box=document.getElementById("topupsContainer");
  box.innerHTML='<div class="loading">جاري تحميل الطلبات...</div>';
-
- const {data,error}=await supabaseClient
-  .from("topup_requests")
-  .select("id,request_number,user_id,amount,payment_method,sender_name,sender_phone,proof_url,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.innerHTML='<div class="empty">تعذر تحميل طلبات الشحن: '+escapeHtml(error.message)+'</div>';
-  return;
- }
-
+ const {data,error}=await supabaseClient.from("topup_requests")
+ .select("id,request_number,user_id,amount,payment_method,sender_name,sender_phone,proof_url,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
+ .order("created_at",{ascending:false});
+ if(error){box.innerHTML='<div class="empty">تعذر تحميل طلبات الشحن: '+escapeHtml(error.message)+'</div>';return;}
  allTopups=data||[];
-
  const pending=allTopups.filter(x=>x.status==="pending");
-
  document.getElementById("pendingCount").textContent=pending.length;
- document.getElementById("pendingAmount").textContent=
-  pending.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-US")+" ج.س";
-
+ document.getElementById("pendingAmount").textContent=pending.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-US")+" ج.س";
  renderTopups();
 }
-
 function filterTopups(status,btn){
  currentTopupFilter=status;
  document.querySelectorAll("#topupTabs button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- renderTopups();
+ btn.classList.add("active");renderTopups();
 }
-
 function renderTopups(){
  const box=document.getElementById("topupsContainer");
  const data=allTopups.filter(x=>x.status===currentTopupFilter);
-
- if(!data.length){
-  box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';
-  return;
- }
-
+ if(!data.length){box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';return;}
  box.innerHTML="";
-
  data.forEach(x=>{
   const [label,cls]=statusLabel(x.status,"topup");
-  const c=document.createElement("div");
-  c.className="card";
-
+  const c=document.createElement("div");c.className="card";
   c.innerHTML=`
-   <div class="row">
-    <div class="info">
-     <h3>طلب شحن #${escapeHtml(x.request_number||x.id)}</h3>
-     <p>المبلغ: <b>${Number(x.amount||0).toLocaleString("en-US")} ج.س</b></p>
-     <p>الاسم: ${escapeHtml(x.sender_name||"غير متوفر")}</p>
-     <p>الهاتف: ${escapeHtml(x.sender_phone||"غير متوفر")}</p>
-     <p>طريقة الدفع: ${escapeHtml(x.payment_method||"غير متوفر")}</p>
-     <p>التاريخ: ${formatDate(x.created_at)}</p>
-     <span class="status ${cls}">${label}</span>
-     ${x.admin_cancel_reason?`<div class="cancel-reason">سبب الإلغاء الإداري: ${escapeHtml(x.admin_cancel_reason)}<br>التاريخ: ${formatDate(x.admin_cancelled_at)}</div>`:""}
-     ${x.admin_note?`<p>ملاحظة: ${escapeHtml(x.admin_note)}</p>`:""}
-    </div>
-    <div class="amount">${Number(x.amount||0).toLocaleString("en-US")} ج.س</div>
-   </div>
+   <div class="row"><div class="info">
+    <h3>طلب شحن #${escapeHtml(x.request_number||x.id)}</h3>
+    <p>المبلغ: <b>${Number(x.amount||0).toLocaleString("en-US")} ج.س</b></p>
+    <p>الاسم: ${escapeHtml(x.sender_name||"غير متوفر")}</p>
+    <p>الهاتف: ${escapeHtml(x.sender_phone||"غير متوفر")}</p>
+    <p>طريقة الدفع: ${escapeHtml(x.payment_method||"غير متوفر")}</p>
+    <p>التاريخ: ${formatDate(x.created_at)}</p>
+    <span class="status ${cls}">${label}</span>
+    ${x.admin_cancel_reason?`<div class="cancel-reason">سبب الإلغاء الإداري: ${escapeHtml(x.admin_cancel_reason)}<br>التاريخ: ${formatDate(x.admin_cancelled_at)}</div>`:""}
+    ${x.admin_note?`<p>ملاحظة: ${escapeHtml(x.admin_note)}</p>`:""}
+   </div><div class="amount">${Number(x.amount||0).toLocaleString("en-US")} ج.س</div></div>
    <div class="actions">
     ${x.proof_url?`<button class="view" onclick='showProof(${JSON.stringify(x.proof_url)})'>مشاهدة الإيصال</button>`:""}
-    ${x.status==="pending"?`
-     <button class="approve" onclick="approveTopup('${x.id}')">اعتماد الشحن</button>
-     <button class="admin-cancel" onclick="cancelTopup('${x.id}')">إلغاء</button>
-    `:""}
-   </div>
-  `;
-
+    ${x.status==="pending"?`<button class="approve" onclick="approveTopup('${x.id}')">اعتماد الشحن</button><button class="admin-cancel" onclick="cancelTopup('${x.id}')">إلغاء</button>`:""}
+   </div>`;
   box.appendChild(c);
  });
 }
-
 async function approveTopup(id){
  if(!confirm("هل أنت متأكد من اعتماد طلب الشحن؟ سيتم إضافة المبلغ إلى محفظة العميل."))return;
-
- const {error}=await supabaseClient.rpc("approve_topup_request",{
-  p_request_id:id
- });
-
- if(error){
-  showError("تعذر اعتماد الشحن: "+error.message);
-  return;
- }
-
- showSuccess("تم اعتماد الشحن وإضافة الرصيد.");
- await loadTopups();
+ const {error}=await supabaseClient.rpc("approve_topup_request",{p_request_id:id});
+ if(error){showError("تعذر اعتماد الشحن: "+error.message);return;}
+ showSuccess("تم اعتماد الشحن وإضافة الرصيد.");await loadTopups();
 }
-
 async function cancelTopup(id){
  if(!confirm("تأكيد إلغاء طلب شحن المحفظة؟ لن تتم إضافة أي مبلغ إلى محفظة العميل."))return;
-
  const reason=prompt("اكتب سبب الإلغاء الإداري:");
  if(reason===null)return;
-
- if(!reason.trim()){
-  showError("يجب كتابة سبب الإلغاء.");
-  return;
- }
-
- const payload={
-  status:"admin_cancelled",
-  admin_cancel_reason:reason.trim(),
-  admin_cancelled_at:new Date().toISOString(),
-  admin_cancelled_by:currentUser.id
- };
-
- const {data,error}=await supabaseClient
-  .from("topup_requests")
-  .update(payload)
-  .eq("id",id)
-  .eq("status","pending")
-  .select("id")
-  .maybeSingle();
-
- if(error){
-  showError("تعذر إلغاء طلب الشحن: "+error.message);
-  return;
- }
-
- if(!data){
-  showError("لم يتم إلغاء الطلب. ربما تغيرت حالته أو لا تملك صلاحية التعديل.");
-  return;
- }
-
- showSuccess("تم إلغاء طلب الشحن. لم تتم أي حركة مالية.");
- await loadTopups();
+ if(!reason.trim()){showError("يجب كتابة سبب الإلغاء.");return;}
+ const payload={status:"admin_cancelled",admin_cancel_reason:reason.trim(),admin_cancelled_at:new Date().toISOString(),admin_cancelled_by:currentUser.id};
+ const {data,error}=await supabaseClient.from("topup_requests").update(payload).eq("id",id).eq("status","pending").select("id").maybeSingle();
+ if(error){showError("تعذر إلغاء طلب الشحن: "+error.message);return;}
+ if(!data){showError("لم يتم إلغاء الطلب. ربما تغيرت حالته أو لا تملك صلاحية التعديل.");return;}
+ showSuccess("تم إلغاء طلب الشحن. لم تتم أي حركة مالية.");await loadTopups();
 }
 
 /* طلبات الشراء */
-
 async function loadOrders(){
  const box=document.getElementById("ordersContainer");
  box.innerHTML='<div class="loading">جاري تحميل الطلبات...</div>';
-
- const {data,error}=await supabaseClient
-  .from("orders")
-  .select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
-  .order("created_at",{ascending:false});
-
- if(error){
-  box.innerHTML='<div class="empty">تعذر تحميل طلبات الشراء: '+escapeHtml(error.message)+'</div>';
-  return;
- }
-
+ const {data,error}=await supabaseClient.from("orders")
+ .select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
+ .order("created_at",{ascending:false});
+ if(error){box.innerHTML='<div class="empty">تعذر تحميل طلبات الشراء: '+escapeHtml(error.message)+'</div>';return;}
  allOrders=data||[];
  document.getElementById("ordersCount").textContent=allOrders.length;
  renderOrders();
 }
-
 function filterOrders(status,btn){
  currentOrderFilter=status;
  document.querySelectorAll("#orderTabs button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");
- renderOrders();
+ btn.classList.add("active");renderOrders();
 }
-
 function renderOrders(){
  const box=document.getElementById("ordersContainer");
-
- const data=currentOrderFilter==="all"
-  ?allOrders
-  :allOrders.filter(x=>x.status===currentOrderFilter);
-
- if(!data.length){
-  box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';
-  return;
- }
-
+ const data=currentOrderFilter==="all"?allOrders:allOrders.filter(x=>x.status===currentOrderFilter);
+ if(!data.length){box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';return;}
  box.innerHTML="";
-
  data.forEach(x=>{
   const [label,cls]=statusLabel(x.status,"order");
-  const c=document.createElement("div");
-  c.className="card";
-
+  const c=document.createElement("div");c.className="card";
   let account={};
-  try{
-   account=typeof x.account_info==="string"
-    ?JSON.parse(x.account_info||"{}")
-    :(x.account_info||{});
-  }catch(e){account={};}
-
+  try{account=typeof x.account_info==="string"?JSON.parse(x.account_info||"{}"):(x.account_info||{});}catch(e){account={};}
   const details=[
    ["نوع الشحن",account.account_type],
+   ["طريقة الطلب",account.delivery_method],
    ["المنصة",account.platform],
    ["البريد الإلكتروني",account.email],
    ["اسم المستخدم",account.username],
    ["رقم التواصل",x.contact_phone||account.contact_phone||account.phone],
    ["ID اللاعب",x.player_id||account.player_id]
   ];
-
-  const detailsHtml=details
-   .filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
-   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`)
-   .join("");
-
+  const detailsHtml=details.filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
+   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`).join("");
   c.innerHTML=`
    <div class="info">
     <h3>طلب شراء #${escapeHtml(x.order_number||x.id)}</h3>
@@ -573,270 +337,150 @@ function renderOrders(){
     <p>القسم: ${escapeHtml(x.game_key||"غير محدد")}</p>
     <p>الكمية: ${escapeHtml(x.quantity)}</p>
     <p>السعر: <b>${Number(x.total_price||0).toLocaleString("en-US")} ج.س</b></p>
-
     ${detailsHtml?`<div class="detail"><b>بيانات الشحن</b>${detailsHtml}</div>`:"<div class='detail'>لا توجد بيانات شحن محفوظة لهذا الطلب.</div>"}
-
     <p>التاريخ: ${formatDate(x.created_at)}</p>
     <span class="status ${cls}">${label}</span>
-
     ${x.admin_cancel_reason?`<div class="cancel-reason">سبب الإلغاء الإداري: ${escapeHtml(x.admin_cancel_reason)}<br>التاريخ: ${formatDate(x.admin_cancelled_at)}</div>`:""}
     ${x.admin_note?`<p>ملاحظة: ${escapeHtml(x.admin_note)}</p>`:""}
    </div>
-
    <div class="actions">
-    ${x.status==="pending"?`
-     <button class="view" onclick="updateOrder('${x.id}','processing')">بدء التنفيذ</button>
-     <button class="reject" onclick="rejectOrder('${x.id}')">رفض الطلب</button>
-    `:""}
-
-    ${x.status==="processing"?`
-     <button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب</button>
-    `:""}
-
-    ${["pending","processing"].includes(x.status)?`
-     <button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري واسترداد المبلغ</button>
-    `:""}
-   </div>
-  `;
-
+    ${x.status==="pending"?`<button class="view" onclick="updateOrder('${x.id}','processing')">بدء التنفيذ</button><button class="reject" onclick="rejectOrder('${x.id}')">رفض الطلب</button>`:""}
+    ${x.status==="processing"?`<button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب</button>`:""}
+    ${["pending","processing"].includes(x.status)?`<button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري واسترداد المبلغ</button>`:""}
+   </div>`;
   box.appendChild(c);
  });
 }
-
 async function updateOrder(id,status){
- const {error}=await supabaseClient
-  .from("orders")
-  .update({status,updated_at:new Date().toISOString()})
-  .eq("id",id);
-
- if(error){
-  showError("تعذر تحديث حالة الطلب: "+error.message);
-  return;
- }
-
- showSuccess(status==="completed"?"تم إكمال الطلب.":"تم تحويل الطلب إلى قيد التنفيذ.");
- await loadOrders();
+ const {error}=await supabaseClient.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id);
+ if(error){showError("تعذر تحديث حالة الطلب: "+error.message);return;}
+ showSuccess(status==="completed"?"تم إكمال الطلب.":"تم تحويل الطلب إلى قيد التنفيذ.");await loadOrders();
 }
-
-/* رفض الطلب لا يعيد المبلغ */
-
 async function rejectOrder(id){
  const reason=prompt("اكتب سبب رفض الطلب:");
  if(reason===null)return;
-
- const {data,error}=await supabaseClient
-  .from("orders")
-  .update({
-   status:"rejected",
-   admin_note:reason.trim()||"تم رفض الطلب",
-   updated_at:new Date().toISOString()
-  })
-  .eq("id",id)
-  .in("status",["pending","processing"])
-  .select("id")
-  .maybeSingle();
-
- if(error){
-  showError("تعذر رفض الطلب: "+error.message);
-  return;
- }
-
- if(!data){
-  showError("لم يتم رفض الطلب. ربما تمت معالجته مسبقاً.");
-  return;
- }
-
- showSuccess("تم رفض الطلب. لم يتم إرجاع أي مبلغ.");
- await loadOrders();
+ const {data,error}=await supabaseClient.from("orders")
+ .update({status:"rejected",admin_note:reason.trim()||"تم رفض الطلب",updated_at:new Date().toISOString()})
+ .eq("id",id).in("status",["pending","processing"]).select("id").maybeSingle();
+ if(error){showError("تعذر رفض الطلب: "+error.message);return;}
+ if(!data){showError("لم يتم رفض الطلب. ربما تمت معالجته مسبقاً.");return;}
+ showSuccess("تم رفض الطلب. لم يتم إرجاع أي مبلغ.");await loadOrders();
 }
-
-/* إلغاء إداري للشراء مع استرداد المبلغ مرة واحدة */
-
 async function adminCancelOrder(id){
  if(!confirm("تأكيد الإلغاء الإداري؟ سيتم إعادة قيمة الطلب إلى محفظة العميل."))return;
-
  const reason=prompt("اكتب سبب الإلغاء الإداري:");
  if(reason===null)return;
-
- if(!reason.trim()){
-  showError("يجب كتابة سبب الإلغاء.");
-  return;
- }
-
- const {data,error}=await supabaseClient.rpc("admin_cancel_order",{
-  p_order_id:id,
-  p_reason:reason.trim()
- });
-
- if(error){
-  showError("تعذر إلغاء الطلب واسترداد المبلغ: "+error.message);
-  return;
- }
-
- if(data && data.success===false){
-  showError(data.message||"لم تتم عملية الإلغاء.");
-  return;
- }
-
- const refund=data?.refund_amount;
- const balance=data?.new_balance;
-
- showSuccess(
-  "تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
-  (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
-  (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":"")
- );
-
+ if(!reason.trim()){showError("يجب كتابة سبب الإلغاء.");return;}
+ const {data,error}=await supabaseClient.rpc("admin_cancel_order",{p_order_id:id,p_reason:reason.trim()});
+ if(error){showError("تعذر إلغاء الطلب واسترداد المبلغ: "+error.message);return;}
+ if(data&&data.success===false){showError(data.message||"لم تتم عملية الإلغاء.");return;}
+ const refund=data?.refund_amount,balance=data?.new_balance;
+ showSuccess("تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
+ (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
+ (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":""));
  await loadOrders();
 }
 
-/* إدارة المنتجات والأسعار */
-
+/* إدارة المنتجات والأسعار وطريقة الطلب */
 async function loadProducts(){
  const box=document.getElementById("productsContainer");
  box.innerHTML='<div class="loading">جاري تحميل المنتجات...</div>';
-
- const {data,error}=await supabaseClient
-  .from("products")
-  .select("id,game_key,name,description,price,active")
-  .order("game_key",{ascending:true})
-  .order("id",{ascending:true});
-
- if(error){
-  box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';
-  return;
- }
-
+ const {data,error}=await supabaseClient.from("products")
+ .select("id,game_key,name,description,price,active,delivery_method")
+ .order("game_key",{ascending:true}).order("id",{ascending:true});
+ if(error){box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';return;}
  adminProducts=data||[];
  renderAdminProducts(adminProducts);
 }
-
 function renderAdminProducts(products){
  const box=document.getElementById("productsContainer");
-
- if(!products.length){
-  box.innerHTML='<div class="empty">لا توجد منتجات مطابقة.</div>';
-  return;
- }
-
+ if(!products.length){box.innerHTML='<div class="empty">لا توجد منتجات مطابقة.</div>';return;}
  box.innerHTML="";
-
  products.forEach(p=>{
-  const c=document.createElement("div");
-  c.className="card price-item";
-
-  const info=document.createElement("div");
-  info.className="price-product-info";
-
-  const h=document.createElement("h3");
-  h.textContent=p.name||("منتج #"+p.id);
-
+  const c=document.createElement("div");c.className="card price-item";
+  const info=document.createElement("div");info.className="price-product-info";
+  const h=document.createElement("h3");h.textContent=p.name||("منتج #"+p.id);
   const d=document.createElement("p");
-  d.textContent="القسم: "+(p.game_key||"غير محدد")+
-   " | الحالة: "+(p.active?"متاح":"غير نشط")+
-   (p.description?" | "+p.description:"");
-
+  d.textContent="القسم: "+(p.game_key||"غير محدد")+" | الحالة: "+(p.active?"متاح":"غير نشط")+(p.description?" | "+p.description:"");
   info.append(h,d);
-
   const wrap=document.createElement("div");
-  const input=document.createElement("input");
-  input.className="price-input";
-  input.type="number";
-  input.min="0";
-  input.step="0.01";
-  input.id="product-price-"+p.id;
-  input.value=p.price??"";
+  const input=document.createElement("input");input.className="price-input";input.type="number";input.min="0";input.step="0.01";input.id="product-price-"+p.id;input.value=p.price??"";
   wrap.appendChild(input);
-
-  const btn=document.createElement("button");
-  btn.className="save-price";
-  btn.textContent="حفظ السعر";
-  btn.onclick=()=>saveProductPrice(p.id);
-
-  c.append(info,wrap,btn);
-  box.appendChild(c);
+  const btn=document.createElement("button");btn.className="save-price";btn.textContent="حفظ السعر";btn.onclick=()=>saveProductPrice(p.id);
+  const delivery=document.createElement("div");delivery.className="delivery-tools";
+  const deliveryWrap=document.createElement("div");
+  const label=document.createElement("label");label.htmlFor="product-delivery-"+p.id;label.textContent="طريقة تنفيذ الطلب لهذا المنتج";
+  const select=document.createElement("select");select.className="delivery-select";select.id="product-delivery-"+p.id;
+  DELIVERY_METHODS.forEach(method=>{
+   const option=document.createElement("option");option.value=method.value;option.textContent=method.label;select.appendChild(option);
+  });
+  select.value=DELIVERY_METHODS.some(m=>m.value===p.delivery_method)?p.delivery_method:"auto";
+  deliveryWrap.append(label,select);
+  const save=document.createElement("button");save.className="save-method";save.textContent="حفظ طريقة الطلب";save.onclick=()=>saveProductDeliveryMethod(p.id);
+  delivery.append(deliveryWrap,save);
+  c.append(info,wrap,btn,delivery);box.appendChild(c);
  });
 }
-
 function filterProducts(){
  const t=document.getElementById("productSearch").value.trim().toLowerCase();
-
  renderAdminProducts(adminProducts.filter(p=>
   String(p.name||"").toLowerCase().includes(t)||
   String(p.game_key||"").toLowerCase().includes(t)||
   String(p.id).includes(t)
  ));
 }
-
 async function saveProductPrice(id){
  const input=document.getElementById("product-price-"+id);
- const raw=input.value.trim();
- const price=Number(raw);
-
- if(raw===""||!Number.isFinite(price)||price<0){
-  showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");
-  input.focus();
-  return;
- }
-
+ const raw=input.value.trim(),price=Number(raw);
+ if(raw===""||!Number.isFinite(price)||price<0){showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");input.focus();return;}
  const btn=input.closest(".price-item").querySelector(".save-price");
- btn.disabled=true;
- btn.textContent="جارٍ الحفظ...";
-
+ btn.disabled=true;btn.textContent="جارٍ الحفظ...";
  try{
-  const {data,error}=await supabaseClient
-   .from("products")
-   .update({price})
-   .eq("id",id)
-   .select("id,price")
-   .maybeSingle();
-
+  const {data,error}=await supabaseClient.from("products").update({price}).eq("id",id).select("id,price").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم تحديث المنتج. تحقق من صلاحيات RLS.");
-
+  const p=adminProducts.find(x=>String(x.id)===String(id));if(p)p.price=data.price;
+  input.value=data.price;showSuccess("تم تحديث سعر المنتج بنجاح.");
+ }catch(e){showError("تعذر تحديث السعر: "+e.message);}
+ finally{btn.disabled=false;btn.textContent="حفظ السعر";}
+}
+async function saveProductDeliveryMethod(id){
+ const select=document.getElementById("product-delivery-"+id);
+ if(!select)return;
+ const method=select.value;
+ const btn=select.closest(".delivery-tools").querySelector("button");
+ btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+ try{
+  const {data,error}=await supabaseClient.from("products")
+   .update({delivery_method:method}).eq("id",id)
+   .select("id,delivery_method").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("لم يتم حفظ طريقة الطلب. تحقق من صلاحيات RLS.");
   const p=adminProducts.find(x=>String(x.id)===String(id));
-  if(p)p.price=data.price;
-
-  input.value=data.price;
-  showSuccess("تم تحديث سعر المنتج بنجاح.");
-
- }catch(e){
-  showError("تعذر تحديث السعر: "+e.message);
- }finally{
-  btn.disabled=false;
-  btn.textContent="حفظ السعر";
- }
+  if(p)p.delivery_method=data.delivery_method;
+  showSuccess("تم حفظ طريقة الطلب لهذا المنتج بنجاح.");
+ }catch(e){showError("تعذر حفظ طريقة الطلب: "+e.message);}
+ finally{btn.disabled=false;btn.textContent="حفظ طريقة الطلب";}
 }
 
 /* وظائف عامة */
-
 async function loadAll(){
  if(!await checkAdmin())return;
-
- await Promise.all([
-  loadTopups(),
-  loadOrders(),
-  loadProducts()
- ]);
+ await Promise.all([loadTopups(),loadOrders(),loadProducts()]);
 }
-
 function showProof(url){
  document.getElementById("proofImage").src=url;
  document.getElementById("proofModal").style.display="flex";
 }
-
 function closeProof(){
  document.getElementById("proofModal").style.display="none";
  document.getElementById("proofImage").src="";
 }
-
 async function logout(){
  await supabaseClient.auth.signOut();
  location.href="login.html";
 }
-
 document.addEventListener("DOMContentLoaded",loadAll);
 </script>
-
 </body>
-</html>
+ </html>
