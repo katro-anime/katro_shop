@@ -8,34 +8,34 @@
 <meta name="description" content="كاترو شوب - متجر سوداني لشحن الألعاب وشراء البطاقات الرقمية والخدمات الإلكترونية.">
 <meta name="theme-color" content="#168bff">
 <link rel="canonical" href="https://katro-anime.github.io/katro_shop/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#168bff;--blue2:#0874e8;--dark:#172033;--muted:#8993a3;--bg:#f5f7fb;--line:#e9eef5}
+:root{--blue:#168bff;--dark:#172033;--muted:#8993a3;--bg:#f5f7fb;--line:#e9eef5}
 body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
 a{text-decoration:none;color:inherit}
 button,input{font-family:inherit}
 header{background:#fff;padding:13px 15px 15px;box-shadow:0 3px 15px #1720330a;border-radius:0 0 20px 20px}
 .header-content{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:900;white-space:nowrap;letter-spacing:-.5px}
+.logo{font-size:23px;font-weight:900;white-space:nowrap}
 .logo span{color:var(--blue)}
 .menu-btn{width:42px;height:42px;border:1px solid #e5edf7;border-radius:13px;background:#f4f8fd;color:var(--blue);font-size:22px}
 .login-btn{background:#edf6ff;color:var(--blue);border:1px solid #dcecff;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:800}
-.search-box{max-width:1100px;margin:13px auto 0;position:relative}
+.search-box{max-width:1100px;margin:13px auto 0}
 .search-box input{width:100%;padding:13px 17px;border:1px solid #edf0f5;background:#f7f9fc;border-radius:13px;outline:none;font-size:13px}
 .search-box input:focus{border-color:var(--blue);background:#fff}
 main{max-width:1100px;margin:auto;padding:17px 14px 110px}
-.slider{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:17px;background:#e5efff;margin-bottom:23px;touch-action:pan-y}
+.slider{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:17px;background:#e5efff;margin-bottom:25px;touch-action:pan-y}
 .slider-track{display:flex;width:100%;height:100%;direction:ltr;transition:transform .45s ease}
 .slide{flex:0 0 100%;height:100%}
-.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
 .slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:35px;height:35px;border:0;border-radius:50%;background:#00143788;color:#fff;font-size:19px}
 .slider-prev{right:10px}.slider-next{left:10px}
 .slider-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .slider-dot{width:8px;height:8px;border:0;border-radius:20px;background:#ffffffb0}
 .slider-dot.active{width:23px;background:var(--blue)}
-.section-block{margin:22px 0 25px}
+.section-block{margin:25px 0 30px}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .heading-main{display:flex;align-items:center;gap:9px}
 .heading-mark{width:4px;height:22px;border-radius:5px;background:var(--blue)}
@@ -43,34 +43,14 @@ main{max-width:1100px;margin:auto;padding:17px 14px 110px}
 .section-heading small{font-size:10px;color:var(--muted)}
 .category-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;direction:rtl}
 .category-rail::-webkit-scrollbar{display:none}
-.category-card{flex:0 0 116px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;box-shadow:0 3px 12px #00000007;transition:.2s}
+.category-card{flex:0 0 125px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000007;transition:.2s}
 .category-card:active{transform:scale(.96)}
 .category-card img,.cover-placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#edf5ff}
-.cover-placeholder{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:34px;font-weight:900}
-.category-name{text-align:center;padding:8px 4px 9px;font-size:11px;font-weight:900;line-height:1.6;white-space:nowrap}
+.cover-placeholder{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:36px;font-weight:900}
+.category-name{text-align:center;padding:8px 4px 9px;font-size:11px;font-weight:900;line-height:1.6}
 .category-count{display:block;color:var(--muted);font-size:9px;font-weight:600}
 .rail-hint{font-size:10px;color:#98a2b2;text-align:left;margin-top:-5px}
-.products-view{display:none}
-.products-view.show{display:block}
-.back-btn{border:0;background:#eaf4ff;color:var(--blue);padding:9px 14px;border-radius:11px;font-size:12px;font-weight:900;margin-bottom:15px;cursor:pointer}
-.current-title{font-size:19px;font-weight:900;margin-bottom:14px}
-.current-subtitle{font-size:11px;color:var(--muted);margin-top:-10px;margin-bottom:16px}
-.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.product-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;text-align:center;min-width:0;box-shadow:0 3px 12px #00000007;display:flex;flex-direction:column;align-items:center;transition:.2s}
-.product-card:active{transform:scale(.97)}
-.product-card img,.product-placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;background:#f0f6fc;display:block}
-.product-placeholder{display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--blue)}
-.product-name{font-size:12px;font-weight:900;line-height:1.7;margin-top:8px;min-height:39px;display:flex;align-items:center;justify-content:center}
-.product-price{font-size:13px;color:var(--blue);font-weight:900;direction:ltr;margin-top:5px}
-.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:18px}
-.choice-card{background:#fff;border:1px solid #e4edf8;border-radius:17px;padding:18px 12px;text-align:center;box-shadow:0 4px 15px #00000008;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s}
-.choice-card:active{transform:scale(.97)}
-.choice-icon{width:58px;height:58px;border-radius:17px;background:#edf6ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
-.choice-title{font-size:13px;font-weight:900}
-.choice-desc{font-size:10px;color:var(--muted);line-height:1.7}
-.choice-arrow{font-size:11px;color:var(--blue);font-weight:900}
-.empty{background:#fff;border:1px dashed #dce4ee;border-radius:14px;padding:25px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}
-.loading{background:#fff;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.empty{background:#fff;border:1px dashed #dce4ee;border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:12px}
 .menu-overlay{position:fixed;inset:0;background:#0008;z-index:5000;display:none}
 .menu-overlay.show{display:block}
 .side-menu{position:absolute;top:0;right:0;width:min(350px,88%);height:100%;background:#fff;overflow-y:auto}
@@ -95,21 +75,30 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
 .footer-social{width:39px;height:39px;background:#eff6ff;border-radius:11px;color:var(--blue);display:flex;align-items:center;justify-content:center}
 .footer-social svg{width:20px;height:20px;fill:currentColor}
 .footer-bottom{text-align:center;border-top:1px solid #edf0f5;margin:20px auto 0;padding-top:14px;font-size:10px;color:#8993a4;line-height:2}
+
+/* نافذة اختيار طريقة شحن فري فاير */
+.ff-overlay{display:none;position:fixed;inset:0;background:#07152dcc;z-index:6000;padding:18px;align-items:center;justify-content:center}
+.ff-overlay.show{display:flex}
+.ff-box{width:min(440px,100%);background:#fff;border-radius:20px;padding:18px}
+.ff-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.ff-head h3{font-size:17px;font-weight:900}
+.ff-close{border:0;background:#edf5ff;color:var(--blue);width:35px;height:35px;border-radius:50%;font-size:22px}
+.ff-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ff-option{border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden;text-align:center;padding:0 0 12px}
+.ff-option img{width:100%;height:145px;object-fit:cover;display:block;background:#edf5ff}
+.ff-option strong{display:block;font-size:12px;margin:10px 3px}
+.ff-option span{display:block;color:var(--blue);font-size:10px;font-weight:900}
 @media(max-width:650px){
  main{padding:14px 11px 105px}
- .category-card{flex-basis:105px}
- .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-card{padding:8px}
- .category-name{font-size:10px}
+ .category-card{flex-basis:112px}
  .footer-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
  .footer-brand-col{grid-column:1/-1}
  .slider{border-radius:13px}
 }
-@media(max-width:360px){.category-card{flex-basis:98px}.choice-card{padding:14px 8px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="header-content">
   <button class="menu-btn" onclick="openMenu()" aria-label="القائمة">☰</button>
@@ -150,21 +139,43 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
  <div id="categoriesView">
   <section class="section-block" id="categories">
    <div class="section-heading">
-    <div class="heading-main"><span class="heading-mark"></span><h2>الألعاب والخدمات</h2></div>
+    <div class="heading-main"><span class="heading-mark"></span><h2>شحن الألعاب</h2></div>
     <small>اسحب للتصفح ←</small>
    </div>
-   <div class="category-rail" id="categoryGrid">
-    <div class="loading">جاري تحميل الخدمات...</div>
-   </div>
-   <div class="rail-hint">اسحب يميناً أو يساراً لمشاهدة باقي الخدمات</div>
+   <div class="category-rail" id="gamesRail"></div>
   </section>
- </div>
 
- <div class="products-view" id="productsView">
-  <button class="back-btn" onclick="showCategories()">← الرجوع للخدمات</button>
-  <div class="current-title" id="currentTitle"></div>
-  <div class="current-subtitle" id="currentSubtitle"></div>
-  <div class="products-grid" id="productsGrid"></div>
+  <section class="section-block">
+   <div class="section-heading">
+    <div class="heading-main"><span class="heading-mark"></span><h2>البطاقات الرقمية</h2></div>
+    <small>اسحب للتصفح ←</small>
+   </div>
+   <div class="category-rail" id="cardsRail"></div>
+  </section>
+
+  <section class="section-block">
+   <div class="section-heading">
+    <div class="heading-main"><span class="heading-mark"></span><h2>الاشتراكات والخدمات</h2></div>
+    <small>اسحب للتصفح ←</small>
+   </div>
+   <div class="category-rail" id="subscriptionsRail"></div>
+  </section>
+
+  <section class="section-block">
+   <div class="section-heading">
+    <div class="heading-main"><span class="heading-mark"></span><h2>البطاقات المالية والمحافظ</h2></div>
+    <small>اسحب للتصفح ←</small>
+   </div>
+   <div class="category-rail" id="walletsRail"></div>
+  </section>
+
+  <section class="section-block">
+   <div class="section-heading">
+    <div class="heading-main"><span class="heading-mark"></span><h2>خدمات الاتصالات</h2></div>
+    <small>اسحب للتصفح ←</small>
+   </div>
+   <div class="category-rail" id="telecomRail"></div>
+  </section>
  </div>
 
  <footer>
@@ -198,12 +209,34 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
  </footer>
 </main>
 
+<!-- اختيار طريقة فري فاير دون فتح صفحة وسيطة -->
+<div class="ff-overlay" id="freefireModal" onclick="if(event.target===this)closeFreefire()">
+ <div class="ff-box">
+  <div class="ff-head">
+   <h3>اختر طريقة شحن Free Fire</h3>
+   <button class="ff-close" onclick="closeFreefire()">×</button>
+  </div>
+  <div class="ff-options">
+   <a class="ff-option" href="game.html?g=freefire-account">
+    <img src="freefire.jpg" alt="الشحن عبر الحساب">
+    <strong>الشحن عبر الحساب</strong>
+    <span>اختيار الباقات ←</span>
+   </a>
+   <a class="ff-option" href="game.html?g=freefire-id">
+    <img src="freefired.jpg" alt="الشحن عبر ID">
+    <strong>الشحن الفوري عبر ID</strong>
+    <span>اختيار الباقات ←</span>
+   </a>
+  </div>
+ </div>
+</div>
+
 <a class="site-cart-button" href="game.html?cart=1">🛒 السلة <span class="site-cart-count" id="siteCartCount">0</span></a>
 <a class="whatsapp-float" href="https://wa.me/249924064977" target="_blank" aria-label="واتساب">
  <svg viewBox="0 0 32 32" width="31" height="31" fill="currentColor"><path d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.53 1.75 6.5L3 29l6.68-1.75a12.96 12.96 0 0 0 6.36 1.66h.01c7.16 0 12.99-5.83 12.99-13S23.21 3 16.04 3zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.73 10.73 0 0 1-1.65-5.74c0-5.94 4.84-10.78 10.8-10.78 2.88 0 5.59 1.12 7.63 3.16a10.72 10.72 0 0 1 3.16 7.63c0 5.95-4.84 10.8-10.78 10.8z"/></svg>
 </a>
 
-<!-- أزرار التنقل الحالية دون تغيير -->
+<!-- شريط التنقل السفلي محفوظ -->
 <nav class="bottom-nav">
  <div class="bottom-nav-inner">
   <a href="index.html" class="nav-item active">
@@ -233,228 +266,83 @@ const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 document.getElementById("year").textContent=new Date().getFullYear();
 
-const services=[
- {key:"freefire",name:"Free Fire",image:"freefire.jpg",icon:"🔥",keys:["freefire","freefire-account","freefire-id"]},
- {key:"pubg",name:"PUBG Mobile",image:"pubg.jpg",icon:"🎮",keys:["pubg","pubg-mobile"]},
- {key:"tiktok",name:"TikTok",image:"tiktok.jpg",icon:"♪",keys:["tiktok"]},
- {key:"netflix",name:"Netflix",image:"netflix.jpg",icon:"N",keys:["netflix"]},
- {key:"efootball",name:"eFootball",image:"efootball.jpg",icon:"⚽",keys:["efootball"]},
- {key:"xbox",name:"Xbox",image:"xbox.jpg",icon:"X",keys:["xbox"]},
- {key:"itunes",name:"iTunes",image:"itunes.jpg",icon:"♪",keys:["itunes","apple"]},
- {key:"codm",name:"Call of Duty",image:"collofduty.jpg",icon:"C",keys:["codm","call-of-duty","callofduty"]},
- {key:"googleplay",name:"Google Play",image:"googleplay.jpg",icon:"▶",keys:["googleplay","google-play"]},
- {key:"razergold",name:"Razer Gold",image:"razergold.jpg",icon:"R",keys:["razergold","razer-gold"]},
- {key:"playstation",name:"PlayStation",image:"playstation.jpg",icon:"P",keys:["playstation","psn"]},
- {key:"visa",name:"Visa",image:"visa.jpg",icon:"V",keys:["visa"]},
- {key:"mastercard",name:"Mastercard",image:"mastercard.jpg",icon:"M",keys:["mastercard"]},
- {key:"zain",name:"زين",image:"zain.jpg",icon:"Z",keys:["zain"]},
- {key:"mtn",name:"MTN",image:"mtn.jpg",icon:"M",keys:["mtn"]},
- {key:"sudani",name:"سوداني",image:"sudani.jpg",icon:"S",keys:["sudani"]},
- {key:"cashi",name:"Cashi",image:"cashi.jpg",icon:"C",keys:["cashi"]},
- {key:"starlink",name:"Starlink",image:"starlink.jpg",icon:"S",keys:["starlink"]},
- {key:"jawaker",name:"Jawaker",image:"jawaker.jpg",icon:"J",keys:["jawaker"]},
- {key:"mobilelegends",name:"Mobile Legends",image:"mobileleg.jpg",icon:"M",keys:["mobilelegends","mobile-legends"]},
- {key:"yallaludo",name:"Yalla Ludo",image:"yallaludo.jpg",icon:"Y",keys:["yallaludo","yalla-ludo"]},
- {key:"katro",name:"KATRO",image:"katro.jpg",icon:"K",keys:["katro"]},
- {key:"katrocard",name:"KATRO Card",image:"katrocard.jpg",icon:"K",keys:["katrocard","katro-card"]},
- {key:"pyypl",name:"Pyypl",image:"pyypl.jpg",icon:"P",keys:["pyypl"]}
-];
+const groups={
+ games:[
+  {key:"freefire",name:"Free Fire",image:"freefire.jpg",icon:"🔥",keys:["freefire","freefire-account","freefire-id"]},
+  {key:"pubg",name:"PUBG Mobile",image:"pubg.jpg",icon:"🎮",keys:["pubg","pubg-mobile"]},
+  {key:"codm",name:"Call of Duty",image:"collofduty.jpg",icon:"C",keys:["codm","call-of-duty","callofduty"]},
+  {key:"efootball",name:"eFootball",image:"efootball.jpg",icon:"⚽",keys:["efootball"]},
+  {key:"mobilelegends",name:"Mobile Legends",image:"mobileleg.jpg",icon:"M",keys:["mobilelegends","mobile-legends"]},
+  {key:"jawaker",name:"Jawaker",image:"jawaker.jpg",icon:"J",keys:["jawaker"]},
+  {key:"yallaludo",name:"Yalla Ludo",image:"yallaludo.jpg",icon:"Y",keys:["yallaludo","yalla-ludo"]}
+ ],
+ cards:[
+  {key:"googleplay",name:"Google Play",image:"googleplay.jpg",icon:"▶",keys:["googleplay","google-play"]},
+  {key:"itunes",name:"iTunes",image:"itunes.jpg",icon:"♪",keys:["itunes","apple"]},
+  {key:"xbox",name:"Xbox",image:"xbox.jpg",icon:"X",keys:["xbox"]},
+  {key:"playstation",name:"PlayStation",image:"playstation.jpg",icon:"P",keys:["playstation","psn"]},
+  {key:"razergold",name:"Razer Gold",image:"razergold.jpg",icon:"R",keys:["razergold","razer-gold"]}
+ ],
+ subscriptions:[
+  {key:"tiktok",name:"TikTok",image:"tiktok.jpg",icon:"♪",keys:["tiktok"]},
+  {key:"netflix",name:"Netflix",image:"netflix.jpg",icon:"N",keys:["netflix"]}
+ ],
+ wallets:[
+  {key:"visa",name:"Visa",image:"visa.jpg",icon:"V",keys:["visa"]},
+  {key:"mastercard",name:"Mastercard",image:"mastercard.jpg",icon:"M",keys:["mastercard"]},
+  {key:"pyypl",name:"Pyypl",image:"pyypl.jpg",icon:"P",keys:["pyypl"]},
+  {key:"katro",name:"KATRO",image:"katro.jpg",icon:"K",keys:["katro"]},
+  {key:"katrocard",name:"KATRO Card",image:"katrocard.jpg",icon:"K",keys:["katrocard","katro-card"]}
+ ],
+ telecom:[
+  {key:"zain",name:"زين",image:"zain.jpg",icon:"Z",keys:["zain"]},
+  {key:"mtn",name:"MTN",image:"mtn.jpg",icon:"M",keys:["mtn"]},
+  {key:"sudani",name:"سوداني",image:"sudani.jpg",icon:"S",keys:["sudani"]},
+  {key:"cashi",name:"Cashi",image:"cashi.jpg",icon:"C",keys:["cashi"]},
+  {key:"starlink",name:"Starlink",image:"starlink.jpg",icon:"S",keys:["starlink"]}
+ ]
+};
 
 let allProducts=[];
-let selectedService=null;
-let freefireMode=null;
-
 function norm(value){
  return String(value||"").trim().toLowerCase().replace(/_/g,"-").replace(/\s+/g,"");
 }
 function esc(value){
  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 }
-function priceFormat(value){
- if(value===null||value===undefined||value==="")return "";
- const n=Number(value);
- return Number.isFinite(n)?n.toLocaleString("en-US")+" SDG":esc(value);
-}
 function productsForService(service){
  return allProducts.filter(p=>service.keys.some(k=>norm(k)===norm(p.game_key)));
 }
-function unwrapImage(url){
- let value=String(url||"").trim();
- if(!value)return "";
- try{
-  const parsed=new URL(value,location.href);
-  const inner=parsed.searchParams.get("u");
-  if(inner)value=inner;
- }catch(e){}
- return value;
-}
-function categoryImage(service){
- return service.image;
-}
-function fallbackProductImage(product){
- const key=norm(product.game_key);
- const name=String(product.name||"").toLowerCase();
- if(key.includes("freefire")||key==="freefire"){
-  if(name.includes("monthly")||name.includes("شهري"))return "freefire-monthly.jpg";
-  if(name.includes("weekly")||name.includes("أسبوع")||name.includes("اسبوع"))return "freefire-weekly.jpg";
-  return "freefired.jpg";
- }
- if(key.includes("pubg"))return "pubg-uc.jpg";
- if(key.includes("efootball"))return "efootball-coins.jpg";
- if(key.includes("codm")||key.includes("callofduty"))return "klash.jpg";
- return "";
-}
-function productImage(product){
- return unwrapImage(product.image_url)||fallbackProductImage(product);
-}
-function renderCategories(){
- const rail=document.getElementById("categoryGrid");
+function renderGroup(groupName,elementId){
+ const rail=document.getElementById(elementId);
+ const services=groups[groupName];
  rail.innerHTML=services.map(service=>{
   const count=productsForService(service).length;
-  const src=categoryImage(service);
-  return `<div class="category-card" data-service="${esc(service.key)}" onclick="openService('${esc(service.key)}')">
-   <img src="${esc(src)}" alt="${esc(service.name)}" loading="lazy"
-    onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
-   <div class="category-name">${esc(service.name)}
-    <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
-   </div>
-  </div>`;
+  return `<a class="category-card" href="${service.key==="freefire"?"#freefire":`game.html?g=${encodeURIComponent(service.key)}`}"
+    ${service.key==="freefire"?'onclick="event.preventDefault();openFreefire()"':""}>
+    <img src="${esc(service.image)}" alt="${esc(service.name)}" loading="lazy"
+     onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
+    <div class="category-name">${esc(service.name)}
+     <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
+    </div>
+   </a>`;
  }).join("");
 }
-function openService(key){
- selectedService=services.find(s=>s.key===key);
- if(!selectedService)return;
- freefireMode=null;
- document.getElementById("categoriesView").style.display="none";
- document.getElementById("productsView").classList.add("show");
- document.getElementById("currentTitle").textContent=selectedService.name;
- document.getElementById("searchInput").value="";
- renderSelectedProducts();
- window.scrollTo({top:0,behavior:"smooth"});
+function renderAllGroups(){
+ renderGroup("games","gamesRail");
+ renderGroup("cards","cardsRail");
+ renderGroup("subscriptions","subscriptionsRail");
+ renderGroup("wallets","walletsRail");
+ renderGroup("telecom","telecomRail");
 }
-function showCategories(){
- selectedService=null;
- freefireMode=null;
- document.getElementById("productsView").classList.remove("show");
- document.getElementById("categoriesView").style.display="block";
- document.getElementById("searchInput").value="";
- renderCategories();
- window.scrollTo({top:0,behavior:"smooth"});
+function openFreefire(){
+ document.getElementById("freefireModal").classList.add("show");
+ document.body.style.overflow="hidden";
 }
-function openFreefireMode(mode){
- freefireMode=mode;
- renderSelectedProducts();
- window.scrollTo({top:0,behavior:"smooth"});
+function closeFreefire(){
+ document.getElementById("freefireModal").classList.remove("show");
+ document.body.style.overflow="";
 }
-function isAccountProduct(p){
- const key=norm(p.game_key);
- const text=(String(p.name||"")+" "+String(p.description||"")).toLowerCase();
- return key==="freefire-account" ||
-  (key==="freefire" && /account|حساب|فيسبوك|facebook|google|twitter|ايميل|email/.test(text));
-}
-function isIdProduct(p){
- const key=norm(p.game_key);
- const text=(String(p.name||"")+" "+String(p.description||"")).toLowerCase();
- return key==="freefire-id" ||
-  (key==="freefire" && /(^|[\s-])id([\s-]|$)|معرف|ايدي|آيدي|شحن فوري/.test(text));
-}
-function renderFreefireChoices(){
- document.getElementById("currentSubtitle").textContent="اختر طريقة الشحن أولاً";
- document.getElementById("productsGrid").innerHTML=`
-  <div class="choice-grid" style="grid-column:1/-1">
-   <button class="choice-card" onclick="openFreefireMode('account')">
-    <span class="choice-icon">🔐</span>
-    <span class="choice-title">الشحن عبر الحساب</span>
-    <span class="choice-desc">اختر طريقة تسجيل الدخول لإكمال طلب الشحن</span>
-    <span class="choice-arrow">عرض باقات الحساب ←</span>
-   </button>
-   <button class="choice-card" onclick="openFreefireMode('id')">
-    <span class="choice-icon">🆔</span>
-    <span class="choice-title">الشحن الفوري عبر ID</span>
-    <span class="choice-desc">الشحن باستخدام معرف اللاعب فقط</span>
-    <span class="choice-arrow">عرض باقات ID ←</span>
-   </button>
-  </div>`;
-}
-function renderSelectedProducts(){
- const grid=document.getElementById("productsGrid");
- if(!selectedService)return;
-
- if(selectedService.key==="freefire"&&!freefireMode){
-  document.getElementById("currentTitle").textContent="Free Fire";
-  renderFreefireChoices();
-  return;
- }
-
- let products=productsForService(selectedService);
- if(selectedService.key==="freefire"){
-  products=freefireMode==="account"
-   ?products.filter(isAccountProduct)
-   :products.filter(isIdProduct);
-  document.getElementById("currentTitle").textContent=
-   freefireMode==="account"?"Free Fire - الشحن عبر الحساب":"Free Fire - الشحن الفوري عبر ID";
-  document.getElementById("currentSubtitle").textContent="اختر الباقة المناسبة لك";
- }else{
-  document.getElementById("currentTitle").textContent=selectedService.name;
-  document.getElementById("currentSubtitle").textContent="اختر المنتج المناسب لك";
- }
-
- const query=document.getElementById("searchInput").value.trim().toLowerCase();
- if(query){
-  products=products.filter(p=>(String(p.name||"")+" "+String(p.game_key||"")).toLowerCase().includes(query));
- }
-
- if(!products.length){
-  grid.innerHTML='<div class="empty">لا توجد باقات مضافة لهذا القسم حالياً.</div>';
-  return;
- }
-
- grid.innerHTML=products.map(p=>{
-  const image=productImage(p);
-  const name=p.name||selectedService.name;
-  let route=p.game_key||selectedService.key;
-  if(selectedService.key==="freefire"){
-   route=freefireMode==="account"?"freefire-account":"freefire-id";
-  }
-  const link="game.html?g="+encodeURIComponent(route);
-  return `<a class="product-card" href="${esc(link)}">
-   ${image
-    ?`<img src="${esc(image)}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;>${esc(selectedService.icon)}</div>'">`
-    :`<div class="product-placeholder">${esc(selectedService.icon)}</div>`}
-   <div class="product-name">${esc(name)}</div>
-   ${p.price!==null&&p.price!==undefined?`<div class="product-price">${priceFormat(p.price)}</div>`:""}
-  </a>`;
- }).join("");
-}
-
-async function loadProducts(){
- const rail=document.getElementById("categoryGrid");
- try{
-  const {data,error}=await supabaseClient.from("products")
-   .select("id,game_key,name,description,price,image_url,active")
-   .eq("active",true).order("id",{ascending:true});
-  if(error)throw error;
-  allProducts=(data||[]).filter(p=>p.game_key);
-  renderCategories();
- }catch(error){
-  console.error("Products loading error:",error);
-  rail.innerHTML='<div class="empty">تعذر تحميل المنتجات. تحقق من الاتصال بقاعدة البيانات.</div>';
- }
-}
-
-document.getElementById("searchInput").addEventListener("input",function(){
- if(selectedService){
-  if(selectedService.key==="freefire"&&!freefireMode)return;
-  renderSelectedProducts();
-  return;
- }
- const q=this.value.trim().toLowerCase();
- document.querySelectorAll(".category-card").forEach(card=>{
-  const service=services.find(s=>s.key===card.dataset.service);
-  card.style.display=!q||service.name.toLowerCase().includes(q)||service.key.includes(q)?"":"none";
- });
-});
-
 function openMenu(){
  document.getElementById("menuOverlay").classList.add("show");
  document.body.style.overflow="hidden";
@@ -463,6 +351,14 @@ function closeMenu(){
  document.getElementById("menuOverlay").classList.remove("show");
  document.body.style.overflow="";
 }
+function filterServices(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ document.querySelectorAll(".category-card").forEach(card=>{
+  card.style.display=!q||card.textContent.toLowerCase().includes(q)?"":"none";
+ });
+}
+document.getElementById("searchInput").addEventListener("input",filterServices);
+
 function refreshCart(){
  let items=[];
  try{
@@ -476,7 +372,24 @@ refreshCart();
 window.addEventListener("pageshow",refreshCart);
 window.addEventListener("storage",refreshCart);
 
-/* السلايدر مع السحب باللمس */
+async function loadProducts(){
+ try{
+  const {data,error}=await supabaseClient.from("products")
+   .select("game_key,active")
+   .eq("active",true);
+  if(error)throw error;
+  allProducts=(data||[]).filter(p=>p.game_key);
+  renderAllGroups();
+  filterServices();
+ }catch(error){
+  console.error("Products loading error:",error);
+  document.querySelectorAll(".category-rail").forEach(rail=>{
+   rail.innerHTML='<div class="empty">تعذر تحميل الخدمات حالياً.</div>';
+  });
+ }
+}
+
+/* السلايدر */
 let currentSlide=0,sliderTimer,startX=0;
 const track=document.getElementById("sliderTrack");
 const dots=document.querySelectorAll(".slider-dot");
@@ -512,6 +425,7 @@ slider.addEventListener("touchend",e=>{
  }
 },{passive:true});
 startSlider();
+
 loadProducts();
 </script>
 </body>
