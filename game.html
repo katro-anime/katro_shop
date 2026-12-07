@@ -23,7 +23,7 @@ header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sti
 .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
 .product{background:#fff;border:1px solid #e5edf5;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 3px 12px #173c5c08}
 .product:hover{transform:translateY(-3px);border-color:#168bff}
-.product-image{width:100%;height:175px;object-fit:contain;background:#fff;display:block;padding:8px}
+.product-image{width:100%;height:260px;object-fit:contain;background:#fff;display:block;padding:8px}
 .product-content{padding:13px}
 .product-name{font-size:16px;font-weight:bold;margin-bottom:10px;color:#26384c;min-height:25px}
 .product-price{color:#168bff;font-size:18px;font-weight:bold;margin-bottom:12px;direction:ltr;text-align:right}
@@ -38,7 +38,7 @@ header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sti
 .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .modal-header h2{color:#168bff;font-size:20px}
 .close-btn{border:0;background:#edf3f9;color:#40536a;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:21px}
-.detail-image{width:100%;height:210px;object-fit:contain;background:#f7faff;border-radius:12px;margin-bottom:14px}
+.detail-image{width:100%;height:280px;object-fit:contain;background:#f7faff;border-radius:12px;margin-bottom:14px}
 .detail-name{font-size:21px;font-weight:bold;margin-bottom:10px}
 .detail-price{font-size:22px;color:#168bff;font-weight:bold;direction:ltr;text-align:right;margin:12px 0}
 .form-group{margin-bottom:14px}
@@ -74,7 +74,7 @@ footer{text-align:center;color:#9aa7b6;padding:25px 10px;border-top:1px solid #e
 button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:600px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product-image{height:135px}
+.product-image{height:230px}
 .product-content{padding:10px}
 .product-name{font-size:14px}
 .product-price{font-size:15px}
@@ -178,24 +178,24 @@ button:disabled{opacity:.6;cursor:not-allowed}
    </label>
   </div>
 
-  <h3 style="margin:15px 0 8px;color:#26384c">الشروط والأحكام</h3>
+  <h3 style="margin:15px 0 8px;color:#26384c">شروط الخصوصية والأحكام</h3>
 
   <div class="terms-box">
-   <b>1. صحة البيانات:</b> يلتزم العميل بإدخال بيانات الشحن الصحيحة والكاملة، بما في ذلك معرّف اللاعب أو بيانات الحساب والمنصة ورقم التواصل حسب نوع الخدمة. ويتحمل مسؤولية التأخير الناتج عن البيانات الخاطئة أو الناقصة.<br>
-   <b>2. مراجعة الطلب:</b> يجب مراجعة اسم المنتج والكمية والسعر وبيانات الشحن قبل التأكيد. تأكيد الطلب يعني الموافقة على تنفيذ الخدمة بالبيانات المدخلة.<br>
-   <b>3. الدفع:</b> يتم خصم قيمة الطلب من رصيد محفظة KATRO SHOP عند نجاح إنشاء الطلب. يجب أن يكون الرصيد كافيًا. لا يعد الضغط على زر التأكيد وحده دليلًا على نجاح العملية ما لم تظهر رسالة نجاح أو يظهر الطلب في صفحة طلباتي.<br>
-   <b>4. تنفيذ الخدمات الرقمية:</b> تختلف مدة التنفيذ حسب اللعبة والمنصة ومزوّد الخدمة. وقد يتطلب التنفيذ وقتًا إضافيًا عند الضغط أو الصيانة أو التأخير لدى مزوّد الخدمة.<br>
-   <b>5. الطلبات قيد التنفيذ:</b> يرجى عدم تكرار الطلب بسبب تأخر ظهوره قبل مراجعة صفحة طلباتي أو التواصل مع الدعم، لتجنب تكرار الشحن أو الخصم.<br>
-   <b>6. الإلغاء والاسترداد:</b> إذا تعذر تنفيذ الطلب بعد مراجعته من الإدارة، تتم معالجة الإلغاء والاسترداد وفق حالة الطلب وسياسة المتجر. وقد يتعذر إلغاء الخدمة التي بدأ تنفيذها أو اكتملت لدى مزوّد الخدمة.<br>
-   <b>7. بيانات الحساب:</b> عند اختيار الشحن عبر الحساب، يجب اختيار المنصة الصحيحة وإدخال البيانات المطلوبة بدقة. تستخدم بيانات الحساب لغرض تنفيذ الطلب فقط، ويجب ألا تكون بيانات حساب لا يملك العميل حق استخدامه.<br>
+   <b>1. صحة البيانات:</b> يلتزم العميل بإدخال بيانات الشحن الصحيحة والكاملة، بما في ذلك معرّف اللاعب أو بيانات الحساب والمنصة ورقم التواصل حسب نوع الخدمة.<br>
+   <b>2. مراجعة الطلب:</b> يجب مراجعة اسم المنتج والكمية والسعر وبيانات الشحن قبل التأكيد.<br>
+   <b>3. الدفع:</b> يتم خصم قيمة الطلب من رصيد محفظة KATRO SHOP عند نجاح إنشاء الطلب.<br>
+   <b>4. تنفيذ الخدمات الرقمية:</b> تختلف مدة التنفيذ حسب اللعبة والمنصة ومزوّد الخدمة.<br>
+   <b>5. الطلبات قيد التنفيذ:</b> يرجى عدم تكرار الطلب بسبب تأخر ظهوره قبل مراجعة صفحة طلباتي أو التواصل مع الدعم.<br>
+   <b>6. الإلغاء والاسترداد:</b> تتم معالجة الإلغاء والاسترداد وفق حالة الطلب وسياسة المتجر.<br>
+   <b>7. بيانات الحساب:</b> تستخدم البيانات التي يقدمها العميل لغرض تنفيذ الخدمة المطلوبة فقط، وفق سياسة المتجر.<br>
    <b>8. التواصل:</b> قد يتواصل المتجر مع العميل على رقم الهاتف المدخل للتحقق من تفاصيل الطلب أو إبلاغه بحالة التنفيذ.<br>
-   <b>9. إساءة الاستخدام:</b> يحق للمتجر مراجعة أو رفض الطلبات التي تتضمن بيانات مضللة أو محاولات احتيال أو إساءة استخدام للخدمات، مع توضيح حالة الطلب للعميل.<br>
-   <b>10. الموافقة:</b> بإكمال الطلب، يقر العميل بأنه راجع البيانات والسعر، ويفهم أن الدفع يتم من محفظته، ويوافق على هذه الشروط والأحكام.
+   <b>9. إساءة الاستخدام:</b> يحق للمتجر مراجعة أو رفض الطلبات التي تتضمن بيانات مضللة أو محاولات احتيال.<br>
+   <b>10. الموافقة:</b> لا يمكن تأكيد الطلب قبل الموافقة على هذه الشروط.
   </div>
 
   <label class="terms-accept">
    <input type="checkbox" id="acceptTerms">
-   <span>قرأت الشروط والأحكام وأوافق عليها، وأؤكد صحة بيانات الطلب.</span>
+   <span>قرأت شروط الخصوصية والأحكام وأوافق عليها، وأؤكد صحة بيانات الطلب.</span>
   </label>
 
   <button class="checkout-btn" id="purchaseButton" onclick="completePurchase()">
@@ -295,7 +295,6 @@ currentBalance=Number(data?.[0]?.balance||0);
 el.textContent=money(currentBalance);
 }
 
-/* صور المنتجات */
 function getProductImage(product){
 const saved=String(product.image_url||"").trim();
 
@@ -366,7 +365,8 @@ if(freeFireRoute){
   const key=String(p.game_key||"").toLowerCase().replace(/_/g,"-");
   const isFreeFire=key.startsWith("freefire")||
    String(p.name||"").toLowerCase().includes("free fire");
-  return isFreeFire&&getDeliveryType(p)===freeFireDelivery;
+  const type=getDeliveryType(p);
+  return isFreeFire&&(type===freeFireDelivery||(freeFireDelivery==="account"&&type==="unknown"));
  });
 }
 
@@ -378,29 +378,20 @@ return;
 renderProducts();
 }
 
-/* تحديد نوع الشحن */
 function getDeliveryType(product){
-const text=(String(product.name||"")+" "+
-String(product.description||"")+" "+
-String(product.game_key||"")).toLowerCase();
+const key=String(product.game_key||"").toLowerCase().replace(/_/g,"-");
+const text=(String(product.name||"")+" "+String(product.description||"")+" "+key).toLowerCase();
 
-const accountWords=[
-"عبر الحساب","حساب","account","facebook","google",
-"twitter","تسجيل دخول","منصات التواصل"
-];
+if(key==="freefire-account" || /freefire[-_]account/.test(key))return "account";
+if(key==="freefire-id" || /freefire[-_]id/.test(key))return "player_id";
 
-const idWords=[
-"عبر id","عبر الايدي","عبر الأيدي","player id",
-"playerid","uid","ايدي","الأيدي","معرف اللاعب"
-];
+if(["tiktok","netflix"].includes(key) || /تيك توك|tiktok|نتفلكس|netflix/.test(text))return "account";
 
-if(accountWords.some(x=>text.includes(x))||
-/freefire[-_]account/.test(text))return "account";
+if(/عبر الحساب|حساب|account|facebook|google|twitter|تسجيل دخول|منصات التواصل|رفع المستوى|رفع ليفل|الإنزالات الجوية|الانزالات الجوية|انزالات جوية|110|231/.test(text))return "account";
+if(/عبر id|عبر الايدي|عبر الأيدي|player id|playerid|uid|ايدي|الأيدي|معرف اللاعب/.test(text))return "player_id";
 
-if(idWords.some(x=>text.includes(x))||
-/freefire[-_]id/.test(text))return "player_id";
-
-return "player_id";
+if(["pubg","codm","efootball"].includes(key))return "player_id";
+return "unknown";
 }
 
 function renderProducts(){
@@ -443,7 +434,6 @@ box.appendChild(card);
 });
 }
 
-/* تفاصيل الباقة */
 function openDetail(product){
 selectedProduct=product;
 detailQty=1;
@@ -474,11 +464,24 @@ if(type==="player_id"){
 box.innerHTML=`
 <div class="form-group">
 <label>Player ID / UID *</label>
-<input id="detailPlayerId" type="text" placeholder="أدخل ID اللاعب">
+<input id="detailPlayerId" type="text" placeholder="أدخل معرف اللاعب">
 </div>
 <div class="form-group">
 <label>رقم هاتف للتواصل *</label>
-<input id="accountContactPhone" type="tel" placeholder="أدخل رقم هاتف التواصل">
+<input id="accountContactPhone" type="tel" placeholder="رقم هاتف التواصل">
+</div>`;
+return;
+}
+
+if(type==="unknown"){
+box.innerHTML=`
+<div class="form-group">
+<label>البريد الإلكتروني للمستلم *</label>
+<input id="detailEmail" type="email" placeholder="أدخل البريد الإلكتروني">
+</div>
+<div class="form-group">
+<label>رقم هاتف للتواصل *</label>
+<input id="accountContactPhone" type="tel" placeholder="رقم هاتف التواصل">
 </div>`;
 return;
 }
@@ -534,45 +537,28 @@ document.getElementById("detailTotal").textContent=
 money(Number(selectedProduct.price||0)*detailQty);
 }
 
-/* جمع بيانات الشحن */
 function collectShippingData(){
 const type=getDeliveryType(selectedProduct);
 const contact=document.getElementById("accountContactPhone")?.value.trim()||"";
-
-if(!contact){
-alert("أدخل رقم هاتف التواصل.");
-return null;
-}
+if(!contact){alert("أدخل رقم هاتف التواصل.");return null;}
 
 if(type==="player_id"){
 const id=document.getElementById("detailPlayerId")?.value.trim()||"";
-if(!id){
-alert("أدخل Player ID.");
-return null;
+if(!id){alert("أدخل Player ID.");return null;}
+return {account_type:"player_id",player_id:id,contact_phone:contact};
 }
 
-return {
-account_type:"player_id",
-player_id:id,
-contact_phone:contact
-};
+if(type==="unknown"){
+const email=document.getElementById("detailEmail")?.value.trim()||"";
+if(!email){alert("أدخل البريد الإلكتروني للمستلم.");return null;}
+return {account_type:"email_delivery",email:email,contact_phone:contact};
 }
 
 const email=document.getElementById("detailEmail")?.value.trim()||"";
-const username=document.getElementById("detailUsername")?.value.trim()||"";
-
-if(!selectedPlatform){
-alert("اختر نوع الحساب.");
-return null;
-}
-if(!email){
-alert("أدخل البريد الإلكتروني أو رقم الهاتف.");
-return null;
-}
-if(!username){
-alert("أدخل كلمة المرور.");
-return null;
-}
+const username=document.getElementById("detailUsername")?.value||"";
+if(!selectedPlatform){alert("اختر نوع الحساب.");return null;}
+if(!email){alert("أدخل البريد الإلكتروني أو رقم الهاتف.");return null;}
+if(!username.trim()){alert("أدخل كلمة المرور.");return null;}
 
 return {
 account_type:"account",
@@ -583,7 +569,6 @@ contact_phone:contact
 };
 }
 
-/* إضافة المنتج */
 async function addDetailToCart(){
 if(!await requireLogin())return;
 if(!selectedProduct)return;
@@ -630,7 +615,6 @@ closeDetail();
 openCart();
 }
 
-/* السلة */
 function saveCart(){
 const safeCart=cart.map(item=>{
  const copy={...item,shipping:{...(item.shipping||{})}};
@@ -735,7 +719,6 @@ function closeCart(){
 document.getElementById("cartModal").style.display="none";
 }
 
-/* تحديث الأسعار مباشرة من Supabase */
 async function refreshCartPrices(){
 const ids=[...new Set(cart.map(item=>item.id).filter(Boolean))];
 if(!ids.length)return false;
@@ -769,7 +752,6 @@ saveCart();
 return true;
 }
 
-/* إتمام الشراء */
 async function openCheckout(){
 if(!cart.length){
 alert("السلة فارغة.");
@@ -779,10 +761,9 @@ return;
 if(!await requireLogin())return;
 if(!await refreshCartPrices())return;
 
-/* كلمة المرور لا تُحفظ في localStorage؛ نطلبها مجدداً عند استعادة السلة */
 for(const item of cart){
 if(item.shipping?.account_type==="account"&&!item.shipping.username){
-const password=prompt("أدخل كلمة المرور للمنتج: "+(item.name||""));
+const password=prompt("أدخل كلمة المرور الخاصة بالشحن للمنتج: "+(item.name||""));
 if(password===null)return;
 if(!password.trim()){
 alert("يجب إدخال كلمة المرور.");
@@ -797,11 +778,12 @@ const incomplete=cart.some(item=>
 !item.shipping.contact_phone ||
 (item.shipping.account_type==="account" &&
 (!item.shipping.email || !item.shipping.username || !item.shipping.platform)) ||
-(item.shipping.account_type==="player_id" && !item.shipping.player_id)
+(item.shipping.account_type==="player_id" && !item.shipping.player_id) ||
+(item.shipping.account_type==="email_delivery" && !item.shipping.email)
 );
 
 if(incomplete){
-alert("توجد باقة ناقصة البيانات في السلة. احذفها وأضفها مرة أخرى من تفاصيل المنتج.");
+alert("توجد باقة ناقصة البيانات في السلة. احذفها وأضفها من جديد من تفاصيل المنتج.");
 return;
 }
 
@@ -852,7 +834,7 @@ return;
 if(!await requireLogin())return;
 
 if(!document.getElementById("acceptTerms").checked){
-alert("يجب الموافقة على الشروط والأحكام قبل تأكيد الطلب.");
+alert("يجب الموافقة على شروط الخصوصية والأحكام قبل تأكيد الطلب.");
 return;
 }
 
