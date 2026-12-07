@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Tahoma,sans-serif;background:#f5f8fc;color:#26384c}
@@ -51,6 +50,15 @@ header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sti
 .platform-option.active{border:2px solid #168bff;background:#eef7ff;color:#0877e5;font-weight:bold}
 .platform-icon{display:block;font-size:22px;margin-bottom:5px}
 .note{background:#eef7ff;border:1px solid #d6eaff;color:#58728d;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:15px}
+.checkout-summary{background:#f7fbff;border:1px solid #dceaf8;border-radius:12px;padding:14px;margin:14px 0}
+.checkout-summary-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e6eef7}
+.checkout-summary-row:last-child{border-bottom:0}
+.checkout-summary strong{color:#168bff;direction:ltr}
+.payment-choice{display:flex;align-items:center;gap:10px;border:1px solid #168bff;background:#eef7ff;border-radius:12px;padding:13px;margin:14px 0}
+.payment-choice input{width:18px;height:18px;accent-color:#168bff}
+.terms-box{max-height:190px;overflow:auto;border:1px solid #e2eaf3;border-radius:12px;padding:13px;background:#fff;color:#58687b;font-size:13px;line-height:1.9;margin:12px 0}
+.terms-accept{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #dce6f0;border-radius:12px;background:#fbfdff;line-height:1.7;font-size:14px}
+.terms-accept input{width:19px;height:19px;flex:0 0 auto;margin-top:2px;accent-color:#168bff}
 .qty-control{display:flex;align-items:center;gap:12px;margin:15px 0}
 .qty-btn{border:0;background:#e9f3ff;color:#168bff;width:35px;height:35px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:18px}
 .cart-item{background:#f8fbff;border:1px solid #e5edf5;border-radius:12px;padding:12px;margin-bottom:10px}
@@ -107,20 +115,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
  🛒 السلة <span class="cart-count" id="cartCount">0</span>
 </button>
 
-<!-- تفاصيل المنتج -->
 <div class="modal" id="detailModal">
  <div class="modal-box">
   <div class="modal-header">
    <h2>تفاصيل الباقة</h2>
    <button class="close-btn" onclick="closeDetail()">×</button>
   </div>
-
   <img id="detailImage" class="detail-image" alt="صورة المنتج">
   <div class="detail-name" id="detailName"></div>
   <div class="detail-price" id="detailPrice"></div>
-
   <div id="shippingFields"></div>
-
   <div class="form-group">
    <label>الكمية</label>
    <div class="qty-control">
@@ -129,20 +133,15 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
    </div>
   </div>
-
   <div class="total-box">
    <span>الإجمالي</span>
    <span class="total-price" id="detailTotal"></span>
   </div>
-
-  <button class="primary-btn" style="margin-top:15px" onclick="addDetailToCart()">
-   إضافة إلى السلة
-  </button>
+  <button class="primary-btn" style="margin-top:15px" onclick="addDetailToCart()">إضافة إلى السلة</button>
   <button class="checkout-btn" onclick="buyNow()">اشترِ الآن</button>
  </div>
 </div>
 
-<!-- السلة -->
 <div class="modal" id="cartModal">
  <div class="modal-box">
   <div class="modal-header">
@@ -158,18 +157,49 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </div>
 
-<!-- تأكيد الطلب -->
 <div class="modal" id="checkoutModal">
  <div class="modal-box">
   <div class="modal-header">
    <h2>تأكيد طلب الشحن</h2>
    <button class="close-btn" onclick="closeCheckout()">×</button>
   </div>
+
   <div class="note">
-   راجع بيانات الشحن التي أدخلتها في تفاصيل كل باقة. سيتم خصم قيمة الطلب من محفظتك بعد تأكيد العملية.
+   راجع ملخص طلبك وبيانات الشحن. سيتم الدفع من رصيد محفظتك فقط، ولن يُنشأ الطلب إلا بعد موافقتك على الشروط.
   </div>
+
+  <div class="checkout-summary" id="checkoutSummary"></div>
+
+  <div class="payment-choice">
+   <input type="radio" name="paymentMethod" id="walletPayment" checked disabled>
+   <label for="walletPayment">
+    <b>الدفع عبر رصيد المحفظة</b><br>
+    <small>يُخصم المبلغ مباشرة من رصيدك بعد تأكيد الطلب.</small>
+   </label>
+  </div>
+
+  <h3 style="margin:15px 0 8px;color:#26384c">الشروط والأحكام</h3>
+
+  <div class="terms-box">
+   <b>1. صحة البيانات:</b> يلتزم العميل بإدخال بيانات الشحن الصحيحة والكاملة، بما في ذلك معرّف اللاعب أو بيانات الحساب والمنصة ورقم التواصل حسب نوع الخدمة. ويتحمل مسؤولية التأخير الناتج عن البيانات الخاطئة أو الناقصة.<br>
+   <b>2. مراجعة الطلب:</b> يجب مراجعة اسم المنتج والكمية والسعر وبيانات الشحن قبل التأكيد. تأكيد الطلب يعني الموافقة على تنفيذ الخدمة بالبيانات المدخلة.<br>
+   <b>3. الدفع:</b> يتم خصم قيمة الطلب من رصيد محفظة KATRO SHOP عند نجاح إنشاء الطلب. يجب أن يكون الرصيد كافيًا. لا يعد الضغط على زر التأكيد وحده دليلًا على نجاح العملية ما لم تظهر رسالة نجاح أو يظهر الطلب في صفحة طلباتي.<br>
+   <b>4. تنفيذ الخدمات الرقمية:</b> تختلف مدة التنفيذ حسب اللعبة والمنصة ومزوّد الخدمة. وقد يتطلب التنفيذ وقتًا إضافيًا عند الضغط أو الصيانة أو التأخير لدى مزوّد الخدمة.<br>
+   <b>5. الطلبات قيد التنفيذ:</b> يرجى عدم تكرار الطلب بسبب تأخر ظهوره قبل مراجعة صفحة طلباتي أو التواصل مع الدعم، لتجنب تكرار الشحن أو الخصم.<br>
+   <b>6. الإلغاء والاسترداد:</b> إذا تعذر تنفيذ الطلب بعد مراجعته من الإدارة، تتم معالجة الإلغاء والاسترداد وفق حالة الطلب وسياسة المتجر. وقد يتعذر إلغاء الخدمة التي بدأ تنفيذها أو اكتملت لدى مزوّد الخدمة.<br>
+   <b>7. بيانات الحساب:</b> عند اختيار الشحن عبر الحساب، يجب اختيار المنصة الصحيحة وإدخال البيانات المطلوبة بدقة. تستخدم بيانات الحساب لغرض تنفيذ الطلب فقط، ويجب ألا تكون بيانات حساب لا يملك العميل حق استخدامه.<br>
+   <b>8. التواصل:</b> قد يتواصل المتجر مع العميل على رقم الهاتف المدخل للتحقق من تفاصيل الطلب أو إبلاغه بحالة التنفيذ.<br>
+   <b>9. إساءة الاستخدام:</b> يحق للمتجر مراجعة أو رفض الطلبات التي تتضمن بيانات مضللة أو محاولات احتيال أو إساءة استخدام للخدمات، مع توضيح حالة الطلب للعميل.<br>
+   <b>10. الموافقة:</b> بإكمال الطلب، يقر العميل بأنه راجع البيانات والسعر، ويفهم أن الدفع يتم من محفظته، ويوافق على هذه الشروط والأحكام.
+  </div>
+
+  <label class="terms-accept">
+   <input type="checkbox" id="acceptTerms">
+   <span>قرأت الشروط والأحكام وأوافق عليها، وأؤكد صحة بيانات الطلب.</span>
+  </label>
+
   <button class="checkout-btn" id="purchaseButton" onclick="completePurchase()">
-   تأكيد الطلب
+   تأكيد الطلب والدفع من المحفظة
   </button>
  </div>
 </div>
@@ -178,11 +208,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
 const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const REPO_IMAGES="https://katro-anime.github.io/katro_shop/";
 
 const params=new URLSearchParams(location.search);
 let gameKey=(params.get("g")||"").trim().toLowerCase();
+const freeFireRoute=["freefire-account","freefire-id"].includes(gameKey);
+const freeFireDelivery=gameKey==="freefire-account"?"account":gameKey==="freefire-id"?"player_id":"";
+
 let currentUser=null;
 let currentBalance=0;
 let cart=[];
@@ -192,7 +224,10 @@ let detailQty=1;
 let selectedPlatform="";
 
 const gameNames={
-freefire:"Free Fire",pubg:"PUBG Mobile",codm:"Call of Duty Mobile",
+freefire:"Free Fire",
+"freefire-account":"Free Fire - الشحن عبر الحساب",
+"freefire-id":"Free Fire - الشحن عبر ID",
+pubg:"PUBG Mobile",codm:"Call of Duty Mobile",
 efootball:"eFootball",jawaker:"Jawaker",mobilelegends:"Mobile Legends",
 yallaludo:"Yalla Ludo",tiktok:"TikTok",googleplay:"Google Play",
 itunes:"iTunes",playstation:"PlayStation",xbox:"Xbox",
@@ -274,7 +309,7 @@ return REPO_IMAGES+saved.replace(/^\/+/,"");
 const name=String(product.name||"").toLowerCase();
 const key=String(product.game_key||"").toLowerCase();
 
-if(key==="freefire"){
+if(key.startsWith("freefire")){
 if(/شهري|monthly/.test(name))return REPO_IMAGES+"freefire-monthly.jpg";
 if(/أسبوع|اسبوع|weekly/.test(name))return REPO_IMAGES+"freefire-weekly.jpg";
 if(/بطاقات|garena|بطاقة/.test(name))return REPO_IMAGES+"1.jpg";
@@ -306,10 +341,17 @@ return;
 }
 box.innerHTML='<div class="loading">جاري تحميل الخدمات...</div>';
 
-const {data,error}=await supabaseClient.from("products")
+let query=supabaseClient.from("products")
 .select("id,game_key,name,description,price,image_url,active")
-.eq("active",true).ilike("game_key",gameKey)
-.order("id",{ascending:true});
+.eq("active",true);
+
+if(freeFireRoute){
+ query=query.order("id",{ascending:true});
+}else{
+ query=query.ilike("game_key",gameKey).order("id",{ascending:true});
+}
+
+const {data,error}=await query;
 
 if(error){
 console.error(error);
@@ -318,28 +360,45 @@ return;
 }
 
 products=data||[];
+
+if(freeFireRoute){
+ products=products.filter(p=>{
+  const key=String(p.game_key||"").toLowerCase().replace(/_/g,"-");
+  const isFreeFire=key.startsWith("freefire")||
+   String(p.name||"").toLowerCase().includes("free fire");
+  return isFreeFire&&getDeliveryType(p)===freeFireDelivery;
+ });
+}
+
 if(!products.length){
 box.innerHTML='<div class="empty">لا توجد خدمات متاحة لهذا القسم حالياً.</div>';
 return;
 }
+
 renderProducts();
 }
 
 /* تحديد نوع الشحن */
 function getDeliveryType(product){
-const text=(String(product.name||"")+" "+String(product.description||"")).toLowerCase();
+const text=(String(product.name||"")+" "+
+String(product.description||"")+" "+
+String(product.game_key||"")).toLowerCase();
 
 const accountWords=[
 "عبر الحساب","حساب","account","facebook","google",
 "twitter","تسجيل دخول","منصات التواصل"
 ];
+
 const idWords=[
 "عبر id","عبر الايدي","عبر الأيدي","player id",
 "playerid","uid","ايدي","الأيدي","معرف اللاعب"
 ];
 
-if(accountWords.some(x=>text.includes(x)))return "account";
-if(idWords.some(x=>text.includes(x)))return "player_id";
+if(accountWords.some(x=>text.includes(x))||
+/freefire[-_]account/.test(text))return "account";
+
+if(idWords.some(x=>text.includes(x))||
+/freefire[-_]id/.test(text))return "player_id";
 
 return "player_id";
 }
@@ -447,7 +506,7 @@ box.innerHTML=`
 
 <div class="form-group">
 <label>كلمة المرور *</label>
-<input id="detailUsername" type="text" placeholder="أدخل اسم المستخدم">
+<input id="detailUsername" type="password" autocomplete="new-password" placeholder="أدخل كلمة المرور">
 </div>
 
 <div class="form-group">
@@ -573,7 +632,12 @@ openCart();
 
 /* السلة */
 function saveCart(){
-localStorage.setItem("katro_cart",JSON.stringify(cart));
+const safeCart=cart.map(item=>{
+ const copy={...item,shipping:{...(item.shipping||{})}};
+ delete copy.shipping.username;
+ return copy;
+});
+localStorage.setItem("katro_cart",JSON.stringify(safeCart));
 }
 
 function loadCart(){
@@ -594,6 +658,7 @@ document.getElementById("cartCount").textContent=
 cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
 
 const box=document.getElementById("cartItems");
+
 if(!cart.length){
 box.innerHTML='<div class="empty">السلة فارغة.</div>';
 document.getElementById("cartTotal").textContent="0 ج.س";
@@ -601,6 +666,7 @@ return;
 }
 
 box.innerHTML="";
+
 cart.forEach((item,index)=>{
 const div=document.createElement("div");
 div.className="cart-item";
@@ -669,13 +735,62 @@ function closeCart(){
 document.getElementById("cartModal").style.display="none";
 }
 
+/* تحديث الأسعار مباشرة من Supabase */
+async function refreshCartPrices(){
+const ids=[...new Set(cart.map(item=>item.id).filter(Boolean))];
+if(!ids.length)return false;
+
+const {data,error}=await supabaseClient
+.from("products")
+.select("id,name,price,active")
+.in("id",ids);
+
+if(error){
+alert("تعذر تحديث الأسعار من المتجر: "+error.message);
+return false;
+}
+
+const byId=new Map((data||[]).map(p=>[String(p.id),p]));
+
+for(const item of cart){
+const latest=byId.get(String(item.id));
+
+if(!latest||latest.active!==true){
+alert("يوجد منتج في السلة لم يعد متاحاً. احذفه وأضفه من جديد.");
+return false;
+}
+
+item.price=Number(latest.price||0);
+item.name=latest.name||item.name;
+}
+
+updateCartUI();
+saveCart();
+return true;
+}
+
 /* إتمام الشراء */
 async function openCheckout(){
 if(!cart.length){
 alert("السلة فارغة.");
 return;
 }
+
 if(!await requireLogin())return;
+if(!await refreshCartPrices())return;
+
+/* كلمة المرور لا تُحفظ في localStorage؛ نطلبها مجدداً عند استعادة السلة */
+for(const item of cart){
+if(item.shipping?.account_type==="account"&&!item.shipping.username){
+const password=prompt("أدخل كلمة المرور للمنتج: "+(item.name||""));
+if(password===null)return;
+if(!password.trim()){
+alert("يجب إدخال كلمة المرور.");
+return;
+}
+item.shipping.username=password;
+}
+}
 
 const incomplete=cart.some(item=>
 !item.shipping ||
@@ -691,7 +806,37 @@ return;
 }
 
 closeCart();
+document.getElementById("acceptTerms").checked=false;
+await loadBalance();
+renderCheckoutSummary();
 document.getElementById("checkoutModal").style.display="block";
+}
+
+function renderCheckoutSummary(){
+const box=document.getElementById("checkoutSummary");
+const total=getCartTotal();
+box.innerHTML="";
+
+const rows=[
+["عدد القطع",String(cart.reduce((n,x)=>n+Number(x.quantity||1),0))],
+["إجمالي الطلب",money(total)],
+["رصيد المحفظة",money(currentBalance)],
+["الرصيد بعد الخصم",money(currentBalance-total)]
+];
+
+rows.forEach(row=>{
+const div=document.createElement("div");
+div.className="checkout-summary-row";
+
+const label=document.createElement("span");
+label.textContent=row[0];
+
+const value=document.createElement("strong");
+value.textContent=row[1];
+
+div.append(label,value);
+box.appendChild(div);
+});
 }
 
 function closeCheckout(){
@@ -703,10 +848,19 @@ if(!cart.length){
 alert("السلة فارغة.");
 return;
 }
+
 if(!await requireLogin())return;
+
+if(!document.getElementById("acceptTerms").checked){
+alert("يجب الموافقة على الشروط والأحكام قبل تأكيد الطلب.");
+return;
+}
+
+if(!await refreshCartPrices())return;
 
 const total=getCartTotal();
 await loadBalance();
+renderCheckoutSummary();
 
 if(currentBalance<total){
 alert("رصيد محفظتك غير كافٍ.");
@@ -726,7 +880,7 @@ try{
 for(let i=0;i<originalCart.length;i++){
 const item=originalCart[i];
 
-if(!item.shipping || !item.shipping.contact_phone){
+if(!item.shipping||!item.shipping.contact_phone){
 failed=true;
 errorMessage="بيانات الشحن أو رقم التواصل غير مكتملة.";
 break;
@@ -744,13 +898,11 @@ contact_phone:shipping.contact_phone||null,
 player_id:shipping.player_id||null
 };
 
-const itemPhone=shipping.contact_phone;
-
 const {error}=await supabaseClient.rpc("create_order_and_charge",{
 p_product_id:item.id,
 p_player_id:shipping.account_type==="player_id"?shipping.player_id:null,
-p_account_info:accountInfo,
-p_contact_phone:itemPhone,
+p_account_info:JSON.stringify(accountInfo),
+p_contact_phone:shipping.contact_phone,
 p_quantity:Number(item.quantity||1)
 });
 
@@ -767,6 +919,7 @@ completedIndexes.push(i);
 if(completedIndexes.length){
 const completedSet=new Set(completedIndexes);
 cart=originalCart.filter((item,index)=>!completedSet.has(index));
+
 saveCart();
 updateCartUI();
 await loadBalance();
@@ -787,7 +940,7 @@ console.error(error);
 alert("حدث خطأ أثناء تنفيذ الطلب: "+(error.message||"خطأ غير معروف"));
 }finally{
 button.disabled=false;
-button.textContent="تأكيد الطلب";
+button.textContent="تأكيد الطلب والدفع من المحفظة";
 }
 }
 
