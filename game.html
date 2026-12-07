@@ -5,177 +5,174 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma,sans-serif;background:#f5f8fc;color:#202b3c}
-header{background:#fff;border-bottom:1px solid #e6edf5;padding:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #152b4510}
+body{font-family:Arial,Tahoma,sans-serif;background:#f5f8fc;color:#26384c}
+header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #152b4510}
 .header-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.logo{font-size:24px;font-weight:bold;color:#168bff}
+.logo{font-size:23px;font-weight:bold;color:#168bff}
 .header-buttons{display:flex;gap:8px}
-.header-btn{border:1px solid #dce8f5;background:#f7fbff;color:#267acb;padding:9px 13px;border-radius:10px;cursor:pointer;font-size:14px}
+.header-btn{border:1px solid #dce8f5;background:#f7fbff;color:#267acb;padding:9px 13px;border-radius:10px;cursor:pointer}
 .container{max-width:1200px;margin:auto;padding:20px 15px 100px}
 .page-title{text-align:center;margin:12px 0 6px;font-size:27px;color:#168bff}
-.page-subtitle{text-align:center;color:#7b899b;margin-bottom:22px}
-.balance-box{display:none;background:#fff;border:1px solid #e2edf8;border-radius:15px;padding:15px;margin-bottom:20px;text-align:center;box-shadow:0 4px 15px #1b4c7a08}
-.balance-label{color:#7b899b;font-size:14px;margin-bottom:7px}
+.page-subtitle{text-align:center;color:#8794a5;margin-bottom:22px}
+.balance-box{display:none;background:#fff;border:1px solid #e2edf8;border-radius:15px;padding:15px;margin-bottom:20px;text-align:center}
+.balance-label{color:#8794a5;font-size:14px;margin-bottom:7px}
 .balance{font-size:23px;font-weight:bold;color:#0aaf78;direction:ltr}
-.balance-error{color:#e34b4b!important}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:15px}
-.product{background:#fff;border:1px solid #e5edf5;border-radius:16px;overflow:hidden;transition:.2s;box-shadow:0 3px 12px #173c5c08}
-.product:hover{transform:translateY(-3px);border-color:#168bff;box-shadow:0 8px 22px #168bff16}
-.product-image{width:100%;height:180px;object-fit:cover;background:#edf3f9;display:block}
-.product-content{padding:15px}
-.product-name{font-size:17px;font-weight:bold;margin-bottom:8px;color:#26384c}
-.product-description{color:#8794a5;font-size:13px;min-height:38px;line-height:1.6;margin-bottom:12px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.product{background:#fff;border:1px solid #e5edf5;border-radius:15px;overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 3px 12px #173c5c08}
+.product:hover{transform:translateY(-3px);border-color:#168bff}
+.product-image{width:100%;height:175px;object-fit:contain;background:#fff;display:block;padding:8px}
+.product-content{padding:13px}
+.product-name{font-size:16px;font-weight:bold;margin-bottom:10px;color:#26384c;min-height:25px}
 .product-price{color:#168bff;font-size:18px;font-weight:bold;margin-bottom:12px;direction:ltr;text-align:right}
-.add-btn,.primary-btn{width:100%;border:none;background:#168bff;color:white;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
+.add-btn,.primary-btn{width:100%;border:0;background:#168bff;color:white;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
 .add-btn:hover,.primary-btn:hover{background:#0877e5}
 .loading,.empty,.error{grid-column:1/-1;text-align:center;background:#fff;border:1px solid #e5edf5;border-radius:15px;padding:25px;color:#8794a5}
 .error{color:#d94b4b}
-.debug-info{margin-top:12px;padding:10px;background:#fff3f3;border-radius:8px;color:#c44;direction:ltr;text-align:left;word-break:break-word;font-size:12px}
-.cart-button{position:fixed;bottom:20px;left:20px;z-index:200;background:#168bff;color:#fff;border:none;border-radius:50px;padding:13px 18px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #168bff40}
+.cart-button{position:fixed;bottom:20px;left:20px;z-index:30;background:#168bff;color:#fff;border:0;border-radius:50px;padding:13px 18px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #168bff40}
 .cart-count{background:#ff4141;color:#fff;border-radius:50%;padding:3px 7px;margin-right:5px}
-.modal{display:none;position:fixed;inset:0;background:#10243b80;z-index:500;padding:15px;overflow:auto}
-.modal-box{max-width:650px;margin:30px auto;background:#fff;border:1px solid #e2eaf3;border-radius:18px;padding:20px;box-shadow:0 12px 40px #142c451c}
+.modal{display:none;position:fixed;inset:0;background:#10243b80;z-index:50;padding:12px;overflow:auto}
+.modal-box{max-width:620px;margin:25px auto;background:#fff;border-radius:17px;padding:20px;box-shadow:0 12px 40px #142c4520}
 .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.modal-header h2{margin:0;color:#168bff;font-size:21px}
-.close-btn{border:none;background:#edf3f9;color:#40536a;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:20px}
+.modal-header h2{color:#168bff;font-size:20px}
+.close-btn{border:0;background:#edf3f9;color:#40536a;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:21px}
+.detail-image{width:100%;height:210px;object-fit:contain;background:#f7faff;border-radius:12px;margin-bottom:14px}
+.detail-name{font-size:21px;font-weight:bold;margin-bottom:10px}
+.detail-price{font-size:22px;color:#168bff;font-weight:bold;direction:ltr;text-align:right;margin:12px 0}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;margin-bottom:7px;color:#43556a;font-size:14px;font-weight:bold}
+.form-group input,.form-group select{width:100%;background:#f9fbfe;color:#26384c;border:1px solid #dce6f0;border-radius:10px;padding:12px;font-size:15px;outline:none}
+.form-group input:focus,.form-group select:focus{border-color:#168bff}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.platform-option{border:1px solid #dce6f0;background:#fff;border-radius:10px;padding:12px 5px;text-align:center;cursor:pointer;color:#40536a}
+.platform-option.active{border:2px solid #168bff;background:#eef7ff;color:#0877e5;font-weight:bold}
+.platform-icon{display:block;font-size:22px;margin-bottom:5px}
+.note{background:#eef7ff;border:1px solid #d6eaff;color:#58728d;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:15px}
+.qty-control{display:flex;align-items:center;gap:12px;margin:15px 0}
+.qty-btn{border:0;background:#e9f3ff;color:#168bff;width:35px;height:35px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:18px}
 .cart-item{background:#f8fbff;border:1px solid #e5edf5;border-radius:12px;padding:12px;margin-bottom:10px}
 .cart-item-top{display:flex;justify-content:space-between;gap:10px}
 .cart-item-name{font-weight:bold;color:#30445a}
 .cart-item-price{color:#168bff;direction:ltr}
 .cart-controls{display:flex;align-items:center;gap:8px;margin-top:10px}
-.qty-btn{border:none;background:#e9f3ff;color:#168bff;width:32px;height:32px;border-radius:8px;cursor:pointer;font-weight:bold}
-.remove-btn{border:none;background:#fff0f0;color:#d33;padding:7px 10px;border-radius:8px;cursor:pointer;margin-right:auto}
+.remove-btn{border:0;background:#fff0f0;color:#d33;padding:7px 10px;border-radius:8px;cursor:pointer;margin-right:auto}
 .total-box{border-top:1px solid #e5edf5;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-size:18px;font-weight:bold}
 .total-price{color:#168bff;direction:ltr}
-.checkout-btn{width:100%;margin-top:15px;border:none;background:#168bff;color:#fff;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;margin-bottom:7px;color:#43556a;font-size:14px;font-weight:bold}
-.form-group input,.form-group select,.form-group textarea{width:100%;background:#f9fbfe;color:#26384c;border:1px solid #dce6f0;border-radius:10px;padding:12px;outline:none;font-size:15px}
-.form-group input:focus,.form-group select:focus{border-color:#168bff;box-shadow:0 0 0 3px #168bff15}
-.field{display:none}
-.note{background:#eef7ff;border:1px solid #d6eaff;color:#58728d;padding:12px;border-radius:10px;font-size:13px;line-height:1.7;margin-bottom:16px}
-.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:9px}
-.platform-option{border:1px solid #dce6f0;background:#fff;border-radius:10px;padding:12px 5px;text-align:center;cursor:pointer;color:#40536a;font-size:13px}
-.platform-option.active{border:2px solid #168bff;background:#eef7ff;color:#0877e5;font-weight:bold}
-.platform-option .platform-icon{display:block;font-size:23px;margin-bottom:5px}
-footer{text-align:center;color:#9aa7b6;padding:25px 10px;border-top:1px solid #e5edf5;margin-top:30px;background:#fff}
+.checkout-btn{width:100%;margin-top:15px;border:0;background:#168bff;color:#fff;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:#9aa7b6;padding:25px 10px;border-top:1px solid #e5edf5;background:#fff}
 @media(max-width:600px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product-image{height:140px}
+.product-image{height:135px}
 .product-content{padding:10px}
-.product-name{font-size:15px}
-.product-description{font-size:12px}
+.product-name{font-size:14px}
 .product-price{font-size:15px}
 .add-btn{font-size:12px;padding:10px 5px}
-.modal-box{margin:15px auto;padding:15px}
+.modal-box{margin:12px auto;padding:15px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="header-inner">
-<div class="logo">KATRO SHOP</div>
-<div class="header-buttons">
-<button class="header-btn" onclick="goHome()">الرئيسية</button>
-<button class="header-btn" onclick="goWallet()">المحفظة</button>
-</div>
-</div>
+ <div class="header-inner">
+  <div class="logo">KATRO SHOP</div>
+  <div class="header-buttons">
+   <button class="header-btn" onclick="goHome()">الرئيسية</button>
+   <button class="header-btn" onclick="goWallet()">المحفظة</button>
+  </div>
+ </div>
 </header>
 
-<div class="container">
-<h1 class="page-title" id="gameTitle">جاري التحميل...</h1>
-<div class="page-subtitle">اختر الباقة التي تريد شراءها</div>
+<main class="container">
+ <h1 class="page-title" id="gameTitle">جاري التحميل...</h1>
+ <div class="page-subtitle">اختر الباقة المناسبة لك</div>
 
-<div class="balance-box" id="balanceBox">
-<div class="balance-label">رصيد محفظتك</div>
-<div class="balance" id="balance">جاري تحميل الرصيد...</div>
-</div>
+ <div class="balance-box" id="balanceBox">
+  <div class="balance-label">رصيد محفظتك</div>
+  <div class="balance" id="balance">جاري تحميل الرصيد...</div>
+ </div>
 
-<div class="products" id="products">
-<div class="loading">جاري تحميل الخدمات...</div>
-</div>
-</div>
+ <div class="products" id="products">
+  <div class="loading">جاري تحميل الخدمات...</div>
+ </div>
+</main>
 
 <footer>© 2026 KATRO SHOP</footer>
 
 <button class="cart-button" onclick="openCart()">
-🛒 السلة <span class="cart-count" id="cartCount">0</span>
+ 🛒 السلة <span class="cart-count" id="cartCount">0</span>
 </button>
 
+<!-- تفاصيل المنتج -->
+<div class="modal" id="detailModal">
+ <div class="modal-box">
+  <div class="modal-header">
+   <h2>تفاصيل الباقة</h2>
+   <button class="close-btn" onclick="closeDetail()">×</button>
+  </div>
+
+  <img id="detailImage" class="detail-image" alt="صورة المنتج">
+  <div class="detail-name" id="detailName"></div>
+  <div class="detail-price" id="detailPrice"></div>
+
+  <div id="shippingFields"></div>
+
+  <div class="form-group">
+   <label>الكمية</label>
+   <div class="qty-control">
+    <button class="qty-btn" onclick="changeDetailQty(-1)">−</button>
+    <strong id="detailQty">1</strong>
+    <button class="qty-btn" onclick="changeDetailQty(1)">+</button>
+   </div>
+  </div>
+
+  <div class="total-box">
+   <span>الإجمالي</span>
+   <span class="total-price" id="detailTotal"></span>
+  </div>
+
+  <button class="primary-btn" style="margin-top:15px" onclick="addDetailToCart()">
+   إضافة إلى السلة
+  </button>
+  <button class="checkout-btn" onclick="buyNow()">اشترِ الآن</button>
+ </div>
+</div>
+
+<!-- السلة -->
 <div class="modal" id="cartModal">
-<div class="modal-box">
-<div class="modal-header">
-<h2>🛒 سلة المشتريات</h2>
-<button class="close-btn" onclick="closeCart()">×</button>
-</div>
-<div id="cartItems"></div>
-<div class="total-box">
-<span>الإجمالي</span>
-<span class="total-price" id="cartTotal">0 ج.س</span>
-</div>
-<button class="checkout-btn" onclick="openCheckout()">متابعة الشراء</button>
-</div>
+ <div class="modal-box">
+  <div class="modal-header">
+   <h2>🛒 سلة المشتريات</h2>
+   <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div id="cartItems"></div>
+  <div class="total-box">
+   <span>الإجمالي</span>
+   <span class="total-price" id="cartTotal">0 ج.س</span>
+  </div>
+  <button class="checkout-btn" onclick="openCheckout()">متابعة الشراء</button>
+ </div>
 </div>
 
+<!-- تأكيد الطلب -->
 <div class="modal" id="checkoutModal">
-<div class="modal-box">
-<div class="modal-header">
-<h2>بيانات طلب الشحن</h2>
-<button class="close-btn" onclick="closeCheckout()">×</button>
-</div>
-
-<div class="note">
-اختر طريقة الشحن المناسبة، ثم أدخل البيانات المطلوبة. سيتم خصم قيمة الطلب من رصيد محفظتك بعد تأكيد الطلب.
-</div>
-
-<div class="form-group">
-<label>طريقة الشحن</label>
-<select id="accountType" onchange="changeAccountType()">
-<option value="">اختر طريقة الشحن</option>
-<option value="player_id">الشحن عبر الأيدي (Player ID)</option>
-<option value="account">الشحن عبر الحساب</option>
-</select>
-</div>
-
-<div class="field" id="platformField">
-<div class="form-group">
-<label>اختر منصة الحساب</label>
-<div class="platforms">
-<button type="button" class="platform-option" data-platform="facebook" onclick="selectPlatform('facebook')">
-<span class="platform-icon">🔵</span>Facebook
-</button>
-<button type="button" class="platform-option" data-platform="google" onclick="selectPlatform('google')">
-<span class="platform-icon">🔴</span>Google
-</button>
-<button type="button" class="platform-option" data-platform="twitter" onclick="selectPlatform('twitter')">
-<span class="platform-icon">𝕏</span>Twitter
-</button>
-</div>
-</div>
-</div>
-
-<div class="form-group field" id="playerIdField">
-<label>Player ID / UID</label>
-<input type="text" id="playerId" placeholder="أدخل Player ID أو UID">
-</div>
-
-<div class="form-group field" id="emailField">
-<label>البريد الإلكتروني أو اسم المستخدم</label>
-<input type="text" id="accountEmail" placeholder="أدخل البريد أو اسم المستخدم">
-</div>
-
-<div class="form-group">
-<label>رقم التواصل</label>
-<input type="tel" id="contactPhone" placeholder="رقم هاتفك للتواصل">
-</div>
-
-<button class="checkout-btn" onclick="completePurchase()" id="purchaseButton">تأكيد الطلب</button>
-</div>
+ <div class="modal-box">
+  <div class="modal-header">
+   <h2>تأكيد طلب الشحن</h2>
+   <button class="close-btn" onclick="closeCheckout()">×</button>
+  </div>
+  <div class="note">
+   راجع بيانات طلبك وأدخل رقم التواصل. سيتم خصم قيمة الطلب من محفظتك بعد تأكيد العملية.
+  </div>
+  <div class="form-group">
+   <label>رقم التواصل</label>
+   <input type="tel" id="contactPhone" placeholder="أدخل رقم هاتفك">
+  </div>
+  <button class="checkout-btn" id="purchaseButton" onclick="completePurchase()">
+   تأكيد الطلب
+  </button>
+ </div>
 </div>
 
 <script>
@@ -188,6 +185,9 @@ let gameKey=(params.get("g")||"").trim().toLowerCase();
 let currentUser=null;
 let currentBalance=0;
 let cart=[];
+let products=[];
+let selectedProduct=null;
+let detailQty=1;
 let selectedPlatform="";
 
 const gameNames={
@@ -201,24 +201,22 @@ cashi:"Cashi",starlink:"Starlink",katro:"KATRO",
 katrocard:"KATRO Card",pyypl:"Pyypl"
 };
 
-function escapeHtml(value){
-if(value===null||value===undefined)return "";
-return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;")
-.replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+function escapeHtml(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+}[c]));
 }
-
-function money(value){
-return Number(value||0).toLocaleString("en-US")+" ج.س";
+function money(v){
+return Number(v||0).toLocaleString("en-US")+" ج.س";
 }
+function goHome(){location.href="index.html";}
+function goWallet(){location.href="wallet.html";}
 
 function setGameTitle(){
 const title=gameNames[gameKey]||gameKey||"الخدمات";
 document.title=title+" | KATRO SHOP";
 document.getElementById("gameTitle").textContent=title;
 }
-
-function goHome(){location.href="index.html";}
-function goWallet(){location.href="wallet.html";}
 
 async function checkUser(){
 const {data,error}=await supabaseClient.auth.getSession();
@@ -233,95 +231,6 @@ document.getElementById("balanceBox").style.display="block";
 await loadBalance();
 }
 
-async function loadBalance(){
-const el=document.getElementById("balance");
-if(!currentUser){el.textContent="سجل الدخول لرؤية الرصيد";return;}
-el.classList.remove("balance-error");
-
-const {data,error}=await supabaseClient.from("wallets")
-.select("balance").eq("user_id",currentUser.id).limit(1);
-
-if(error){
-console.error(error);
-el.textContent="تعذر تحميل الرصيد";
-el.classList.add("balance-error");
-return;
-}
-currentBalance=Number(data?.[0]?.balance||0);
-el.textContent=money(currentBalance);
-}
-
-async function loadProducts(){
-const box=document.getElementById("products");
-if(!gameKey){
-box.innerHTML='<div class="error">لم يتم تحديد القسم.</div>';
-return;
-}
-
-box.innerHTML='<div class="loading">جاري تحميل الخدمات...</div>';
-
-const {data,error}=await supabaseClient.from("products")
-.select("id,game_key,name,description,price,image_url,active")
-.eq("active",true).ilike("game_key",gameKey)
-.order("id",{ascending:true});
-
-if(error){
-console.error(error);
-box.innerHTML=`<div class="error">حدث خطأ أثناء تحميل الخدمات.
-<div class="debug-info">${escapeHtml(error.message)}</div></div>`;
-return;
-}
-if(!data?.length){
-box.innerHTML=`<div class="empty">لا توجد خدمات متاحة لهذا القسم حالياً.
-<div class="debug-info">game_key: ${escapeHtml(gameKey)}</div></div>`;
-return;
-}
-renderProducts(data);
-}
-
-function renderProducts(products){
-const box=document.getElementById("products");
-box.innerHTML="";
-
-products.forEach(product=>{
-const card=document.createElement("div");
-card.className="product";
-
-const img=document.createElement("img");
-img.className="product-image";
-img.alt=product.name||"KATRO SHOP";
-img.src=product.image_url||"";
-img.onerror=function(){
-this.onerror=null;
-this.src="https://placehold.co/600x400/eaf3fc/168bff?text=KATRO+SHOP";
-};
-
-const content=document.createElement("div");
-content.className="product-content";
-
-const name=document.createElement("div");
-name.className="product-name";
-name.textContent=product.name||"";
-
-const description=document.createElement("div");
-description.className="product-description";
-description.textContent=product.description||"باقة متاحة للشراء";
-
-const price=document.createElement("div");
-price.className="product-price";
-price.textContent=money(product.price);
-
-const button=document.createElement("button");
-button.className="add-btn";
-button.textContent="🛒 إضافة إلى السلة";
-button.addEventListener("click",()=>addToCart(product));
-
-content.append(name,description,price,button);
-card.append(img,content);
-box.appendChild(card);
-});
-}
-
 async function requireLogin(){
 const {data,error}=await supabaseClient.auth.getSession();
 if(error){alert("تعذر التحقق من تسجيل الدخول.");return false;}
@@ -334,40 +243,284 @@ currentUser=data.session.user;
 return true;
 }
 
-async function addToCart(product){
+async function loadBalance(){
+const el=document.getElementById("balance");
+if(!currentUser){el.textContent="سجل الدخول لرؤية الرصيد";return;}
+const {data,error}=await supabaseClient.from("wallets")
+.select("balance").eq("user_id",currentUser.id).limit(1);
+if(error){
+console.error(error);
+el.textContent="تعذر تحميل الرصيد";
+return;
+}
+currentBalance=Number(data?.[0]?.balance||0);
+el.textContent=money(currentBalance);
+}
+
+/* الصور: الروابط الكاملة تعمل مباشرة.
+   المسارات غير الكاملة تحتاج رابط صورة عام محفوظ في image_url. */
+function getImageUrl(value){
+const src=String(value||"").trim();
+if(/^https?:\/\//i.test(src))return src;
+if(src.startsWith("//"))return location.protocol+src;
+return "";
+}
+function imageFallback(img){
+img.onerror=null;
+img.src="data:image/svg+xml;charset=UTF-8,"+
+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#edf5ff"/><text x="50%" y="50%" text-anchor="middle" fill="#168bff" font-size="35" font-family="Arial">KATRO SHOP</text></svg>');
+}
+
+async function loadProducts(){
+const box=document.getElementById("products");
+if(!gameKey){
+box.innerHTML='<div class="error">لم يتم تحديد القسم.</div>';
+return;
+}
+box.innerHTML='<div class="loading">جاري تحميل الخدمات...</div>';
+
+const {data,error}=await supabaseClient.from("products")
+.select("id,game_key,name,description,price,image_url,active")
+.eq("active",true).ilike("game_key",gameKey)
+.order("id",{ascending:true});
+
+if(error){
+console.error(error);
+box.innerHTML='<div class="error">حدث خطأ أثناء تحميل الخدمات: '+escapeHtml(error.message)+'</div>';
+return;
+}
+products=data||[];
+if(!products.length){
+box.innerHTML='<div class="empty">لا توجد خدمات متاحة لهذا القسم حالياً.</div>';
+return;
+}
+renderProducts();
+}
+
+/* تحديد نوع الشحن من بيانات المنتج نفسه، وليس من اختيار إضافي للعميل */
+function getDeliveryType(product){
+const text=(String(product.name||"")+" "+String(product.description||"")).toLowerCase();
+
+const accountWords=[
+"عبر الحساب","حساب","account","facebook","google",
+"twitter","تسجيل دخول","منصات التواصل"
+];
+const idWords=[
+"عبر id","عبر الايدي","عبر الأيدي","player id",
+"playerid","uid","ايدي","الأيدي","معرف اللاعب"
+];
+
+if(accountWords.some(x=>text.includes(x)))return "account";
+if(idWords.some(x=>text.includes(x)))return "player_id";
+
+/* الافتراضي للألعاب التي تعتمد عادة على معرّف اللاعب */
+return "player_id";
+}
+
+function renderProducts(){
+const box=document.getElementById("products");
+box.innerHTML="";
+
+products.forEach(product=>{
+const card=document.createElement("div");
+card.className="product";
+card.onclick=()=>openDetail(product);
+
+const img=document.createElement("img");
+img.className="product-image";
+img.alt=product.name||"KATRO SHOP";
+img.src=getImageUrl(product.image_url)||"";
+img.onerror=()=>imageFallback(img);
+if(!img.src)imageFallback(img);
+
+const content=document.createElement("div");
+content.className="product-content";
+
+const name=document.createElement("div");
+name.className="product-name";
+name.textContent=product.name||"";
+
+const price=document.createElement("div");
+price.className="product-price";
+price.textContent=money(product.price);
+
+const button=document.createElement("button");
+button.className="add-btn";
+button.textContent="عرض التفاصيل";
+button.onclick=(event)=>{
+event.stopPropagation();
+openDetail(product);
+};
+
+content.append(name,price,button);
+card.append(img,content);
+box.appendChild(card);
+});
+}
+
+/* صفحة تفاصيل الباقة */
+function openDetail(product){
+selectedProduct=product;
+detailQty=1;
+selectedPlatform="";
+
+document.getElementById("detailName").textContent=product.name||"";
+document.getElementById("detailPrice").textContent=money(product.price);
+document.getElementById("detailQty").textContent="1";
+
+const img=document.getElementById("detailImage");
+img.src=getImageUrl(product.image_url)||"";
+img.onerror=()=>imageFallback(img);
+if(!img.src)imageFallback(img);
+
+renderShippingFields(product);
+updateDetailTotal();
+document.getElementById("detailModal").style.display="block";
+}
+
+function closeDetail(){
+document.getElementById("detailModal").style.display="none";
+}
+
+function renderShippingFields(product){
+const box=document.getElementById("shippingFields");
+const type=getDeliveryType(product);
+
+if(type==="player_id"){
+box.innerHTML=`
+<div class="form-group">
+<label>Player ID / UID</label>
+<input id="detailPlayerId" type="text" placeholder="أدخل ID اللاعب">
+</div>`;
+return;
+}
+
+box.innerHTML=`
+<div class="form-group">
+<label>منصة الحساب</label>
+<div class="platforms">
+<button type="button" class="platform-option" data-platform="facebook" onclick="selectPlatform('facebook')">
+<span class="platform-icon">🔵</span>Facebook
+</button>
+<button type="button" class="platform-option" data-platform="google" onclick="selectPlatform('google')">
+<span class="platform-icon">🔴</span>Google
+</button>
+<button type="button" class="platform-option" data-platform="twitter" onclick="selectPlatform('twitter')">
+<span class="platform-icon">𝕏</span>Twitter
+</button>
+</div>
+</div>
+<div class="form-group">
+<label>البريد الإلكتروني أو اسم المستخدم</label>
+<input id="detailEmail" type="text" placeholder="أدخل البريد أو اسم المستخدم">
+</div>
+<div class="note">
+أدخل بيانات الحساب التعريفية المطلوبة. لا تضع كلمة مرور حسابك في نموذج المتجر.
+</div>`;
+}
+
+function selectPlatform(platform){
+selectedPlatform=platform;
+document.querySelectorAll(".platform-option").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.platform===platform);
+});
+}
+
+function changeDetailQty(change){
+detailQty=Math.max(1,Math.min(99,detailQty+change));
+document.getElementById("detailQty").textContent=detailQty;
+updateDetailTotal();
+}
+
+function updateDetailTotal(){
+if(!selectedProduct)return;
+document.getElementById("detailTotal").textContent=
+money(Number(selectedProduct.price||0)*detailQty);
+}
+
+function collectShippingData(){
+const type=getDeliveryType(selectedProduct);
+if(type==="player_id"){
+const id=document.getElementById("detailPlayerId")?.value.trim()||"";
+if(!id){alert("أدخل Player ID.");return null;}
+return {
+account_type:"player_id",
+player_id:id
+};
+}
+
+const email=document.getElementById("detailEmail")?.value.trim()||"";
+if(!selectedPlatform){alert("اختر منصة الحساب.");return null;}
+if(!email){alert("أدخل البريد الإلكتروني أو اسم المستخدم.");return null;}
+
+return {
+account_type:"account",
+platform:selectedPlatform,
+email:email
+};
+}
+
+async function addDetailToCart(){
 if(!await requireLogin())return;
+if(!selectedProduct)return;
 
-const existing=cart.find(item=>
-String(item.id)===String(product.id)&&
-String(item.game_key)===String(product.game_key)
-);
+const shipping=collectShippingData();
+if(!shipping)return;
 
-if(existing)existing.quantity=Number(existing.quantity||1)+1;
-else cart.push({
-id:product.id,
-game_key:product.game_key,
-name:product.name,
-description:product.description,
-price:Number(product.price||0),
-image_url:product.image_url,
-quantity:1
+cart.push({
+id:selectedProduct.id,
+game_key:selectedProduct.game_key,
+name:selectedProduct.name,
+price:Number(selectedProduct.price||0),
+image_url:selectedProduct.image_url,
+quantity:detailQty,
+shipping:shipping
 });
 
 saveCart();
 updateCartUI();
-alert("تمت إضافة المنتج إلى السلة.");
+closeDetail();
+alert("تمت إضافة الباقة إلى السلة.");
 }
 
+async function buyNow(){
+if(!await requireLogin())return;
+if(!selectedProduct)return;
+
+const shipping=collectShippingData();
+if(!shipping)return;
+
+cart.push({
+id:selectedProduct.id,
+game_key:selectedProduct.game_key,
+name:selectedProduct.name,
+price:Number(selectedProduct.price||0),
+image_url:selectedProduct.image_url,
+quantity:detailQty,
+shipping:shipping
+});
+
+saveCart();
+updateCartUI();
+closeDetail();
+openCart();
+}
+
+/* السلة */
 function saveCart(){
 localStorage.setItem("katro_cart",JSON.stringify(cart));
 }
-
 function loadCart(){
 try{
 const saved=JSON.parse(localStorage.getItem("katro_cart")||"[]");
 cart=Array.isArray(saved)?saved:[];
 }catch(e){cart=[];}
 updateCartUI();
+}
+
+function getCartTotal(){
+return cart.reduce((sum,item)=>
+sum+Number(item.price||0)*Number(item.quantity||1),0);
 }
 
 function updateCartUI(){
@@ -382,13 +535,7 @@ return;
 }
 
 box.innerHTML="";
-let total=0;
-
 cart.forEach((item,index)=>{
-const quantity=Math.max(1,Number(item.quantity||1));
-const itemTotal=Number(item.price||0)*quantity;
-total+=itemTotal;
-
 const div=document.createElement("div");
 div.className="cart-item";
 
@@ -401,7 +548,7 @@ name.textContent=item.name||"منتج";
 
 const price=document.createElement("div");
 price.className="cart-item-price";
-price.textContent=money(itemTotal);
+price.textContent=money(Number(item.price||0)*Number(item.quantity||1));
 top.append(name,price);
 
 const controls=document.createElement("div");
@@ -409,44 +556,42 @@ controls.className="cart-controls";
 
 const minus=document.createElement("button");
 minus.className="qty-btn";
-minus.textContent="-";
-minus.onclick=()=>changeQuantity(index,-1);
+minus.textContent="−";
+minus.onclick=()=>changeCartQuantity(index,-1);
 
-const qty=document.createElement("span");
-qty.textContent=quantity;
+const qty=document.createElement("strong");
+qty.textContent=item.quantity||1;
 
 const plus=document.createElement("button");
 plus.className="qty-btn";
 plus.textContent="+";
-plus.onclick=()=>changeQuantity(index,1);
+plus.onclick=()=>changeCartQuantity(index,1);
 
 const remove=document.createElement("button");
 remove.className="remove-btn";
 remove.textContent="حذف";
-remove.onclick=()=>removeFromCart(index);
+remove.onclick=()=>removeCartItem(index);
 
 controls.append(minus,qty,plus,remove);
 div.append(top,controls);
 box.appendChild(div);
 });
 
-document.getElementById("cartTotal").textContent=money(total);
+document.getElementById("cartTotal").textContent=money(getCartTotal());
 }
 
-function changeQuantity(index,change){
+function changeCartQuantity(index,change){
 if(!cart[index])return;
 cart[index].quantity=Number(cart[index].quantity||1)+change;
 if(cart[index].quantity<=0)cart.splice(index,1);
 saveCart();
 updateCartUI();
 }
-
-function removeFromCart(index){
+function removeCartItem(index){
 cart.splice(index,1);
 saveCart();
 updateCartUI();
 }
-
 function openCart(){
 updateCartUI();
 document.getElementById("cartModal").style.display="block";
@@ -455,68 +600,35 @@ function closeCart(){
 document.getElementById("cartModal").style.display="none";
 }
 
+/* إتمام الشراء */
 async function openCheckout(){
 if(!cart.length){alert("السلة فارغة.");return;}
 if(!await requireLogin())return;
+
+const incomplete=cart.some(item=>!item.shipping);
+if(incomplete){
+alert("توجد باقة قديمة في السلة. احذفها وأضفها مرة أخرى من تفاصيل المنتج.");
+return;
+}
 closeCart();
 document.getElementById("checkoutModal").style.display="block";
 }
-
 function closeCheckout(){
 document.getElementById("checkoutModal").style.display="none";
-}
-
-function changeAccountType(){
-const type=document.getElementById("accountType").value;
-document.querySelectorAll(".field").forEach(el=>el.style.display="none");
-
-selectedPlatform="";
-document.querySelectorAll(".platform-option").forEach(btn=>btn.classList.remove("active"));
-
-document.getElementById("playerId").value="";
-document.getElementById("accountEmail").value="";
-
-if(type==="player_id"){
-document.getElementById("playerIdField").style.display="block";
-}
-if(type==="account"){
-document.getElementById("platformField").style.display="block";
-document.getElementById("emailField").style.display="block";
-}
-}
-
-function selectPlatform(platform){
-selectedPlatform=platform;
-document.querySelectorAll(".platform-option").forEach(btn=>{
-btn.classList.toggle("active",btn.dataset.platform===platform);
-});
-}
-
-function getCartTotal(){
-return cart.reduce((sum,item)=>
-sum+Number(item.price||0)*Number(item.quantity||1),0);
 }
 
 async function completePurchase(){
 if(!cart.length){alert("السلة فارغة.");return;}
 if(!await requireLogin())return;
 
-const type=document.getElementById("accountType").value;
-const playerId=document.getElementById("playerId").value.trim();
-const accountEmail=document.getElementById("accountEmail").value.trim();
-const contactPhone=document.getElementById("contactPhone").value.trim();
-
-if(!type){alert("اختر طريقة الشحن.");return;}
-if(type==="player_id"&&!playerId){alert("أدخل Player ID.");return;}
-if(type==="account"&&!selectedPlatform){alert("اختر منصة الحساب.");return;}
-if(type==="account"&&!accountEmail){alert("أدخل البريد الإلكتروني أو اسم المستخدم.");return;}
-if(!contactPhone){alert("أدخل رقم التواصل.");return;}
+const phone=document.getElementById("contactPhone").value.trim();
+if(!phone){alert("أدخل رقم التواصل.");return;}
 
 const total=getCartTotal();
 await loadBalance();
 
 if(currentBalance<total){
-alert("رصيد المحفظة غير كافٍ.");
+alert("رصيد محفظتك غير كافٍ.");
 return;
 }
 
@@ -525,46 +637,54 @@ button.disabled=true;
 button.textContent="جاري تنفيذ الطلب...";
 
 let completed=0;
-let failed=[];
+let failed=false;
 
 try{
-for(const item of cart){
+for(let i=0;i<cart.length;i++){
+const item=cart[i];
+
 if(item.mobile_topup===true)continue;
 
+const shipping=item.shipping;
+if(!shipping){
+failed=true;
+break;
+}
+
 const accountInfo={
-account_type:type,
-platform:type==="account"?selectedPlatform:null,
-email:type==="account"?accountEmail:null,
-player_id:type==="player_id"?playerId:null
+...shipping
 };
 
 const {error}=await supabaseClient.rpc("create_order_and_charge",{
 p_product_id:item.id,
-p_player_id:type==="player_id"?playerId:null,
+p_player_id:shipping.account_type==="player_id"?shipping.player_id:null,
 p_account_info:accountInfo,
-p_contact_phone:contactPhone,
+p_contact_phone:phone,
 p_quantity:Number(item.quantity||1)
 });
 
 if(error){
 console.error("Purchase Error:",error);
-failed.push(item.name||"منتج");
+failed=true;
 break;
 }
 completed++;
 }
 
 if(completed>0){
-cart=cart.filter(item=>item.mobile_topup===true);
+/* إزالة المنتجات التي تم تنفيذها فقط */
+cart=cart.slice(completed);
 saveCart();
 updateCartUI();
 await loadBalance();
 closeCheckout();
-alert(failed.length?
-"تم إنشاء "+completed+" طلب بنجاح، لكن تعذر إكمال بقية الطلبات. راجع طلباتك قبل إعادة المحاولة."
+alert(failed?
+"تم إنشاء "+completed+" طلب بنجاح، وتعذر إكمال بقية الطلبات. راجع صفحة طلباتك."
 :"تم إنشاء الطلب بنجاح.");
-}else if(failed.length){
-alert("تعذر تنفيذ الطلب. "+failed[0]);
+
+if(!failed)location.href="orders.html";
+}else if(failed){
+alert("تعذر تنفيذ الطلب. تأكد من بيانات المنتج ورصيد المحفظة.");
 }else{
 alert("لم يتم تنفيذ أي طلب.");
 }
@@ -586,8 +706,10 @@ return false;
 }
 
 window.addEventListener("click",event=>{
-if(event.target===document.getElementById("cartModal"))closeCart();
-if(event.target===document.getElementById("checkoutModal"))closeCheckout();
+["cartModal","checkoutModal","detailModal"].forEach(id=>{
+const modal=document.getElementById(id);
+if(event.target===modal)modal.style.display="none";
+});
 });
 
 async function init(){
