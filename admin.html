@@ -8,7 +8,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#168bff;--blue-dark:#0873dc;--black:#111827;--text:#202938;--muted:#687386;--border:#e5eaf1;--bg:#f5f7fa;--white:#fff}
+:root{--blue:#168bff;--blue-dark:#0873dc;--text:#202938;--muted:#687386;--border:#e5eaf1;--bg:#f5f7fa}
 body{font-family:Arial,Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
 header{background:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--border);box-shadow:0 2px 10px #00000008}
 .logo{font-size:22px;font-weight:bold;color:var(--blue)}
@@ -19,7 +19,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .logout,.reject,.admin-cancel{background:#dc3545;color:#fff}
 .refresh{background:var(--blue);color:#fff}
 .approve,.save-price{background:#111827;color:#fff}
-.save-method{background:#168bff;color:#fff}
+.save-method,.save-image{background:#168bff;color:#fff}
 .view{background:#e8f3ff;color:#0873dc}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .nav button{background:#fff;color:#303b4c;border:1px solid var(--border);padding:12px 17px}
@@ -57,8 +57,11 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .price-input{width:100%}
 .price-note{margin-bottom:12px}
 .delivery-tools{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
-.delivery-tools label{display:block;font-size:13px;font-weight:bold;color:#526174;margin-bottom:6px}
+.delivery-tools label,.image-tools label{display:block;font-size:13px;font-weight:bold;color:#526174;margin-bottom:6px}
 .delivery-select{min-height:42px}
+.image-tools{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:9px;align-items:center}
+.image-url{background:#fff;color:#111827;border:1px solid #dce3ec;border-radius:8px;padding:11px;font-family:inherit;width:100%;direction:ltr;text-align:left}
+.image-preview{width:100%;height:90px;object-fit:contain;background:#f5f8fc;border:1px solid #e5eaf1;border-radius:8px}
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
 .modal-box{background:#fff;border-radius:15px;padding:18px;width:min(600px,100%);max-height:90vh;overflow:auto}
 .modal img{width:100%;max-height:480px;object-fit:contain;margin-top:12px}
@@ -76,6 +79,8 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .price-item .save-price{width:100%}
 .delivery-tools{grid-template-columns:1fr}
 .delivery-tools button{width:100%}
+.image-tools{grid-template-columns:1fr 90px}
+.image-tools button{grid-column:1/-1;width:100%}
 header{padding:12px}.logo{font-size:18px}
 .nav button{flex:1}
 .header-left button{padding:9px}
@@ -142,8 +147,8 @@ header{padding:12px}.logo{font-size:18px}
 
  <section id="products" class="page">
   <div class="section">
-   <div class="section-title">إدارة المنتجات والأسعار وطريقة الطلب</div>
-   <p class="price-note">يمكنك تعديل سعر كل منتج وتحديد طريقة الشحن الخاصة به بشكل مستقل، ثم حفظ كل إعداد بزرّه.</p>
+   <div class="section-title">إدارة المنتجات والأسعار والأغلفة</div>
+   <p class="price-note">يمكنك تعديل سعر المنتج وطريقة الشحن وربط غلافه بصورة جديدة، ثم حفظ كل إعداد بشكل مستقل.</p>
    <div class="price-tools">
     <input id="productSearch" class="price-search" type="search" placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
     <button class="refresh" onclick="loadProducts()">تحديث المنتجات</button>
@@ -324,8 +329,6 @@ function renderOrders(){
     ?JSON.parse(x.account_info||"{}")
     :(x.account_info||{});
   }catch(e){account={};}
-
-  /* كلمة المرور محفوظة في username داخل account_info */
   const details=[
    ["نوع الشحن",account.account_type],
    ["طريقة الطلب",account.delivery_method],
@@ -335,12 +338,10 @@ function renderOrders(){
    ["رقم التواصل",x.contact_phone||account.contact_phone||account.phone],
    ["ID اللاعب",x.player_id||account.player_id]
   ];
-
   const detailsHtml=details
    .filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
    .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`)
    .join("");
-
   c.innerHTML=`
    <div class="info">
     <h3>طلب شراء #${escapeHtml(x.order_number||x.id)}</h3>
@@ -392,16 +393,23 @@ async function adminCancelOrder(id){
  await loadOrders();
 }
 
-/* إدارة المنتجات والأسعار وطريقة الطلب */
+/* إدارة المنتجات والأسعار والأغلفة */
 async function loadProducts(){
  const box=document.getElementById("productsContainer");
  box.innerHTML='<div class="loading">جاري تحميل المنتجات...</div>';
  const {data,error}=await supabaseClient.from("products")
- .select("id,game_key,name,description,price,active,delivery_method")
+ .select("id,game_key,name,description,price,active,delivery_method,image_url")
  .order("game_key",{ascending:true}).order("id",{ascending:true});
  if(error){box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';return;}
  adminProducts=data||[];
  renderAdminProducts(adminProducts);
+}
+function getAdminImageUrl(value){
+ const v=String(value||"").trim();
+ if(!v)return "";
+ if(v.startsWith("http://")||v.startsWith("https://"))return v;
+ if(v.startsWith("//"))return location.protocol+v;
+ return "https://raw.githubusercontent.com/katro-anime/katro_shop/main/"+v.replace(/^\/+/,"");
 }
 function renderAdminProducts(products){
  const box=document.getElementById("productsContainer");
@@ -414,22 +422,68 @@ function renderAdminProducts(products){
   const d=document.createElement("p");
   d.textContent="القسم: "+(p.game_key||"غير محدد")+" | الحالة: "+(p.active?"متاح":"غير نشط")+(p.description?" | "+p.description:"");
   info.append(h,d);
+
   const wrap=document.createElement("div");
-  const input=document.createElement("input");input.className="price-input";input.type="number";input.min="0";input.step="0.01";input.id="product-price-"+p.id;input.value=p.price??"";
+  const input=document.createElement("input");
+  input.className="price-input";input.type="number";input.min="0";input.step="0.01";
+  input.id="product-price-"+p.id;input.value=p.price??"";
   wrap.appendChild(input);
-  const btn=document.createElement("button");btn.className="save-price";btn.textContent="حفظ السعر";btn.onclick=()=>saveProductPrice(p.id);
+
+  const btn=document.createElement("button");
+  btn.className="save-price";btn.textContent="حفظ السعر";
+  btn.onclick=()=>saveProductPrice(p.id);
+
   const delivery=document.createElement("div");delivery.className="delivery-tools";
   const deliveryWrap=document.createElement("div");
-  const label=document.createElement("label");label.htmlFor="product-delivery-"+p.id;label.textContent="طريقة تنفيذ الطلب لهذا المنتج";
-  const select=document.createElement("select");select.className="delivery-select";select.id="product-delivery-"+p.id;
+  const label=document.createElement("label");
+  label.htmlFor="product-delivery-"+p.id;
+  label.textContent="طريقة تنفيذ الطلب لهذا المنتج";
+  const select=document.createElement("select");
+  select.className="delivery-select";select.id="product-delivery-"+p.id;
   DELIVERY_METHODS.forEach(method=>{
-   const option=document.createElement("option");option.value=method.value;option.textContent=method.label;select.appendChild(option);
+   const option=document.createElement("option");
+   option.value=method.value;option.textContent=method.label;
+   select.appendChild(option);
   });
   select.value=DELIVERY_METHODS.some(m=>m.value===p.delivery_method)?p.delivery_method:"auto";
   deliveryWrap.append(label,select);
-  const save=document.createElement("button");save.className="save-method";save.textContent="حفظ طريقة الطلب";save.onclick=()=>saveProductDeliveryMethod(p.id);
+  const save=document.createElement("button");
+  save.className="save-method";save.textContent="حفظ طريقة الطلب";
+  save.onclick=()=>saveProductDeliveryMethod(p.id);
   delivery.append(deliveryWrap,save);
-  c.append(info,wrap,btn,delivery);box.appendChild(c);
+
+  const imageTools=document.createElement("div");imageTools.className="image-tools";
+  const imageWrap=document.createElement("div");
+  const imageLabel=document.createElement("label");
+  imageLabel.htmlFor="product-image-"+p.id;
+  imageLabel.textContent="رابط غلاف المنتج أو اسم ملف الصورة";
+  const imageInput=document.createElement("input");
+  imageInput.className="image-url";imageInput.type="text";
+  imageInput.id="product-image-"+p.id;
+  imageInput.placeholder="مثال: free_fire.png";
+  imageInput.value=p.image_url||"";
+  imageWrap.append(imageLabel,imageInput);
+
+  const preview=document.createElement("img");
+  preview.className="image-preview";preview.alt="معاينة الغلاف";
+  preview.src=getAdminImageUrl(p.image_url);
+  preview.onerror=()=>{
+   preview.onerror=null;
+   preview.src="data:image/svg+xml;charset=UTF-8,"+
+    encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#edf5ff"/><text x="50%" y="50%" text-anchor="middle" fill="#168bff" font-size="18">لا توجد معاينة</text></svg>');
+  };
+  imageInput.addEventListener("input",()=>{
+   preview.onerror=null;
+   preview.src=getAdminImageUrl(imageInput.value);
+  });
+
+  const imageSave=document.createElement("button");
+  imageSave.className="save-image";imageSave.textContent="حفظ الغلاف";
+  imageSave.onclick=()=>saveProductImage(p.id);
+
+  imageTools.append(imageWrap,preview,imageSave);
+  c.append(info,wrap,btn,delivery,imageTools);
+  box.appendChild(c);
  });
 }
 function filterProducts(){
@@ -443,17 +497,39 @@ function filterProducts(){
 async function saveProductPrice(id){
  const input=document.getElementById("product-price-"+id);
  const raw=input.value.trim(),price=Number(raw);
- if(raw===""||!Number.isFinite(price)||price<0){showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");input.focus();return;}
+ if(raw===""||!Number.isFinite(price)||price<0){
+  showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");input.focus();return;
+ }
  const btn=input.closest(".price-item").querySelector(".save-price");
  btn.disabled=true;btn.textContent="جارٍ الحفظ...";
  try{
-  const {data,error}=await supabaseClient.from("products").update({price}).eq("id",id).select("id,price").maybeSingle();
+  const {data,error}=await supabaseClient.from("products")
+   .update({price}).eq("id",id).select("id,price").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم تحديث المنتج. تحقق من صلاحيات RLS.");
-  const p=adminProducts.find(x=>String(x.id)===String(id));if(p)p.price=data.price;
+  const p=adminProducts.find(x=>String(x.id)===String(id));
+  if(p)p.price=data.price;
   input.value=data.price;showSuccess("تم تحديث سعر المنتج بنجاح.");
  }catch(e){showError("تعذر تحديث السعر: "+e.message);}
  finally{btn.disabled=false;btn.textContent="حفظ السعر";}
+}
+async function saveProductImage(id){
+ const input=document.getElementById("product-image-"+id);
+ if(!input)return;
+ const imageUrl=input.value.trim();
+ const btn=input.closest(".image-tools").querySelector("button");
+ btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+ try{
+  const {data,error}=await supabaseClient.from("products")
+   .update({image_url:imageUrl||null}).eq("id",id)
+   .select("id,image_url").maybeSingle();
+  if(error)throw error;
+  if(!data)throw new Error("لم يتم حفظ الغلاف. تحقق من صلاحيات RLS.");
+  const p=adminProducts.find(x=>String(x.id)===String(id));
+  if(p)p.image_url=data.image_url;
+  showSuccess("تم حفظ غلاف المنتج بنجاح.");
+ }catch(e){showError("تعذر حفظ الغلاف: "+e.message);}
+ finally{btn.disabled=false;btn.textContent="حفظ الغلاف";}
 }
 async function saveProductDeliveryMethod(id){
  const select=document.getElementById("product-delivery-"+id);
