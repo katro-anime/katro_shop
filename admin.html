@@ -6,73 +6,170 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة الإدارة | KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,Tahoma;background:#080b12;color:#fff;min-height:100vh}
-header{background:#111827;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #263044}
-.logo{font-size:22px;font-weight:bold;color:#00b7ff}
-.header-left,.actions,.price-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-button{border:0;cursor:pointer;font-family:inherit;border-radius:8px;padding:10px 14px;font-weight:bold}
-button:disabled{opacity:.5;cursor:not-allowed}
-.logout,.reject,.admin-cancel{background:#dc2626;color:white}
-.refresh{background:#00b7ff;color:#00131c}
-.approve,.save-price{background:#16a34a;color:white}
-.view{background:#2563eb;color:white}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.nav button{background:#1f2937;color:#cbd5e1;padding:12px 17px}
-.nav button.active{background:#00b7ff;color:#00131c}
+:root{
+ --blue:#168bff;
+ --blue-dark:#0873dc;
+ --black:#111827;
+ --text:#202938;
+ --muted:#687386;
+ --border:#e5eaf1;
+ --bg:#f5f7fa;
+ --white:#fff;
+}
+body{
+ font-family:Arial,Tahoma,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+}
+header{
+ background:#fff;
+ padding:15px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:5;
+ border-bottom:1px solid var(--border);
+ box-shadow:0 2px 10px #00000008;
+}
+.logo{font-size:22px;font-weight:bold;color:var(--blue)}
+.header-left,.actions,.price-tools{
+ display:flex;gap:8px;flex-wrap:wrap;align-items:center
+}
+button{
+ border:0;cursor:pointer;font-family:inherit;
+ border-radius:9px;padding:10px 14px;font-weight:bold;
+ transition:.2s;
+}
+button:hover{filter:brightness(.95);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.logout,.reject,.admin-cancel{background:#dc3545;color:#fff}
+.refresh{background:var(--blue);color:#fff}
+.approve,.save-price{background:#111827;color:#fff}
+.view{background:#e8f3ff;color:#0873dc}
+.nav{
+ display:flex;gap:8px;flex-wrap:wrap;
+ margin-bottom:18px;
+}
+.nav button{
+ background:#fff;color:#303b4c;
+ border:1px solid var(--border);
+ padding:12px 17px;
+}
+.nav button.active{
+ background:var(--blue);color:#fff;border-color:var(--blue)
+}
 .container{width:min(1100px,94%);margin:24px auto}
-.welcome,.section,.stat{background:#111827;border:1px solid #263044;border-radius:15px;padding:19px;margin-bottom:18px}
-.welcome p,.info p,.price-note{color:#aeb8c9;line-height:1.8}
+.welcome,.section,.stat{
+ background:#fff;border:1px solid var(--border);
+ border-radius:15px;padding:19px;margin-bottom:18px;
+}
+.welcome{
+ border-top:4px solid var(--blue);
+}
+.welcome h2{color:#111827;margin-bottom:8px}
+.welcome p,.info p,.price-note{
+ color:var(--muted);line-height:1.9;
+}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat-title{color:#9ca8bb}
-.stat-number{color:#00b7ff;font-size:27px;font-weight:bold;margin-top:8px}
-.section-title{font-size:20px;font-weight:bold;margin-bottom:15px}
-.card{background:#0b111d;border:1px solid #263044;border-radius:12px;padding:16px;margin:10px 0}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.stat-title{color:var(--muted);font-size:14px}
+.stat-number{
+ color:var(--blue);font-size:27px;font-weight:bold;margin-top:8px
+}
+.section-title{
+ font-size:20px;font-weight:bold;margin-bottom:15px;color:#111827
+}
+.card{
+ background:#fff;border:1px solid var(--border);
+ border-radius:12px;padding:16px;margin:10px 0;
+ box-shadow:0 3px 12px #00000005;
+}
+.row{
+ display:flex;justify-content:space-between;
+ gap:12px;align-items:center;flex-wrap:wrap;
+}
 .info{flex:1;min-width:220px}
-.info h3{margin-bottom:8px}
-.amount{color:#22c55e;font-weight:bold}
+.info h3{margin-bottom:8px;color:#111827}
+.amount{color:var(--blue);font-weight:bold}
 .actions{margin-top:12px}
-.status{display:inline-block;padding:5px 9px;border-radius:7px;font-size:12px;margin-top:7px}
-.pending{background:#854d0e;color:#fde68a}
-.processing{background:#1e40af;color:#bfdbfe}
-.completed{background:#166534;color:#bbf7d0}
-.rejected{background:#991b1b;color:#fecaca}
-.admin-cancelled{background:#4b1d5e;color:#f3d8ff}
-.empty,.loading{text-align:center;color:#9ca8bb;padding:25px}
-.error,.success{padding:13px;border-radius:9px;margin-bottom:12px;display:none;white-space:pre-wrap}
-.error{background:#451a1a;color:#fecaca}
-.success{background:#12351f;color:#bbf7d0}
+.status{
+ display:inline-block;padding:5px 9px;border-radius:7px;
+ font-size:12px;margin-top:7px;font-weight:bold;
+}
+.pending{background:#fff4d6;color:#946200}
+.processing{background:#e8f3ff;color:#0873dc}
+.completed{background:#e4f8ec;color:#168348}
+.rejected{background:#ffe8e8;color:#c62828}
+.admin-cancelled{background:#f0eaff;color:#6941a5}
+.empty,.loading{text-align:center;color:#788395;padding:25px}
+.error,.success{
+ padding:13px;border-radius:9px;margin-bottom:12px;
+ display:none;white-space:pre-wrap;
+}
+.error{background:#fff0f0;color:#bd2525;border:1px solid #ffd0d0}
+.success{background:#e9f9ef;color:#167b3e;border:1px solid #c6efd4}
 .price-tools{margin-bottom:12px}
-.price-search,.price-input{background:#080b12;color:white;border:1px solid #374151;border-radius:8px;padding:11px;font-family:inherit}
+.price-search,.price-input{
+ background:#fff;color:#111827;border:1px solid #dce3ec;
+ border-radius:8px;padding:11px;font-family:inherit;
+}
 .price-search{flex:1;min-width:180px}
-.price-item{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;align-items:center}
-.price-item p{color:#aeb8c9;font-size:13px;line-height:1.7}
+.price-item{
+ display:grid;grid-template-columns:minmax(0,1fr) 150px auto;
+ gap:10px;align-items:center;
+}
+.price-item p{color:var(--muted);font-size:13px;line-height:1.7}
 .price-input{width:100%}
 .price-note{margin-bottom:12px}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}
-.modal-box{background:#111827;border:1px solid #263044;border-radius:15px;padding:18px;width:min(600px,100%);max-height:90vh;overflow:auto}
-.modal img{width:100%;max-height:480px;object-fit:contain;margin-top:12px}
-.cancel-reason{color:#f3d8ff;background:#281536;padding:9px;border-radius:8px;margin-top:8px;line-height:1.7}
+.modal{
+ position:fixed;inset:0;background:#0009;
+ display:none;align-items:center;justify-content:center;
+ padding:15px;z-index:10;
+}
+.modal-box{
+ background:#fff;border-radius:15px;padding:18px;
+ width:min(600px,100%);max-height:90vh;overflow:auto;
+}
+.modal img{
+ width:100%;max-height:480px;object-fit:contain;margin-top:12px
+}
+.cancel-reason{
+ color:#7541a5;background:#f4edff;
+ padding:9px;border-radius:8px;margin-top:8px;line-height:1.7;
+}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{background:#1f2937;color:#cbd5e1}
-.tabs button.active{background:#00b7ff;color:#00131c}
+.tabs button{
+ background:#f0f3f7;color:#384456;
+ border:1px solid #e3e8ef;
+}
+.tabs button.active{
+ background:var(--blue);color:#fff;border-color:var(--blue)
+}
 .page{display:none}
 .page.active{display:block}
-.detail{background:#111827;border:1px solid #374151;border-radius:8px;padding:10px;margin-top:10px;line-height:1.9}
-.detail b{color:#00b7ff}
+.detail{
+ background:#f7faff;border:1px solid #dceaff;
+ border-radius:8px;padding:10px;margin-top:10px;line-height:1.9;
+}
+.detail b{color:var(--blue-dark)}
 @media(max-width:650px){
-.stats{grid-template-columns:1fr}
-.price-item{grid-template-columns:1fr 1fr}
-.price-product-info{grid-column:1/-1}
-.price-item .save-price{width:100%}
-header{padding:12px}
-.logo{font-size:18px}
-.nav button{flex:1}
+ .stats{grid-template-columns:1fr}
+ .price-item{grid-template-columns:1fr 1fr}
+ .price-product-info{grid-column:1/-1}
+ .price-item .save-price{width:100%}
+ header{padding:12px}
+ .logo{font-size:18px}
+ .nav button{flex:1}
+ .header-left button{padding:9px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -84,6 +181,7 @@ header{padding:12px}
 </header>
 
 <div class="container">
+
  <div id="errorBox" class="error"></div>
  <div id="successBox" class="success"></div>
 
@@ -148,19 +246,21 @@ header{padding:12px}
    <div class="section-title">إدارة أسعار المنتجات</div>
    <p class="price-note">عدّل السعر ثم اضغط حفظ السعر. سيتم تحديثه في المتجر بعد نجاح الحفظ.</p>
    <div class="price-tools">
-    <input id="productSearch" class="price-search" type="search" placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
+    <input id="productSearch" class="price-search" type="search"
+     placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
     <button class="refresh" onclick="loadProducts()">تحديث المنتجات</button>
    </div>
    <div id="productsContainer" class="loading">جاري تحميل المنتجات...</div>
   </div>
  </section>
+
 </div>
 
 <div id="proofModal" class="modal" onclick="if(event.target===this)closeProof()">
  <div class="modal-box">
   <h3>إيصال التحويل</h3>
   <img id="proofImage" alt="إيصال التحويل">
-  <button onclick="closeProof()">إغلاق</button>
+  <button class="refresh" onclick="closeProof()">إغلاق</button>
  </div>
 </div>
 
@@ -177,11 +277,18 @@ let currentOrderFilter="all";
 let currentTopupFilter="pending";
 
 function escapeHtml(v){
- return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+ return String(v??"")
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
 }
 
 function formatDate(v){
- return v?new Date(v).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):"غير متوفر";
+ return v?new Date(v).toLocaleString("en-US",{
+  dateStyle:"medium",timeStyle:"short"
+ }):"غير متوفر";
 }
 
 function showError(m){
@@ -196,7 +303,7 @@ function showSuccess(m){
  e.textContent=m;
  e.style.display="block";
  document.getElementById("errorBox").style.display="none";
- setTimeout(()=>e.style.display="none",4000);
+ setTimeout(()=>e.style.display="none",4500);
 }
 
 function showPage(id,btn){
@@ -207,9 +314,9 @@ function showPage(id,btn){
 }
 
 async function checkAdmin(){
- const {data:{session}}=await supabaseClient.auth.getSession();
+ const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
 
- if(!session){
+ if(sessionError||!session){
   location.href="login.html";
   return false;
  }
@@ -228,11 +335,13 @@ async function checkAdmin(){
  }
 
  if(p.role!=="admin"){
-  document.body.innerHTML="<h2 style='padding:40px;text-align:center'>غير مصرح: هذا الحساب ليس حساب مدير.</h2>";
+  document.body.innerHTML="<h2 style='padding:40px;text-align:center;color:#111'>غير مصرح: هذا الحساب ليس حساب مدير.</h2>";
   return false;
  }
 
- document.getElementById("adminName").textContent="مرحباً "+(p.full_name||"مدير المتجر");
+ document.getElementById("adminName").textContent=
+  "مرحباً "+(p.full_name||"مدير المتجر");
+
  return true;
 }
 
@@ -291,7 +400,6 @@ function filterTopups(status,btn){
 
 function renderTopups(){
  const box=document.getElementById("topupsContainer");
-
  const data=allTopups.filter(x=>x.status===currentTopupFilter);
 
  if(!data.length){
@@ -321,7 +429,6 @@ function renderTopups(){
     </div>
     <div class="amount">${Number(x.amount||0).toLocaleString("en-US")} ج.س</div>
    </div>
-
    <div class="actions">
     ${x.proof_url?`<button class="view" onclick='showProof(${JSON.stringify(x.proof_url)})'>مشاهدة الإيصال</button>`:""}
     ${x.status==="pending"?`
@@ -338,7 +445,9 @@ function renderTopups(){
 async function approveTopup(id){
  if(!confirm("هل أنت متأكد من اعتماد طلب الشحن؟ سيتم إضافة المبلغ إلى محفظة العميل."))return;
 
- const {error}=await supabaseClient.rpc("approve_topup_request",{p_request_id:id});
+ const {error}=await supabaseClient.rpc("approve_topup_request",{
+  p_request_id:id
+ });
 
  if(error){
   showError("تعذر اعتماد الشحن: "+error.message);
@@ -438,7 +547,9 @@ function renderOrders(){
 
   let account={};
   try{
-   account=typeof x.account_info==="string"?JSON.parse(x.account_info||"{}"):(x.account_info||{});
+   account=typeof x.account_info==="string"
+    ?JSON.parse(x.account_info||"{}")
+    :(x.account_info||{});
   }catch(e){account={};}
 
   const details=[
@@ -477,11 +588,13 @@ function renderOrders(){
      <button class="view" onclick="updateOrder('${x.id}','processing')">بدء التنفيذ</button>
      <button class="reject" onclick="rejectOrder('${x.id}')">رفض الطلب</button>
     `:""}
+
     ${x.status==="processing"?`
      <button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب</button>
     `:""}
+
     ${["pending","processing"].includes(x.status)?`
-     <button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري</button>
+     <button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري واسترداد المبلغ</button>
     `:""}
    </div>
   `;
@@ -505,11 +618,13 @@ async function updateOrder(id,status){
  await loadOrders();
 }
 
+/* رفض الطلب لا يعيد المبلغ */
+
 async function rejectOrder(id){
  const reason=prompt("اكتب سبب رفض الطلب:");
  if(reason===null)return;
 
- const {error}=await supabaseClient
+ const {data,error}=await supabaseClient
   .from("orders")
   .update({
    status:"rejected",
@@ -517,10 +632,17 @@ async function rejectOrder(id){
    updated_at:new Date().toISOString()
   })
   .eq("id",id)
-  .in("status",["pending","processing"]);
+  .in("status",["pending","processing"])
+  .select("id")
+  .maybeSingle();
 
  if(error){
   showError("تعذر رفض الطلب: "+error.message);
+  return;
+ }
+
+ if(!data){
+  showError("لم يتم رفض الطلب. ربما تمت معالجته مسبقاً.");
   return;
  }
 
@@ -528,8 +650,10 @@ async function rejectOrder(id){
  await loadOrders();
 }
 
+/* إلغاء إداري للشراء مع استرداد المبلغ مرة واحدة */
+
 async function adminCancelOrder(id){
- if(!confirm("تأكيد الإلغاء الإداري لهذا الطلب؟"))return;
+ if(!confirm("تأكيد الإلغاء الإداري؟ سيتم إعادة قيمة الطلب إلى محفظة العميل."))return;
 
  const reason=prompt("اكتب سبب الإلغاء الإداري:");
  if(reason===null)return;
@@ -539,32 +663,30 @@ async function adminCancelOrder(id){
   return;
  }
 
- const payload={
-  status:"admin_cancelled",
-  admin_cancel_reason:reason.trim(),
-  admin_cancelled_at:new Date().toISOString(),
-  admin_cancelled_by:currentUser.id
- };
-
- const {data,error}=await supabaseClient
-  .from("orders")
-  .update(payload)
-  .eq("id",id)
-  .in("status",["pending","processing"])
-  .select("id")
-  .maybeSingle();
+ const {data,error}=await supabaseClient.rpc("admin_cancel_order",{
+  p_order_id:id,
+  p_reason:reason.trim()
+ });
 
  if(error){
-  showError("تعذر إلغاء الطلب: "+error.message);
+  showError("تعذر إلغاء الطلب واسترداد المبلغ: "+error.message);
   return;
  }
 
- if(!data){
-  showError("لم يتم إلغاء الطلب. ربما تغيرت حالته أو لا تملك صلاحية التعديل.");
+ if(data && data.success===false){
+  showError(data.message||"لم تتم عملية الإلغاء.");
   return;
  }
 
- showSuccess("تم تسجيل الإلغاء الإداري.");
+ const refund=data?.refund_amount;
+ const balance=data?.new_balance;
+
+ showSuccess(
+  "تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
+  (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
+  (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":"")
+ );
+
  await loadOrders();
 }
 
@@ -610,7 +732,9 @@ function renderAdminProducts(products){
   h.textContent=p.name||("منتج #"+p.id);
 
   const d=document.createElement("p");
-  d.textContent="القسم: "+(p.game_key||"غير محدد")+" | الحالة: "+(p.active?"متاح":"غير نشط")+(p.description?" | "+p.description:"");
+  d.textContent="القسم: "+(p.game_key||"غير محدد")+
+   " | الحالة: "+(p.active?"متاح":"غير نشط")+
+   (p.description?" | "+p.description:"");
 
   info.append(h,d);
 
@@ -675,6 +799,7 @@ async function saveProductPrice(id){
 
   input.value=data.price;
   showSuccess("تم تحديث سعر المنتج بنجاح.");
+
  }catch(e){
   showError("تعذر تحديث السعر: "+e.message);
  }finally{
@@ -683,7 +808,7 @@ async function saveProductPrice(id){
  }
 }
 
-/* عام */
+/* وظائف عامة */
 
 async function loadAll(){
  if(!await checkAdmin())return;
@@ -712,5 +837,6 @@ async function logout(){
 
 document.addEventListener("DOMContentLoaded",loadAll);
 </script>
+
 </body>
 </html>
