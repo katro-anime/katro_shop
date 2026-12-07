@@ -9,86 +9,103 @@
 <meta name="theme-color" content="#168bff">
 <link rel="canonical" href="https://katro-anime.github.io/katro_shop/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#168bff;--dark:#172033;--muted:#858d9b;--bg:#f5f8fc}
+:root{--blue:#168bff;--blue2:#0874e8;--dark:#172033;--muted:#8993a3;--bg:#f5f7fb;--line:#e9eef5}
 body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
-a{text-decoration:none;color:inherit}button,input{font-family:inherit}
-header{background:#fff;padding:14px 15px 17px;border-radius:0 0 20px 20px;box-shadow:0 3px 15px #00000009}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+header{background:#fff;padding:13px 15px 15px;box-shadow:0 3px 15px #1720330a;border-radius:0 0 20px 20px}
 .header-content{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:800;white-space:nowrap}.logo span{color:var(--blue)}
-.menu-btn{width:43px;height:43px;border:1px solid #e4edf8;border-radius:13px;background:#f2f7fd;color:var(--blue);font-size:23px}
-.login-btn{background:#eff7ff;color:var(--blue);border:1px solid #dceaff;padding:8px 13px;border-radius:11px;font-size:12px}
-.search-box{max-width:1100px;margin:14px auto 0}
-.search-box input{width:100%;padding:13px 16px;border:1px solid #edf0f5;background:#f8fafc;border-radius:13px;outline:none;font-size:14px}
-.search-box input:focus{border-color:var(--blue);background:white}
-main{max-width:1100px;margin:auto;padding:18px 15px 110px}
-.slider{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:17px;background:#e5efff;margin-bottom:24px;touch-action:pan-y}
-.slider-track{display:flex;width:100%;height:100%;direction:ltr;transition:transform .5s}
+.logo{font-size:23px;font-weight:900;white-space:nowrap;letter-spacing:-.5px}
+.logo span{color:var(--blue)}
+.menu-btn{width:42px;height:42px;border:1px solid #e5edf7;border-radius:13px;background:#f4f8fd;color:var(--blue);font-size:22px}
+.login-btn{background:#edf6ff;color:var(--blue);border:1px solid #dcecff;padding:8px 13px;border-radius:11px;font-size:12px;font-weight:800}
+.search-box{max-width:1100px;margin:13px auto 0;position:relative}
+.search-box input{width:100%;padding:13px 17px;border:1px solid #edf0f5;background:#f7f9fc;border-radius:13px;outline:none;font-size:13px}
+.search-box input:focus{border-color:var(--blue);background:#fff}
+main{max-width:1100px;margin:auto;padding:17px 14px 110px}
+.slider{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:17px;background:#e5efff;margin-bottom:23px;touch-action:pan-y}
+.slider-track{display:flex;width:100%;height:100%;direction:ltr;transition:transform .45s ease}
 .slide{flex:0 0 100%;height:100%}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
-.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#00143788;color:white;font-size:20px}
+.slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:35px;height:35px;border:0;border-radius:50%;background:#00143788;color:#fff;font-size:19px}
 .slider-prev{right:10px}.slider-next{left:10px}
 .slider-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .slider-dot{width:8px;height:8px;border:0;border-radius:20px;background:#ffffffb0}
 .slider-dot.active{width:23px;background:var(--blue)}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
-.section-heading h2{font-size:18px;font-weight:800}
-.section-heading small{font-size:11px;color:var(--muted)}
-.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.category-card{background:#fff;border:1px solid #e8edf4;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 3px 12px #00000008;transition:.2s;min-width:0}
-.category-card:active{transform:scale(.97)}
-.category-card:hover{border-color:#b8d9ff;box-shadow:0 5px 16px #168bff18}
-.category-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#edf4fc}
-.category-card .cover-placeholder{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#edf5ff;color:var(--blue);font-size:37px}
-.category-name{text-align:center;padding:9px 4px 11px;font-size:12px;font-weight:800;line-height:1.6}
-.category-count{display:block;color:var(--muted);font-size:10px;font-weight:500}
+.section-block{margin:22px 0 25px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.heading-main{display:flex;align-items:center;gap:9px}
+.heading-mark{width:4px;height:22px;border-radius:5px;background:var(--blue)}
+.section-heading h2{font-size:17px;font-weight:900}
+.section-heading small{font-size:10px;color:var(--muted)}
+.category-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;direction:rtl}
+.category-rail::-webkit-scrollbar{display:none}
+.category-card{flex:0 0 116px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;cursor:pointer;box-shadow:0 3px 12px #00000007;transition:.2s}
+.category-card:active{transform:scale(.96)}
+.category-card img,.cover-placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#edf5ff}
+.cover-placeholder{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:34px;font-weight:900}
+.category-name{text-align:center;padding:8px 4px 9px;font-size:11px;font-weight:900;line-height:1.6;white-space:nowrap}
+.category-count{display:block;color:var(--muted);font-size:9px;font-weight:600}
+.rail-hint{font-size:10px;color:#98a2b2;text-align:left;margin-top:-5px}
 .products-view{display:none}
 .products-view.show{display:block}
-.back-btn{border:0;background:#eaf4ff;color:var(--blue);padding:10px 15px;border-radius:11px;font-size:13px;font-weight:800;margin-bottom:15px;cursor:pointer}
-.current-title{font-size:19px;font-weight:800;margin-bottom:15px}
+.back-btn{border:0;background:#eaf4ff;color:var(--blue);padding:9px 14px;border-radius:11px;font-size:12px;font-weight:900;margin-bottom:15px;cursor:pointer}
+.current-title{font-size:19px;font-weight:900;margin-bottom:14px}
+.current-subtitle{font-size:11px;color:var(--muted);margin-top:-10px;margin-bottom:16px}
 .products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.product-card{background:white;border:1px solid #e8edf4;border-radius:15px;padding:10px;text-align:center;min-width:0;box-shadow:0 3px 12px #00000007;display:flex;flex-direction:column;align-items:center}
-.product-card img,.product-placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;background:#f0f6fc}
-.product-placeholder{display:flex;align-items:center;justify-content:center;font-size:38px;color:var(--blue)}
-.product-name{font-size:12px;font-weight:800;line-height:1.7;margin-top:8px;min-height:40px;display:flex;align-items:center;justify-content:center}
-.product-price{font-size:13px;color:var(--blue);font-weight:800;direction:ltr;margin-top:5px}
-.empty{background:white;border:1px dashed #dce4ee;border-radius:14px;padding:25px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
-.loading{background:white;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.product-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px;text-align:center;min-width:0;box-shadow:0 3px 12px #00000007;display:flex;flex-direction:column;align-items:center;transition:.2s}
+.product-card:active{transform:scale(.97)}
+.product-card img,.product-placeholder{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:11px;background:#f0f6fc;display:block}
+.product-placeholder{display:flex;align-items:center;justify-content:center;font-size:36px;color:var(--blue)}
+.product-name{font-size:12px;font-weight:900;line-height:1.7;margin-top:8px;min-height:39px;display:flex;align-items:center;justify-content:center}
+.product-price{font-size:13px;color:var(--blue);font-weight:900;direction:ltr;margin-top:5px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:18px}
+.choice-card{background:#fff;border:1px solid #e4edf8;border-radius:17px;padding:18px 12px;text-align:center;box-shadow:0 4px 15px #00000008;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.2s}
+.choice-card:active{transform:scale(.97)}
+.choice-icon{width:58px;height:58px;border-radius:17px;background:#edf6ff;color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
+.choice-title{font-size:13px;font-weight:900}
+.choice-desc{font-size:10px;color:var(--muted);line-height:1.7}
+.choice-arrow{font-size:11px;color:var(--blue);font-weight:900}
+.empty{background:#fff;border:1px dashed #dce4ee;border-radius:14px;padding:25px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}
+.loading{background:#fff;border-radius:14px;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
 .menu-overlay{position:fixed;inset:0;background:#0008;z-index:5000;display:none}
 .menu-overlay.show{display:block}
-.side-menu{position:absolute;top:0;right:0;width:min(350px,88%);height:100%;background:white;overflow-y:auto}
+.side-menu{position:absolute;top:0;right:0;width:min(350px,88%);height:100%;background:#fff;overflow-y:auto}
 .menu-header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #eee}
 .close-menu{border:0;background:none;font-size:30px}
-.menu-item{display:flex;justify-content:space-between;align-items:center;padding:15px 19px;border-bottom:1px solid #eee;font-size:14px}
-.menu-item span:first-child{display:flex;align-items:center;gap:12px}
-.menu-item svg{width:21px;height:21px;color:var(--blue)}
-.site-cart-button{position:fixed;left:15px;bottom:145px;z-index:3000;display:flex;align-items:center;gap:8px;background:var(--blue);color:white;padding:10px 14px;border-radius:30px;font-size:12px;font-weight:800;box-shadow:0 4px 15px #0003}
-.site-cart-count{background:#ef4444;color:white;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center}
-.whatsapp-float{position:fixed;left:16px;bottom:80px;width:52px;height:52px;border-radius:50%;background:#25d366;color:white;display:flex;align-items:center;justify-content:center;z-index:3000;box-shadow:0 4px 15px #0003}
+.menu-item{display:flex;justify-content:space-between;align-items:center;padding:15px 19px;border-bottom:1px solid #eee;font-size:13px}
+.site-cart-button{position:fixed;left:15px;bottom:145px;z-index:3000;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:30px;font-size:12px;font-weight:900;box-shadow:0 4px 15px #0003}
+.site-cart-count{background:#ef4444;color:#fff;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center}
+.whatsapp-float{position:fixed;left:16px;bottom:80px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;z-index:3000;box-shadow:0 4px 15px #0003}
 .bottom-nav{position:fixed;bottom:0;right:0;left:0;height:67px;background:#fff;border-top:1px solid #e8edf3;z-index:4000;box-shadow:0 -3px 13px #0000000c;padding-bottom:env(safe-area-inset-bottom)}
 .bottom-nav-inner{height:100%;max-width:600px;margin:auto;display:flex;justify-content:space-around;align-items:center}
 .nav-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#858b96;font-size:10px;font-weight:600}
 .nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:var(--blue);font-weight:800}
-footer{background:#fff;margin-top:35px;padding:27px 18px 20px;border-radius:18px 18px 0 0}
+footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px 18px 0 0}
 .footer-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
-.footer-title{font-size:17px;font-weight:800;margin-bottom:10px}
+.footer-title{font-size:16px;font-weight:900;margin-bottom:10px}
 .footer-title span{color:var(--blue)}
-.footer-text{font-size:12px;line-height:2;color:#737d8d}
-.footer-links{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#737d8d}
+.footer-text{font-size:11px;line-height:2;color:#737d8d}
+.footer-links{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#737d8d}
 .footer-socials{display:flex;gap:10px}
 .footer-social{width:39px;height:39px;background:#eff6ff;border-radius:11px;color:var(--blue);display:flex;align-items:center;justify-content:center}
 .footer-social svg{width:20px;height:20px;fill:currentColor}
 .footer-bottom{text-align:center;border-top:1px solid #edf0f5;margin:20px auto 0;padding-top:14px;font-size:10px;color:#8993a4;line-height:2}
 @media(max-width:650px){
-main{padding:15px 11px 105px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.category-name{font-size:11px}.footer-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
-.footer-brand-col{grid-column:1/-1}.slider{border-radius:13px}
+ main{padding:14px 11px 105px}
+ .category-card{flex-basis:105px}
+ .products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-card{padding:8px}
+ .category-name{font-size:10px}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
+ .footer-brand-col{grid-column:1/-1}
+ .slider{border-radius:13px}
 }
-@media(max-width:360px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:360px){.category-card{flex-basis:98px}.choice-card{padding:14px 8px}}
 </style>
 </head>
 <body>
@@ -99,7 +116,9 @@ main{padding:15px 11px 105px}.category-grid{grid-template-columns:repeat(3,minma
   <div class="logo">KATRO <span>SHOP</span></div>
   <a class="login-btn" href="login.html">تسجيل الدخول</a>
  </div>
- <div class="search-box"><input id="searchInput" type="search" placeholder="ابحث عن لعبة أو خدمة..."></div>
+ <div class="search-box">
+  <input id="searchInput" type="search" placeholder="ابحث عن لعبة أو خدمة...">
+ </div>
 </header>
 
 <div class="menu-overlay" id="menuOverlay" onclick="if(event.target===this)closeMenu()">
@@ -129,17 +148,22 @@ main{padding:15px 11px 105px}.category-grid{grid-template-columns:repeat(3,minma
  </div>
 
  <div id="categoriesView">
-  <div class="section-heading" id="categories">
-   <h2>تصفح الخدمات</h2><small>اختر الخدمة التي تريدها</small>
-  </div>
-  <div class="category-grid" id="categoryGrid">
-   <div class="loading">جاري تحميل الخدمات...</div>
-  </div>
+  <section class="section-block" id="categories">
+   <div class="section-heading">
+    <div class="heading-main"><span class="heading-mark"></span><h2>الألعاب والخدمات</h2></div>
+    <small>اسحب للتصفح ←</small>
+   </div>
+   <div class="category-rail" id="categoryGrid">
+    <div class="loading">جاري تحميل الخدمات...</div>
+   </div>
+   <div class="rail-hint">اسحب يميناً أو يساراً لمشاهدة باقي الخدمات</div>
+  </section>
  </div>
 
  <div class="products-view" id="productsView">
   <button class="back-btn" onclick="showCategories()">← الرجوع للخدمات</button>
   <div class="current-title" id="currentTitle"></div>
+  <div class="current-subtitle" id="currentSubtitle"></div>
   <div class="products-grid" id="productsGrid"></div>
  </div>
 
@@ -179,6 +203,7 @@ main{padding:15px 11px 105px}.category-grid{grid-template-columns:repeat(3,minma
  <svg viewBox="0 0 32 32" width="31" height="31" fill="currentColor"><path d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.53 1.75 6.5L3 29l6.68-1.75a12.96 12.96 0 0 0 6.36 1.66h.01c7.16 0 12.99-5.83 12.99-13S23.21 3 16.04 3zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.73 10.73 0 0 1-1.65-5.74c0-5.94 4.84-10.78 10.8-10.78 2.88 0 5.59 1.12 7.63 3.16a10.72 10.72 0 0 1 3.16 7.63c0 5.95-4.84 10.8-10.78 10.8z"/></svg>
 </a>
 
+<!-- أزرار التنقل الحالية دون تغيير -->
 <nav class="bottom-nav">
  <div class="bottom-nav-inner">
   <a href="index.html" class="nav-item active">
@@ -216,27 +241,28 @@ const services=[
  {key:"efootball",name:"eFootball",image:"efootball.jpg",icon:"⚽",keys:["efootball"]},
  {key:"xbox",name:"Xbox",image:"xbox.jpg",icon:"X",keys:["xbox"]},
  {key:"itunes",name:"iTunes",image:"itunes.jpg",icon:"♪",keys:["itunes","apple"]},
- {key:"codm",name:"Call of Duty",image:"codm.jpg",icon:"🎯",keys:["codm","call-of-duty","callofduty"]},
+ {key:"codm",name:"Call of Duty",image:"collofduty.jpg",icon:"C",keys:["codm","call-of-duty","callofduty"]},
  {key:"googleplay",name:"Google Play",image:"googleplay.jpg",icon:"▶",keys:["googleplay","google-play"]},
  {key:"razergold",name:"Razer Gold",image:"razergold.jpg",icon:"R",keys:["razergold","razer-gold"]},
- {key:"playstation",name:"PlayStation",image:"playstation.jpg",icon:"🎮",keys:["playstation","psn"]},
+ {key:"playstation",name:"PlayStation",image:"playstation.jpg",icon:"P",keys:["playstation","psn"]},
  {key:"visa",name:"Visa",image:"visa.jpg",icon:"V",keys:["visa"]},
  {key:"mastercard",name:"Mastercard",image:"mastercard.jpg",icon:"M",keys:["mastercard"]},
  {key:"zain",name:"زين",image:"zain.jpg",icon:"Z",keys:["zain"]},
  {key:"mtn",name:"MTN",image:"mtn.jpg",icon:"M",keys:["mtn"]},
  {key:"sudani",name:"سوداني",image:"sudani.jpg",icon:"S",keys:["sudani"]},
  {key:"cashi",name:"Cashi",image:"cashi.jpg",icon:"C",keys:["cashi"]},
- {key:"starlink",name:"Starlink",image:"starlink.jpg",icon:"🌐",keys:["starlink"]},
- {key:"jawaker",name:"Jawaker",image:"jawaker.jpg",icon:"🃏",keys:["jawaker"]},
- {key:"mobilelegends",name:"Mobile Legends",image:"mobilelegends.jpg",icon:"⚔️",keys:["mobilelegends","mobile-legends"]},
- {key:"yallaludo",name:"Yalla Ludo",image:"yallaludo.jpg",icon:"🎲",keys:["yallaludo","yalla-ludo"]},
+ {key:"starlink",name:"Starlink",image:"starlink.jpg",icon:"S",keys:["starlink"]},
+ {key:"jawaker",name:"Jawaker",image:"jawaker.jpg",icon:"J",keys:["jawaker"]},
+ {key:"mobilelegends",name:"Mobile Legends",image:"mobileleg.jpg",icon:"M",keys:["mobilelegends","mobile-legends"]},
+ {key:"yallaludo",name:"Yalla Ludo",image:"yallaludo.jpg",icon:"Y",keys:["yallaludo","yalla-ludo"]},
  {key:"katro",name:"KATRO",image:"katro.jpg",icon:"K",keys:["katro"]},
- {key:"katrocard",name:"KATRO Card",image:"katrocard.jpg",icon:"💳",keys:["katrocard","katro-card"]},
+ {key:"katrocard",name:"KATRO Card",image:"katrocard.jpg",icon:"K",keys:["katrocard","katro-card"]},
  {key:"pyypl",name:"Pyypl",image:"pyypl.jpg",icon:"P",keys:["pyypl"]}
 ];
 
 let allProducts=[];
 let selectedService=null;
+let freefireMode=null;
 
 function norm(value){
  return String(value||"").trim().toLowerCase().replace(/_/g,"-").replace(/\s+/g,"");
@@ -249,85 +275,160 @@ function priceFormat(value){
  const n=Number(value);
  return Number.isFinite(n)?n.toLocaleString("en-US")+" SDG":esc(value);
 }
-function serviceForKey(key){
- const k=norm(key);
- return services.find(s=>s.keys.some(x=>norm(x)===k));
-}
 function productsForService(service){
  return allProducts.filter(p=>service.keys.some(k=>norm(k)===norm(p.game_key)));
 }
-function productImage(product){
- return String(product.image_url||"").trim();
+function unwrapImage(url){
+ let value=String(url||"").trim();
+ if(!value)return "";
+ try{
+  const parsed=new URL(value,location.href);
+  const inner=parsed.searchParams.get("u");
+  if(inner)value=inner;
+ }catch(e){}
+ return value;
 }
-function productLink(product){
+function categoryImage(service){
+ return service.image;
+}
+function fallbackProductImage(product){
  const key=norm(product.game_key);
- if(key==="freefire"||key==="freefire-account"||key==="freefire-id"){
-  const text=(String(product.name||"")+" "+String(product.description||"")+" "+key).toLowerCase();
-  const accountWords=["account","حساب","فيسبوك","facebook","google","twitter","ايميل","email"];
-  const route=accountWords.some(w=>text.includes(w))?"freefire-account":"freefire-id";
-  return "game.html?g="+route;
+ const name=String(product.name||"").toLowerCase();
+ if(key.includes("freefire")||key==="freefire"){
+  if(name.includes("monthly")||name.includes("شهري"))return "freefire-monthly.jpg";
+  if(name.includes("weekly")||name.includes("أسبوع")||name.includes("اسبوع"))return "freefire-weekly.jpg";
+  return "freefired.jpg";
  }
- return "game.html?g="+encodeURIComponent(product.game_key||"");
+ if(key.includes("pubg"))return "pubg-uc.jpg";
+ if(key.includes("efootball"))return "efootball-coins.jpg";
+ if(key.includes("codm")||key.includes("callofduty"))return "klash.jpg";
+ return "";
+}
+function productImage(product){
+ return unwrapImage(product.image_url)||fallbackProductImage(product);
 }
 function renderCategories(){
- const grid=document.getElementById("categoryGrid");
- grid.innerHTML=services.map(service=>{
+ const rail=document.getElementById("categoryGrid");
+ rail.innerHTML=services.map(service=>{
   const count=productsForService(service).length;
-  const src="images/"+service.image;
+  const src=categoryImage(service);
   return `<div class="category-card" data-service="${esc(service.key)}" onclick="openService('${esc(service.key)}')">
-   <img src="${src}" alt="${esc(service.name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
-   <div class="category-name">${esc(service.name)}<span class="category-count">${count} منتج</span></div>
+   <img src="${esc(src)}" alt="${esc(service.name)}" loading="lazy"
+    onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
+   <div class="category-name">${esc(service.name)}
+    <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
+   </div>
   </div>`;
  }).join("");
 }
 function openService(key){
  selectedService=services.find(s=>s.key===key);
  if(!selectedService)return;
+ freefireMode=null;
  document.getElementById("categoriesView").style.display="none";
  document.getElementById("productsView").classList.add("show");
  document.getElementById("currentTitle").textContent=selectedService.name;
+ document.getElementById("searchInput").value="";
  renderSelectedProducts();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function showCategories(){
  selectedService=null;
+ freefireMode=null;
  document.getElementById("productsView").classList.remove("show");
  document.getElementById("categoriesView").style.display="block";
  document.getElementById("searchInput").value="";
  renderCategories();
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function openFreefireMode(mode){
+ freefireMode=mode;
+ renderSelectedProducts();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function isAccountProduct(p){
+ const key=norm(p.game_key);
+ const text=(String(p.name||"")+" "+String(p.description||"")).toLowerCase();
+ return key==="freefire-account" ||
+  (key==="freefire" && /account|حساب|فيسبوك|facebook|google|twitter|ايميل|email/.test(text));
+}
+function isIdProduct(p){
+ const key=norm(p.game_key);
+ const text=(String(p.name||"")+" "+String(p.description||"")).toLowerCase();
+ return key==="freefire-id" ||
+  (key==="freefire" && /(^|[\s-])id([\s-]|$)|معرف|ايدي|آيدي|شحن فوري/.test(text));
+}
+function renderFreefireChoices(){
+ document.getElementById("currentSubtitle").textContent="اختر طريقة الشحن أولاً";
+ document.getElementById("productsGrid").innerHTML=`
+  <div class="choice-grid" style="grid-column:1/-1">
+   <button class="choice-card" onclick="openFreefireMode('account')">
+    <span class="choice-icon">🔐</span>
+    <span class="choice-title">الشحن عبر الحساب</span>
+    <span class="choice-desc">اختر طريقة تسجيل الدخول لإكمال طلب الشحن</span>
+    <span class="choice-arrow">عرض باقات الحساب ←</span>
+   </button>
+   <button class="choice-card" onclick="openFreefireMode('id')">
+    <span class="choice-icon">🆔</span>
+    <span class="choice-title">الشحن الفوري عبر ID</span>
+    <span class="choice-desc">الشحن باستخدام معرف اللاعب فقط</span>
+    <span class="choice-arrow">عرض باقات ID ←</span>
+   </button>
+  </div>`;
+}
 function renderSelectedProducts(){
  const grid=document.getElementById("productsGrid");
  if(!selectedService)return;
+
+ if(selectedService.key==="freefire"&&!freefireMode){
+  document.getElementById("currentTitle").textContent="Free Fire";
+  renderFreefireChoices();
+  return;
+ }
+
  let products=productsForService(selectedService);
- const query=document.getElementById("searchInput").value.trim().toLowerCase();
- if(query)products=products.filter(p=>(String(p.name||"")+" "+String(p.game_key||"")).toLowerCase().includes(query));
- let html="";
  if(selectedService.key==="freefire"){
-  html+=`<a class="product-card" href="game.html?g=freefire-account">
-   <div class="product-placeholder">🔐</div><div class="product-name">Free Fire - الشحن عبر الحساب</div>
-   <div class="product-price">Facebook / Google / Twitter</div></a>
-   <a class="product-card" href="game.html?g=freefire-id">
-   <div class="product-placeholder">🆔</div><div class="product-name">Free Fire - الشحن عبر ID</div>
-   <div class="product-price">أدخل معرف اللاعب</div></a>`;
+  products=freefireMode==="account"
+   ?products.filter(isAccountProduct)
+   :products.filter(isIdProduct);
+  document.getElementById("currentTitle").textContent=
+   freefireMode==="account"?"Free Fire - الشحن عبر الحساب":"Free Fire - الشحن الفوري عبر ID";
+  document.getElementById("currentSubtitle").textContent="اختر الباقة المناسبة لك";
+ }else{
+  document.getElementById("currentTitle").textContent=selectedService.name;
+  document.getElementById("currentSubtitle").textContent="اختر المنتج المناسب لك";
  }
- if(products.length){
-  html+=products.map(p=>{
-   const image=productImage(p);
-   const name=p.name||selectedService.name;
-   return `<a class="product-card" href="${esc(productLink(p))}">
-    ${image?`<img src="${esc(image)}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;>${esc(selectedService.icon)}</div>'">`:`<div class="product-placeholder">${esc(selectedService.icon)}</div>`}
-    <div class="product-name">${esc(name)}</div>
-    ${p.price!==null&&p.price!==undefined?`<div class="product-price">${priceFormat(p.price)}</div>`:""}
-   </a>`;
-  }).join("");
+
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ if(query){
+  products=products.filter(p=>(String(p.name||"")+" "+String(p.game_key||"")).toLowerCase().includes(query));
  }
- if(!html)html='<div class="empty">لا توجد منتجات مضافة لهذا القسم حالياً.</div>';
- grid.innerHTML=html;
+
+ if(!products.length){
+  grid.innerHTML='<div class="empty">لا توجد باقات مضافة لهذا القسم حالياً.</div>';
+  return;
+ }
+
+ grid.innerHTML=products.map(p=>{
+  const image=productImage(p);
+  const name=p.name||selectedService.name;
+  let route=p.game_key||selectedService.key;
+  if(selectedService.key==="freefire"){
+   route=freefireMode==="account"?"freefire-account":"freefire-id";
+  }
+  const link="game.html?g="+encodeURIComponent(route);
+  return `<a class="product-card" href="${esc(link)}">
+   ${image
+    ?`<img src="${esc(image)}" alt="${esc(name)}" loading="lazy" onerror="this.outerHTML='<div class=&quot;product-placeholder&quot;>${esc(selectedService.icon)}</div>'">`
+    :`<div class="product-placeholder">${esc(selectedService.icon)}</div>`}
+   <div class="product-name">${esc(name)}</div>
+   ${p.price!==null&&p.price!==undefined?`<div class="product-price">${priceFormat(p.price)}</div>`:""}
+  </a>`;
+ }).join("");
 }
+
 async function loadProducts(){
- const grid=document.getElementById("categoryGrid");
+ const rail=document.getElementById("categoryGrid");
  try{
   const {data,error}=await supabaseClient.from("products")
    .select("id,game_key,name,description,price,image_url,active")
@@ -337,22 +438,37 @@ async function loadProducts(){
   renderCategories();
  }catch(error){
   console.error("Products loading error:",error);
-  grid.innerHTML='<div class="empty">تعذر تحميل المنتجات. تحقق من الاتصال بقاعدة البيانات.</div>';
+  rail.innerHTML='<div class="empty">تعذر تحميل المنتجات. تحقق من الاتصال بقاعدة البيانات.</div>';
  }
 }
+
 document.getElementById("searchInput").addEventListener("input",function(){
- if(selectedService){renderSelectedProducts();return;}
+ if(selectedService){
+  if(selectedService.key==="freefire"&&!freefireMode)return;
+  renderSelectedProducts();
+  return;
+ }
  const q=this.value.trim().toLowerCase();
  document.querySelectorAll(".category-card").forEach(card=>{
   const service=services.find(s=>s.key===card.dataset.service);
   card.style.display=!q||service.name.toLowerCase().includes(q)||service.key.includes(q)?"":"none";
  });
 });
-function openMenu(){document.getElementById("menuOverlay").classList.add("show");document.body.style.overflow="hidden"}
-function closeMenu(){document.getElementById("menuOverlay").classList.remove("show");document.body.style.overflow=""}
+
+function openMenu(){
+ document.getElementById("menuOverlay").classList.add("show");
+ document.body.style.overflow="hidden";
+}
+function closeMenu(){
+ document.getElementById("menuOverlay").classList.remove("show");
+ document.body.style.overflow="";
+}
 function refreshCart(){
  let items=[];
- try{items=JSON.parse(localStorage.getItem("katro_cart")||"[]");if(!Array.isArray(items))items=[]}catch(e){}
+ try{
+  items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
+  if(!Array.isArray(items))items=[];
+ }catch(e){}
  const count=items.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
  document.getElementById("siteCartCount").textContent=count.toLocaleString("en-US");
 }
@@ -360,18 +476,41 @@ refreshCart();
 window.addEventListener("pageshow",refreshCart);
 window.addEventListener("storage",refreshCart);
 
-/* السلايدر */
-let currentSlide=0,sliderTimer;
+/* السلايدر مع السحب باللمس */
+let currentSlide=0,sliderTimer,startX=0;
 const track=document.getElementById("sliderTrack");
 const dots=document.querySelectorAll(".slider-dot");
 function updateSlider(){
  track.style.transform="translateX("+(-currentSlide*100)+"%)";
  dots.forEach((d,i)=>d.classList.toggle("active",i===currentSlide));
 }
-function goToSlide(i){currentSlide=i;updateSlider();startSlider()}
-function nextSlide(){currentSlide=(currentSlide+1)%2;updateSlider()}
-function previousSlide(){currentSlide=(currentSlide+1)%2;updateSlider();startSlider()}
-function startSlider(){clearInterval(sliderTimer);sliderTimer=setInterval(nextSlide,4500)}
+function goToSlide(i){
+ currentSlide=i;
+ updateSlider();
+ startSlider();
+}
+function nextSlide(){
+ currentSlide=(currentSlide+1)%2;
+ updateSlider();
+}
+function previousSlide(){
+ currentSlide=(currentSlide+1)%2;
+ updateSlider();
+ startSlider();
+}
+function startSlider(){
+ clearInterval(sliderTimer);
+ sliderTimer=setInterval(nextSlide,4500);
+}
+const slider=document.getElementById("mainSlider");
+slider.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});
+slider.addEventListener("touchend",e=>{
+ const diff=e.changedTouches[0].clientX-startX;
+ if(Math.abs(diff)>45){
+  if(diff<0)nextSlide();
+  else previousSlide();
+ }
+},{passive:true});
 startSlider();
 loadProducts();
 </script>
