@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,Tahoma,sans-serif;background:#f5f8fc;color:#26384c}
@@ -61,6 +63,7 @@ header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sti
 .total-price{color:#168bff;direction:ltr}
 .checkout-btn{width:100%;margin-top:15px;border:0;background:#168bff;color:#fff;padding:13px;border-radius:10px;font-weight:bold;cursor:pointer}
 footer{text-align:center;color:#9aa7b6;padding:25px 10px;border-top:1px solid #e5edf5;background:#fff}
+button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:600px){
 .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .product-image{height:135px}
@@ -72,8 +75,8 @@ footer{text-align:center;color:#9aa7b6;padding:25px 10px;border-top:1px solid #e
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="header-inner">
   <div class="logo">KATRO SHOP</div>
@@ -180,6 +183,8 @@ const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
 const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const REPO_IMAGES="https://katro-anime.github.io/katro_shop/";
+
 const params=new URLSearchParams(location.search);
 let gameKey=(params.get("g")||"").trim().toLowerCase();
 let currentUser=null;
@@ -206,9 +211,11 @@ return String(v??"").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
 }[c]));
 }
+
 function money(v){
 return Number(v||0).toLocaleString("en-US")+" ج.س";
 }
+
 function goHome(){location.href="index.html";}
 function goWallet(){location.href="wallet.html";}
 
@@ -257,14 +264,38 @@ currentBalance=Number(data?.[0]?.balance||0);
 el.textContent=money(currentBalance);
 }
 
-/* الصور: الروابط الكاملة تعمل مباشرة.
-   المسارات غير الكاملة تحتاج رابط صورة عام محفوظ في image_url. */
-function getImageUrl(value){
-const src=String(value||"").trim();
-if(/^https?:\/\//i.test(src))return src;
-if(src.startsWith("//"))return location.protocol+src;
-return "";
+/* صور المنتجات من المستودع أو من رابط الصورة المحفوظ */
+function getProductImage(product){
+const saved=String(product.image_url||"").trim();
+
+if(/^https?:\/\//i.test(saved))return saved;
+if(saved.startsWith("//"))return location.protocol+saved;
+
+if(saved && /\.(jpg|jpeg|png|webp)$/i.test(saved)){
+return REPO_IMAGES+saved.replace(/^\/+/,"");
 }
+
+const name=String(product.name||"").toLowerCase();
+const key=String(product.game_key||"").toLowerCase();
+
+if(key==="freefire"){
+if(/شهري|monthly/.test(name))return REPO_IMAGES+"freefire-monthly.jpg";
+if(/أسبوع|اسبوع|weekly/.test(name))return REPO_IMAGES+"freefire-weekly.jpg";
+if(/بطاقات|garena|بطاقة/.test(name))return REPO_IMAGES+"1.jpg";
+if(/دايموند|diamond/.test(name))return REPO_IMAGES+"freefired.jpg";
+return REPO_IMAGES+"freefire.jpg";
+}
+
+if(key==="pubg")return REPO_IMAGES+"pubg-uc.jpg";
+if(key==="codm")return REPO_IMAGES+"collofduty.jpg";
+if(key==="efootball")return REPO_IMAGES+"efootball-coins.jpg";
+if(key==="tiktok")return REPO_IMAGES+"tiktok.jpg";
+if(key==="netflix")return REPO_IMAGES+"netflix.jpg";
+if(key==="xbox")return REPO_IMAGES+"xbox.jpg";
+
+return REPO_IMAGES+"1.jpg";
+}
+
 function imageFallback(img){
 img.onerror=null;
 img.src="data:image/svg+xml;charset=UTF-8,"+
@@ -289,6 +320,7 @@ console.error(error);
 box.innerHTML='<div class="error">حدث خطأ أثناء تحميل الخدمات: '+escapeHtml(error.message)+'</div>';
 return;
 }
+
 products=data||[];
 if(!products.length){
 box.innerHTML='<div class="empty">لا توجد خدمات متاحة لهذا القسم حالياً.</div>';
@@ -297,7 +329,7 @@ return;
 renderProducts();
 }
 
-/* تحديد نوع الشحن من بيانات المنتج نفسه، وليس من اختيار إضافي للعميل */
+/* تحديد نوع الشحن من وصف واسم المنتج */
 function getDeliveryType(product){
 const text=(String(product.name||"")+" "+String(product.description||"")).toLowerCase();
 
@@ -313,7 +345,6 @@ const idWords=[
 if(accountWords.some(x=>text.includes(x)))return "account";
 if(idWords.some(x=>text.includes(x)))return "player_id";
 
-/* الافتراضي للألعاب التي تعتمد عادة على معرّف اللاعب */
 return "player_id";
 }
 
@@ -329,9 +360,8 @@ card.onclick=()=>openDetail(product);
 const img=document.createElement("img");
 img.className="product-image";
 img.alt=product.name||"KATRO SHOP";
-img.src=getImageUrl(product.image_url)||"";
+img.src=getProductImage(product);
 img.onerror=()=>imageFallback(img);
-if(!img.src)imageFallback(img);
 
 const content=document.createElement("div");
 content.className="product-content";
@@ -358,7 +388,7 @@ box.appendChild(card);
 });
 }
 
-/* صفحة تفاصيل الباقة */
+/* تفاصيل الباقة */
 function openDetail(product){
 selectedProduct=product;
 detailQty=1;
@@ -369,9 +399,8 @@ document.getElementById("detailPrice").textContent=money(product.price);
 document.getElementById("detailQty").textContent="1";
 
 const img=document.getElementById("detailImage");
-img.src=getImageUrl(product.image_url)||"";
+img.src=getProductImage(product);
 img.onerror=()=>imageFallback(img);
-if(!img.src)imageFallback(img);
 
 renderShippingFields(product);
 updateDetailTotal();
@@ -389,7 +418,7 @@ const type=getDeliveryType(product);
 if(type==="player_id"){
 box.innerHTML=`
 <div class="form-group">
-<label>Player ID / UID</label>
+<label>Player ID / UID *</label>
 <input id="detailPlayerId" type="text" placeholder="أدخل ID اللاعب">
 </div>`;
 return;
@@ -397,7 +426,7 @@ return;
 
 box.innerHTML=`
 <div class="form-group">
-<label>منصة الحساب</label>
+<label>نوع الحساب *</label>
 <div class="platforms">
 <button type="button" class="platform-option" data-platform="facebook" onclick="selectPlatform('facebook')">
 <span class="platform-icon">🔵</span>Facebook
@@ -410,12 +439,27 @@ box.innerHTML=`
 </button>
 </div>
 </div>
+
 <div class="form-group">
-<label>البريد الإلكتروني أو اسم المستخدم</label>
-<input id="detailEmail" type="text" placeholder="أدخل البريد أو اسم المستخدم">
+<label>البريد الإلكتروني / رقم الهاتف *</label>
+<input id="detailEmail" type="text" placeholder="البريد الإلكتروني أو رقم الهاتف">
 </div>
-<div class="note">
-أدخل بيانات الحساب التعريفية المطلوبة. لا تضع كلمة مرور حسابك في نموذج المتجر.
+
+<div class="form-group">
+<label>كلمة المرور *</label>
+<input type="password" id="detailPassword" placeholder="******" autocomplete="new-password">
+<div class="note"> 
+<div class="form-group">
+<label>كلمة المرور *</label>
+<input id="accountContactPhone" type="tel" placeholder="أدخل كلمة المرور ">
+</div>`;
+}
+</div>
+</div>
+
+<div class="form-group">
+<label>رقم هاتف للتواصل *</label>
+<input id="accountContactPhone" type="tel" placeholder="أدخل رقم هاتف التواصل">
 </div>`;
 }
 
@@ -440,26 +484,29 @@ money(Number(selectedProduct.price||0)*detailQty);
 
 function collectShippingData(){
 const type=getDeliveryType(selectedProduct);
+
 if(type==="player_id"){
 const id=document.getElementById("detailPlayerId")?.value.trim()||"";
 if(!id){alert("أدخل Player ID.");return null;}
-return {
-account_type:"player_id",
-player_id:id
-};
+return {account_type:"player_id",player_id:id};
 }
 
 const email=document.getElementById("detailEmail")?.value.trim()||"";
-if(!selectedPlatform){alert("اختر منصة الحساب.");return null;}
-if(!email){alert("أدخل البريد الإلكتروني أو اسم المستخدم.");return null;}
+const contact=document.getElementById("accountContactPhone")?.value.trim()||"";
+
+if(!selectedPlatform){alert("اختر نوع الحساب.");return null;}
+if(!email){alert("أدخل البريد الإلكتروني أو رقم الهاتف.");return null;}
+if(!contact){alert("أدخل رقم هاتف التواصل.");return null;}
 
 return {
 account_type:"account",
 platform:selectedPlatform,
-email:email
+email:email,
+contact_phone:contact
 };
 }
 
+/* إضافة المنتج */
 async function addDetailToCart(){
 if(!await requireLogin())return;
 if(!selectedProduct)return;
@@ -472,7 +519,7 @@ id:selectedProduct.id,
 game_key:selectedProduct.game_key,
 name:selectedProduct.name,
 price:Number(selectedProduct.price||0),
-image_url:selectedProduct.image_url,
+image_url:getProductImage(selectedProduct),
 quantity:detailQty,
 shipping:shipping
 });
@@ -495,7 +542,7 @@ id:selectedProduct.id,
 game_key:selectedProduct.game_key,
 name:selectedProduct.name,
 price:Number(selectedProduct.price||0),
-image_url:selectedProduct.image_url,
+image_url:getProductImage(selectedProduct),
 quantity:detailQty,
 shipping:shipping
 });
@@ -510,6 +557,7 @@ openCart();
 function saveCart(){
 localStorage.setItem("katro_cart",JSON.stringify(cart));
 }
+
 function loadCart(){
 try{
 const saved=JSON.parse(localStorage.getItem("katro_cart")||"[]");
@@ -587,15 +635,18 @@ if(cart[index].quantity<=0)cart.splice(index,1);
 saveCart();
 updateCartUI();
 }
+
 function removeCartItem(index){
 cart.splice(index,1);
 saveCart();
 updateCartUI();
 }
+
 function openCart(){
 updateCartUI();
 document.getElementById("cartModal").style.display="block";
 }
+
 function closeCart(){
 document.getElementById("cartModal").style.display="none";
 }
@@ -610,9 +661,11 @@ if(incomplete){
 alert("توجد باقة قديمة في السلة. احذفها وأضفها مرة أخرى من تفاصيل المنتج.");
 return;
 }
+
 closeCart();
 document.getElementById("checkoutModal").style.display="block";
 }
+
 function closeCheckout(){
 document.getElementById("checkoutModal").style.display="none";
 }
@@ -636,58 +689,68 @@ const button=document.getElementById("purchaseButton");
 button.disabled=true;
 button.textContent="جاري تنفيذ الطلب...";
 
-let completed=0;
+const originalCart=[...cart];
+const completedIndexes=[];
 let failed=false;
+let errorMessage="";
 
 try{
-for(let i=0;i<cart.length;i++){
-const item=cart[i];
+for(let i=0;i<originalCart.length;i++){
+const item=originalCart[i];
 
-if(item.mobile_topup===true)continue;
-
-const shipping=item.shipping;
-if(!shipping){
+if(!item.shipping){
 failed=true;
+errorMessage="بيانات الشحن غير مكتملة.";
 break;
 }
 
+const shipping=item.shipping;
+
 const accountInfo={
-...shipping
+account_type:shipping.account_type,
+platform:shipping.platform||null,
+email:shipping.email||null,
+player_id:shipping.player_id||null
 };
+
+const itemPhone=shipping.contact_phone||phone;
 
 const {error}=await supabaseClient.rpc("create_order_and_charge",{
 p_product_id:item.id,
 p_player_id:shipping.account_type==="player_id"?shipping.player_id:null,
 p_account_info:accountInfo,
-p_contact_phone:phone,
+p_contact_phone:itemPhone,
 p_quantity:Number(item.quantity||1)
 });
 
 if(error){
 console.error("Purchase Error:",error);
 failed=true;
+errorMessage=error.message||"تعذر تنفيذ الطلب.";
 break;
 }
-completed++;
+
+completedIndexes.push(i);
 }
 
-if(completed>0){
-/* إزالة المنتجات التي تم تنفيذها فقط */
-cart=cart.slice(completed);
+if(completedIndexes.length){
+const completedSet=new Set(completedIndexes);
+cart=originalCart.filter((item,index)=>!completedSet.has(index));
 saveCart();
 updateCartUI();
 await loadBalance();
 closeCheckout();
-alert(failed?
-"تم إنشاء "+completed+" طلب بنجاح، وتعذر إكمال بقية الطلبات. راجع صفحة طلباتك."
-:"تم إنشاء الطلب بنجاح.");
 
-if(!failed)location.href="orders.html";
-}else if(failed){
-alert("تعذر تنفيذ الطلب. تأكد من بيانات المنتج ورصيد المحفظة.");
+if(failed){
+alert("تم تنفيذ "+completedIndexes.length+" طلب بنجاح، وتعذر إكمال بقية الطلبات. "+errorMessage+" راجع صفحة طلباتك.");
 }else{
-alert("لم يتم تنفيذ أي طلب.");
+alert("تم إنشاء الطلب بنجاح.");
+location.href="orders.html";
 }
+}else{
+alert("تعذر تنفيذ الطلب. "+errorMessage);
+}
+
 }catch(error){
 console.error(error);
 alert("حدث خطأ أثناء تنفيذ الطلب: "+(error.message||"خطأ غير معروف"));
@@ -720,7 +783,8 @@ await checkUser();
 await loadProducts();
 if(params.get("cart")==="1")openCart();
 }
+
 init();
 </script>
 </body>
-    </html>
+</html>
