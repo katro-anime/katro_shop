@@ -310,7 +310,10 @@ function renderGroup(groupName,elementId){
   const count=productsForService(service).length;
   return `<a class="category-card" href="${service.key==="freefire"?"#freefire":`game.html?g=${encodeURIComponent(service.key)}`}"
     ${service.key==="freefire"?'onclick="event.preventDefault();openFreefire()"':""}>
-    <img src="${esc(service.image)}" alt="${esc(service.name)}" loading="lazy"
+    <img src="${esc(service.image)}"
+     alt="${esc(service.name)}"
+     loading="lazy"
+     decoding="async"
      onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
     <div class="category-name">${esc(service.name)}
      <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
@@ -416,6 +419,10 @@ slider.addEventListener("touchend",e=>{
 },{passive:true});
 startSlider();
 
+// عرض أغلفة التصنيفات فور فتح الصفحة
+renderAllGroups();
+
+// تحميل أعداد المنتجات في الخلفية
 loadProducts();
 </script>
 </body>
