@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -345,9 +344,9 @@ let query=supabaseClient.from("products")
 .eq("active",true);
 
 if(freeFireRoute){
- query=query.order("id",{ascending:true});
+query=query.order("id",{ascending:true});
 }else{
- query=query.ilike("game_key",gameKey).order("id",{ascending:true});
+query=query.ilike("game_key",gameKey).order("id",{ascending:true});
 }
 
 const {data,error}=await query;
@@ -361,13 +360,17 @@ return;
 products=data||[];
 
 if(freeFireRoute){
- products=products.filter(p=>{
-  const key=String(p.game_key||"").toLowerCase().replace(/_/g,"-");
-  const isFreeFire=key.startsWith("freefire")||
-   String(p.name||"").toLowerCase().includes("free fire");
-  const type=getDeliveryType(p);
-  return isFreeFire&&(type===freeFireDelivery||(freeFireDelivery==="account"&&type==="unknown"));
- });
+products=products.filter(p=>{
+const key=String(p.game_key||"").toLowerCase().replace(/_/g,"-");
+const name=String(p.name||"");
+const isFreeFire=key.startsWith("freefire")||/free\s*fire|فري\s*فاير/i.test(name);
+const type=getDeliveryType(p);
+
+return isFreeFire&&(
+type==="both" ||
+(freeFireDelivery==="account"&&type==="account_only")
+);
+});
 }
 
 if(!products.length){
@@ -378,20 +381,54 @@ return;
 renderProducts();
 }
 
+/*
+تصنيف باقات فري فاير:
+- جميع الباقات العادية مشتركة بين الحساب وID.
+- الإنزالات الجوية للحساب فقط.
+- لا نصنف الباقة حسب رقم 110 أو 231 أو 310.
+*/
 function getDeliveryType(product){
 const key=String(product.game_key||"").toLowerCase().replace(/_/g,"-");
-const text=(String(product.name||"")+" "+String(product.description||"")+" "+key).toLowerCase();
+const name=String(product.name||"");
+const description=String(product.description||"");
+const text=(name+" "+description+" "+key).toLowerCase();
 
-if(key==="freefire-account" || /freefire[-_]account/.test(key))return "account";
-if(key==="freefire-id" || /freefire[-_]id/.test(key))return "player_id";
+const isFreeFire=
+key.startsWith("freefire") ||
+/free\s*fire|فري\s*فاير/i.test(name+" "+description);
 
-if(["tiktok","netflix"].includes(key) || /تيك توك|tiktok|نتفلكس|netflix/.test(text))return "account";
+if(isFreeFire){
+if(/الإنزالات الجوية|الانزالات الجوية|إنزالات جوية|انزالات جوية|الإنزال الجوي|الانزال الجوي|air\s*drop|airdrop/.test(text)){
+return "account_only";
+}
+return "both";
+}
 
-if(/عبر الحساب|حساب|account|facebook|google|twitter|تسجيل دخول|منصات التواصل|رفع المستوى|رفع ليفل|الإنزالات الجوية|الانزالات الجوية|انزالات جوية|110|231/.test(text))return "account";
-if(/عبر id|عبر الايدي|عبر الأيدي|player id|playerid|uid|ايدي|الأيدي|معرف اللاعب/.test(text))return "player_id";
+if(["tiktok","netflix"].includes(key) || /تيك توك|tiktok|نتفلكس|netflix/.test(text)){
+return "account";
+}
 
-if(["pubg","codm","efootball"].includes(key))return "player_id";
+if(["pubg","codm","efootball"].includes(key)){
+return "player_id";
+}
+
+if(/عبر الحساب|حساب|account|facebook|google|twitter|تسجيل دخول|منصات التواصل/.test(text)){
+return "account";
+}
+
+if(/عبر id|عبر الايدي|عبر الأيدي|player id|playerid|uid|ايدي|الأيدي|معرف اللاعب/.test(text)){
+return "player_id";
+}
+
 return "unknown";
+}
+
+/* تحديد نوع البيانات المطلوبة حسب مسار فري فاير المفتوح */
+function getFormDeliveryType(product){
+if(freeFireRoute){
+return freeFireDelivery==="player_id"?"player_id":"account";
+}
+return getDeliveryType(product);
 }
 
 function renderProducts(){
@@ -458,7 +495,7 @@ document.getElementById("detailModal").style.display="none";
 
 function renderShippingFields(product){
 const box=document.getElementById("shippingFields");
-const type=getDeliveryType(product);
+const type=getFormDeliveryType(product);
 
 if(type==="player_id"){
 box.innerHTML=`
@@ -509,7 +546,7 @@ box.innerHTML=`
 
 <div class="form-group">
 <label>كلمة المرور *</label>
-<input id="detailUsername" type="password" autocomplete="new-password" placeholder="أدخل كلمة المرور">
+<input id="detailUsername" type="password" autocomplete="new-password" placeholder="أدخل كلمة مرور الشحن">
 </div>
 
 <div class="form-group">
@@ -538,7 +575,7 @@ money(Number(selectedProduct.price||0)*detailQty);
 }
 
 function collectShippingData(){
-const type=getDeliveryType(selectedProduct);
+const type=getFormDeliveryType(selectedProduct);
 const contact=document.getElementById("accountContactPhone")?.value.trim()||"";
 if(!contact){alert("أدخل رقم هاتف التواصل.");return null;}
 
@@ -558,7 +595,7 @@ const email=document.getElementById("detailEmail")?.value.trim()||"";
 const username=document.getElementById("detailUsername")?.value||"";
 if(!selectedPlatform){alert("اختر نوع الحساب.");return null;}
 if(!email){alert("أدخل البريد الإلكتروني أو رقم الهاتف.");return null;}
-if(!username.trim()){alert("أدخل كلمة المرور.");return null;}
+if(!username.trim()){alert("أدخل كلمة مرور الشحن.");return null;}
 
 return {
 account_type:"account",
@@ -617,9 +654,9 @@ openCart();
 
 function saveCart(){
 const safeCart=cart.map(item=>{
- const copy={...item,shipping:{...(item.shipping||{})}};
- delete copy.shipping.username;
- return copy;
+const copy={...item,shipping:{...(item.shipping||{})}};
+delete copy.shipping.username;
+return copy;
 });
 localStorage.setItem("katro_cart",JSON.stringify(safeCart));
 }
@@ -763,7 +800,7 @@ if(!await refreshCartPrices())return;
 
 for(const item of cart){
 if(item.shipping?.account_type==="account"&&!item.shipping.username){
-const password=prompt("أدخل كلمة المرور الخاصة بالشحن للمنتج: "+(item.name||""));
+const password=prompt("أدخل كلمة مرور الشحن للمنتج: "+(item.name||""));
 if(password===null)return;
 if(!password.trim()){
 alert("يجب إدخال كلمة المرور.");
@@ -953,4 +990,4 @@ if(params.get("cart")==="1")openCart();
 init();
 </script>
 </body>
-</html>
+                                                                                                          </html>
