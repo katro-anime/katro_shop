@@ -166,11 +166,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="close-btn" onclick="closeCheckout()">×</button>
   </div>
   <div class="note">
-   راجع بيانات طلبك وأدخل رقم التواصل. سيتم خصم قيمة الطلب من محفظتك بعد تأكيد العملية.
-  </div>
-  <div class="form-group">
-   <label>رقم التواصل</label>
-   <input type="tel" id="contactPhone" placeholder="أدخل رقم هاتفك">
+   راجع بيانات الشحن التي أدخلتها في تفاصيل كل باقة. سيتم خصم قيمة الطلب من محفظتك بعد تأكيد العملية.
   </div>
   <button class="checkout-btn" id="purchaseButton" onclick="completePurchase()">
    تأكيد الطلب
@@ -264,7 +260,7 @@ currentBalance=Number(data?.[0]?.balance||0);
 el.textContent=money(currentBalance);
 }
 
-/* صور المنتجات من المستودع أو من رابط الصورة المحفوظ */
+/* صور المنتجات */
 function getProductImage(product){
 const saved=String(product.image_url||"").trim();
 
@@ -329,7 +325,7 @@ return;
 renderProducts();
 }
 
-/* تحديد نوع الشحن من وصف واسم المنتج */
+/* تحديد نوع الشحن */
 function getDeliveryType(product){
 const text=(String(product.name||"")+" "+String(product.description||"")).toLowerCase();
 
@@ -420,6 +416,10 @@ box.innerHTML=`
 <div class="form-group">
 <label>Player ID / UID *</label>
 <input id="detailPlayerId" type="text" placeholder="أدخل ID اللاعب">
+</div>
+<div class="form-group">
+<label>رقم هاتف للتواصل *</label>
+<input id="accountContactPhone" type="tel" placeholder="أدخل رقم هاتف التواصل">
 </div>`;
 return;
 }
@@ -447,10 +447,7 @@ box.innerHTML=`
 
 <div class="form-group">
 <label>كلمة المرور *</label>
-<input type="password" id="detailPassword" placeholder="******" autocomplete="new-password">
-<div class="note">
-لا تدخل كلمة مرور حسابك هنا. استخدم وسيلة تسجيل الدخول الآمنة لدى مزوّد الشحن.
-</div>
+<input id="detailUsername" type="text" placeholder="أدخل اسم المستخدم">
 </div>
 
 <div class="form-group">
@@ -478,26 +475,51 @@ document.getElementById("detailTotal").textContent=
 money(Number(selectedProduct.price||0)*detailQty);
 }
 
+/* جمع بيانات الشحن */
 function collectShippingData(){
 const type=getDeliveryType(selectedProduct);
+const contact=document.getElementById("accountContactPhone")?.value.trim()||"";
+
+if(!contact){
+alert("أدخل رقم هاتف التواصل.");
+return null;
+}
 
 if(type==="player_id"){
 const id=document.getElementById("detailPlayerId")?.value.trim()||"";
-if(!id){alert("أدخل Player ID.");return null;}
-return {account_type:"player_id",player_id:id};
+if(!id){
+alert("أدخل Player ID.");
+return null;
+}
+
+return {
+account_type:"player_id",
+player_id:id,
+contact_phone:contact
+};
 }
 
 const email=document.getElementById("detailEmail")?.value.trim()||"";
-const contact=document.getElementById("accountContactPhone")?.value.trim()||"";
+const username=document.getElementById("detailUsername")?.value.trim()||"";
 
-if(!selectedPlatform){alert("اختر نوع الحساب.");return null;}
-if(!email){alert("أدخل البريد الإلكتروني أو رقم الهاتف.");return null;}
-if(!contact){alert("أدخل رقم هاتف التواصل.");return null;}
+if(!selectedPlatform){
+alert("اختر نوع الحساب.");
+return null;
+}
+if(!email){
+alert("أدخل البريد الإلكتروني أو رقم الهاتف.");
+return null;
+}
+if(!username){
+alert("أدخل كلمة المرور.");
+return null;
+}
 
 return {
 account_type:"account",
 platform:selectedPlatform,
 email:email,
+username:username,
 contact_phone:contact
 };
 }
@@ -649,12 +671,22 @@ document.getElementById("cartModal").style.display="none";
 
 /* إتمام الشراء */
 async function openCheckout(){
-if(!cart.length){alert("السلة فارغة.");return;}
+if(!cart.length){
+alert("السلة فارغة.");
+return;
+}
 if(!await requireLogin())return;
 
-const incomplete=cart.some(item=>!item.shipping);
+const incomplete=cart.some(item=>
+!item.shipping ||
+!item.shipping.contact_phone ||
+(item.shipping.account_type==="account" &&
+(!item.shipping.email || !item.shipping.username || !item.shipping.platform)) ||
+(item.shipping.account_type==="player_id" && !item.shipping.player_id)
+);
+
 if(incomplete){
-alert("توجد باقة قديمة في السلة. احذفها وأضفها مرة أخرى من تفاصيل المنتج.");
+alert("توجد باقة ناقصة البيانات في السلة. احذفها وأضفها مرة أخرى من تفاصيل المنتج.");
 return;
 }
 
@@ -667,11 +699,11 @@ document.getElementById("checkoutModal").style.display="none";
 }
 
 async function completePurchase(){
-if(!cart.length){alert("السلة فارغة.");return;}
+if(!cart.length){
+alert("السلة فارغة.");
+return;
+}
 if(!await requireLogin())return;
-
-const phone=document.getElementById("contactPhone").value.trim();
-if(!phone){alert("أدخل رقم التواصل.");return;}
 
 const total=getCartTotal();
 await loadBalance();
@@ -694,22 +726,25 @@ try{
 for(let i=0;i<originalCart.length;i++){
 const item=originalCart[i];
 
-if(!item.shipping){
+if(!item.shipping || !item.shipping.contact_phone){
 failed=true;
-errorMessage="بيانات الشحن غير مكتملة.";
+errorMessage="بيانات الشحن أو رقم التواصل غير مكتملة.";
 break;
 }
 
 const shipping=item.shipping;
 
 const accountInfo={
-account_type:shipping.account_type,
+account_type:shipping.account_type||null,
 platform:shipping.platform||null,
 email:shipping.email||null,
+username:shipping.username||null,
+phone:shipping.contact_phone||null,
+contact_phone:shipping.contact_phone||null,
 player_id:shipping.player_id||null
 };
 
-const itemPhone=shipping.contact_phone||phone;
+const itemPhone=shipping.contact_phone;
 
 const {error}=await supabaseClient.rpc("create_order_and_charge",{
 p_product_id:item.id,
