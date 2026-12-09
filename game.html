@@ -26,6 +26,26 @@ header{background:#fff;border-bottom:1px solid #e5edf5;padding:14px;position:sti
 .product-image{width:100%;height:260px;object-fit:contain;background:#fff;display:block;padding:8px}
 .product-content{padding:13px}
 .product-name{font-size:16px;font-weight:bold;margin-bottom:10px;color:#26384c;min-height:25px}
+
+/* إضافة: تنسيق وصف المنتج */
+.product-description{
+font-size:13px;
+color:#75869a;
+line-height:1.7;
+margin-bottom:10px;
+}
+.detail-description{
+font-size:14px;
+color:#63758a;
+line-height:1.9;
+background:#f7fbff;
+border:1px solid #e2edf8;
+border-radius:10px;
+padding:12px;
+margin:10px 0 14px;
+white-space:pre-line;
+}
+
 .product-price{color:#168bff;font-size:18px;font-weight:bold;margin-bottom:12px;direction:ltr;text-align:right}
 .add-btn,.primary-btn{width:100%;border:0;background:#168bff;color:white;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
 .add-btn:hover,.primary-btn:hover{background:#0877e5}
@@ -120,6 +140,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
   <img id="detailImage" class="detail-image" alt="صورة المنتج">
   <div class="detail-name" id="detailName"></div>
+
+  <!-- إضافة: مكان عرض وصف المنتج -->
+  <div class="detail-description" id="detailDescription" style="display:none"></div>
+
   <div class="detail-price" id="detailPrice"></div>
   <div id="shippingFields"></div>
   <div class="form-group">
@@ -245,6 +269,73 @@ katro:"KATRO",
 katrocard:"KATRO Card",
 pyypl:"Pyypl"
 };
+
+/* إضافة: أوصاف افتراضية للأقسام */
+const SERVICE_DESCRIPTIONS={
+visa:`خدمات بطاقة Visa من KATRO SHOP
+
+نوفر خدمات استخراج بطاقة Visa الافتراضية القابلة لإعادة الشحن، ومتابعة رصيد البطاقة، وإجراء الدفعات باستخدام بطاقتك، بالإضافة إلى باقات تغذية متعددة بالدولار.
+
+مميزات الخدمة:
+• طلب استخراج بطاقة Visa.
+• كشف رصيد بطاقة Visa الخاصة بك.
+• إجراء دفعة باستخدام بطاقتك.
+• تغذية البطاقة بفئات مختلفة تبدأ من 20 دولاراً.
+• إمكانية متابعة طلبك من خلال متجر KATRO SHOP.
+
+الاستخدامات:
+يمكن استخدام البطاقة في عمليات الشراء والدفع الإلكتروني لدى المواقع والتطبيقات التي تقبل نوع البطاقة وتسمح باستخدامها وفق شروطها.
+
+تنبيه: قبول البطاقة يختلف حسب الموقع أو التطبيق والبلد وشروط مزوّد البطاقة. يرجى التأكد من ملاءمة البطاقة للخدمة المطلوبة قبل الشراء.`,
+
+mastercard:`خدمات بطاقة Mastercard من KATRO SHOP
+
+نوفر خدمات استخراج بطاقة Mastercard الافتراضية القابلة لإعادة الشحن، ومتابعة رصيد البطاقة، وإجراء الدفعات باستخدام بطاقتك، بالإضافة إلى باقات تغذية متعددة بالدولار.
+
+مميزات الخدمة:
+• طلب استخراج بطاقة Mastercard.
+• كشف رصيد بطاقة Mastercard الخاصة بك.
+• إجراء دفعة باستخدام بطاقتك.
+• تغذية البطاقة بفئات مختلفة تبدأ من 20 دولاراً.
+• إمكانية متابعة طلبك من خلال متجر KATRO SHOP.
+
+الاستخدامات:
+يمكن استخدام البطاقة في عمليات الشراء والدفع الإلكتروني لدى المواقع والتطبيقات التي تقبل نوع البطاقة وتسمح باستخدامها وفق شروطها.
+
+تنبيه: قبول البطاقة يختلف حسب الموقع أو التطبيق والبلد وشروط مزوّد البطاقة. يرجى التأكد من ملاءمة البطاقة للخدمة المطلوبة قبل الشراء.`,
+
+freefire:"اختر باقة Free Fire المناسبة لحسابك، وتأكد من اختيار طريقة الشحن الصحيحة وإدخال بيانات اللاعب المطلوبة.",
+"freefire-account":"خدمات شحن Free Fire عبر الحساب. راجع اسم الخدمة وطريقة التنفيذ وأدخل بيانات الحساب المطلوبة بعناية.",
+"freefire-id":"خدمات شحن Free Fire عبر ID مباشرة. أدخل معرف اللاعب الصحيح ورقم التواصل قبل تأكيد الطلب.",
+pubg:"اختر باقة PUBG Mobile المناسبة، وأدخل Player ID الخاص بحسابك بصورة صحيحة.",
+codm:"اختر باقة Call of Duty Mobile المناسبة، وأدخل معرف اللاعب المطلوب لتنفيذ الشحن.",
+efootball:"اختر باقة eFootball المناسبة لحسابك، وتأكد من صحة بيانات اللاعب.",
+tiktok:"خدمات وباقات TikTok. أدخل بيانات المستلم المطلوبة وتأكد من صحتها قبل تأكيد الطلب.",
+netflix:"خدمات Netflix. أدخل البريد الإلكتروني الصحيح المرتبط بالحساب أو المطلوب لاستلام الخدمة.",
+xbox:"خدمات وبطاقات Xbox. تأكد من اختيار المنتج المناسب لمنطقتك وحسابك.",
+itunes:"بطاقات وخدمات iTunes. تحقق من توافق المنطقة مع حسابك قبل الشراء.",
+playstation:"بطاقات وخدمات PlayStation. تأكد من توافق منطقة البطاقة مع منطقة حسابك.",
+googleplay:"بطاقات وخدمات Google Play. تحقق من توافق بلد البطاقة مع بلد حسابك.",
+jawaker:"خدمات وباقات Jawaker. اختر المنتج المناسب وأدخل البيانات المطلوبة.",
+mobilelegends:"باقات Mobile Legends. أدخل معرف اللاعب الصحيح قبل تأكيد الطلب.",
+yallaludo:"خدمات وباقات Yalla Ludo. اختر الباقة المناسبة لحسابك.",
+razergold:"بطاقات وخدمات Razer Gold. تأكد من توافق المنتج مع حسابك ومنطقتك."
+};
+
+/* إضافة: إرجاع وصف المنتج من قاعدة البيانات أو الوصف الافتراضي */
+function getProductDescription(product){
+const savedDescription=String(product?.description||"").trim();
+
+if(savedDescription)return savedDescription;
+
+const key=String(product?.game_key||gameKey||"").toLowerCase().replace(/_/g,"-");
+
+if(SERVICE_DESCRIPTIONS[key])return SERVICE_DESCRIPTIONS[key];
+
+if(key.startsWith("freefire"))return SERVICE_DESCRIPTIONS.freefire;
+
+return "اختر الخدمة المناسبة، وراجع تفاصيل المنتج وبيانات الشحن قبل إضافة الطلب إلى السلة.";
+}
 
 function escapeHtml(v){
 return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
@@ -538,6 +629,11 @@ const name=document.createElement("div");
 name.className="product-name";
 name.textContent=product.name||"";
 
+/* إضافة: عرض وصف المنتج داخل البطاقة */
+const description=document.createElement("div");
+description.className="product-description";
+description.textContent=getProductDescription(product);
+
 const price=document.createElement("div");
 price.className="product-price";
 price.textContent=money(product.price);
@@ -550,7 +646,7 @@ event.stopPropagation();
 openDetail(product);
 };
 
-content.append(name,price,button);
+content.append(name,description,price,button);
 card.append(img,content);
 box.appendChild(card);
 });
@@ -562,6 +658,12 @@ detailQty=1;
 selectedPlatform="";
 
 document.getElementById("detailName").textContent=product.name||"";
+
+/* إضافة: عرض وصف المنتج داخل نافذة التفاصيل */
+const descriptionElement=document.getElementById("detailDescription");
+descriptionElement.textContent=getProductDescription(product);
+descriptionElement.style.display="block";
+
 document.getElementById("detailPrice").textContent=money(product.price);
 document.getElementById("detailQty").textContent="1";
 
@@ -1225,4 +1327,4 @@ openCart();
 init();
 </script>
 </body>
- </html>
+</html>
