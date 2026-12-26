@@ -31,7 +31,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .welcome p,.info p,.price-note{color:var(--muted);line-height:1.9}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .stat-title{color:var(--muted);font-size:14px}
-.stat-number{color:var(--blue);font-size:27px;font-weight:bold;margin-top:8px}
+.stat-number{color:var(--blue);font-size:27px;font-weight:bold;margin-top:8px;overflow-wrap:anywhere}
 .section-title{font-size:20px;font-weight:bold;margin-bottom:15px;color:#111827}
 .card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin:10px 0;box-shadow:0 3px 12px #00000005}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
@@ -46,7 +46,7 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .rejected{background:#ffe8e8;color:#c62828}
 .admin-cancelled{background:#f0eaff;color:#6941a5}
 .empty,.loading{text-align:center;color:#788395;padding:25px}
-.error,.success{padding:13px;border-radius:9px;margin-bottom:12px;display:none;white-space:pre-wrap}
+.error,.success{padding:13px;border-radius:9px;margin-bottom:12px;display:none;white-space:pre-wrap;overflow-wrap:anywhere}
 .error{background:#fff0f0;color:#bd2525;border:1px solid #ffd0d0}
 .success{background:#e9f9ef;color:#167b3e;border:1px solid #c6efd4}
 .price-tools{margin-bottom:12px}
@@ -256,19 +256,21 @@ async function loadStatistics(){
 
   supabaseClient
    .from("wallets")
-   .select("id",{count:"exact",head:true})
+   .select("*",{count:"exact",head:true})
  ]);
 
  if(usersResult.error){
   usersElement.textContent="!";
-  console.error("خطأ عد العملاء:",usersResult.error.message);
+  showError("تعذر حساب عدد العملاء: "+usersResult.error.message);
+  console.error("خطأ عد العملاء:",usersResult.error);
  }else{
   usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
  }
 
  if(walletsResult.error){
   walletsElement.textContent="!";
-  console.error("خطأ عد المحافظ:",walletsResult.error.message);
+  showError("تعذر حساب عدد المحافظ: "+walletsResult.error.message);
+  console.error("خطأ عد المحافظ:",walletsResult.error);
  }else{
   walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
  }
