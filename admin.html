@@ -112,9 +112,26 @@ header{padding:12px}.logo{font-size:18px}
 
  <section id="home" class="page active">
   <div class="stats">
-   <div class="stat"><div class="stat-title">طلبات شحن المحفظة المعلقة</div><div class="stat-number" id="pendingCount">0</div></div>
-   <div class="stat"><div class="stat-title">طلبات الشراء</div><div class="stat-number" id="ordersCount">0</div></div>
-   <div class="stat"><div class="stat-title">إجمالي الشحنات المعلقة</div><div class="stat-number" id="pendingAmount">0</div></div>
+   <div class="stat">
+    <div class="stat-title">عدد العملاء</div>
+    <div class="stat-number" id="usersCount">...</div>
+   </div>
+   <div class="stat">
+    <div class="stat-title">عدد المحافظ</div>
+    <div class="stat-number" id="walletsCount">...</div>
+   </div>
+   <div class="stat">
+    <div class="stat-title">طلبات شحن المحفظة المعلقة</div>
+    <div class="stat-number" id="pendingCount">0</div>
+   </div>
+   <div class="stat">
+    <div class="stat-title">طلبات الشراء</div>
+    <div class="stat-number" id="ordersCount">0</div>
+   </div>
+   <div class="stat">
+    <div class="stat-title">إجمالي الشحنات المعلقة</div>
+    <div class="stat-number" id="pendingAmount">0</div>
+   </div>
   </div>
  </section>
 
@@ -223,6 +240,40 @@ async function checkAdmin(){
  document.getElementById("adminName").textContent="مرحباً "+(p.full_name||"مدير المتجر");
  return true;
 }
+
+/* إحصائيات العملاء والمحافظ */
+async function loadStatistics(){
+ const usersElement=document.getElementById("usersCount");
+ const walletsElement=document.getElementById("walletsCount");
+
+ usersElement.textContent="...";
+ walletsElement.textContent="...";
+
+ const [usersResult,walletsResult]=await Promise.all([
+  supabaseClient
+   .from("profiles")
+   .select("id",{count:"exact",head:true}),
+
+  supabaseClient
+   .from("wallets")
+   .select("id",{count:"exact",head:true})
+ ]);
+
+ if(usersResult.error){
+  usersElement.textContent="!";
+  console.error("خطأ عد العملاء:",usersResult.error.message);
+ }else{
+  usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
+ }
+
+ if(walletsResult.error){
+  walletsElement.textContent="!";
+  console.error("خطأ عد المحافظ:",walletsResult.error.message);
+ }else{
+  walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
+ }
+}
+
 function statusLabel(s,kind){
  if(s==="admin_cancelled")return ["ملغي إداريًا","admin-cancelled"];
  if(kind==="topup"){
@@ -553,7 +604,12 @@ async function saveProductDeliveryMethod(id){
 /* وظائف عامة */
 async function loadAll(){
  if(!await checkAdmin())return;
- await Promise.all([loadTopups(),loadOrders(),loadProducts()]);
+ await Promise.all([
+  loadStatistics(),
+  loadTopups(),
+  loadOrders(),
+  loadProducts()
+ ]);
 }
 function showProof(url){
  document.getElementById("proofImage").src=url;
