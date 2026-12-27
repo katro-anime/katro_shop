@@ -50,14 +50,14 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .error{background:#fff0f0;color:#bd2525;border:1px solid #ffd0d0}
 .success{background:#e9f9ef;color:#167b3e;border:1px solid #c6efd4}
 .price-tools{margin-bottom:12px}
-.price-search,.price-input,.delivery-select{background:#fff;color:#111827;border:1px solid #dce3ec;border-radius:8px;padding:11px;font-family:inherit;width:100%}
+.price-search,.price-input,.delivery-select,.inventory-input,.inventory-select,.inventory-textarea{background:#fff;color:#111827;border:1px solid #dce3ec;border-radius:8px;padding:11px;font-family:inherit;width:100%}
 .price-search{flex:1;min-width:180px}
 .price-item{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:10px;align-items:center}
 .price-item p{color:var(--muted);font-size:13px;line-height:1.7}
 .price-input{width:100%}
 .price-note{margin-bottom:12px}
 .delivery-tools{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
-.delivery-tools label,.image-tools label{display:block;font-size:13px;font-weight:bold;color:#526174;margin-bottom:6px}
+.delivery-tools label,.image-tools label,.inventory-form label{display:block;font-size:13px;font-weight:bold;color:#526174;margin-bottom:6px}
 .delivery-select{min-height:42px}
 .image-tools{grid-column:1/-1;border-top:1px solid #edf0f5;padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:9px;align-items:center}
 .image-url{background:#fff;color:#111827;border:1px solid #dce3ec;border-radius:8px;padding:11px;font-family:inherit;width:100%;direction:ltr;text-align:left}
@@ -72,8 +72,26 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .page{display:none}.page.active{display:block}
 .detail{background:#f7faff;border:1px solid #dceaff;border-radius:8px;padding:10px;margin-top:10px;line-height:1.9}
 .detail b{color:var(--blue-dark)}
+.inventory-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.inventory-form .full{grid-column:1/-1}
+.inventory-form label{margin-bottom:7px}
+.inventory-textarea{min-height:125px;resize:vertical;direction:ltr;text-align:left}
+.inventory-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.inventory-stat{border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafcff}
+.inventory-stat small{display:block;color:var(--muted);margin-bottom:7px}
+.inventory-stat strong{font-size:22px;color:var(--blue)}
+.inventory-list{margin-top:15px;max-height:350px;overflow:auto;border:1px solid var(--border);border-radius:9px}
+.inventory-code{padding:10px 12px;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;direction:ltr;text-align:left}
+.inventory-code:last-child{border-bottom:0}
+.code-available{color:#168348}.code-reserved{color:#946200}.code-delivered{color:#687386}
+.inventory-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.inventory-actions button{flex:1}
+.inventory-warning{background:#fff8e8;border:1px solid #f2dfad;color:#805b00;padding:11px;border-radius:9px;line-height:1.8;margin-top:12px}
 @media(max-width:650px){
 .stats{grid-template-columns:1fr}
+.inventory-stats{grid-template-columns:1fr 1fr}
+.inventory-form{grid-template-columns:1fr}
+.inventory-form .full{grid-column:auto}
 .price-item{grid-template-columns:1fr 1fr}
 .price-product-info{grid-column:1/-1}
 .price-item .save-price{width:100%}
@@ -108,30 +126,16 @@ header{padding:12px}.logo{font-size:18px}
   <button onclick="showPage('orders',this)">طلبات الشراء</button>
   <button onclick="showPage('topups',this)">شحن المحفظة</button>
   <button onclick="showPage('products',this)">تعديل المنتجات</button>
+  <button onclick="showPage('inventory',this)">إدارة المخزن</button>
  </nav>
 
  <section id="home" class="page active">
   <div class="stats">
-   <div class="stat">
-    <div class="stat-title">عدد العملاء</div>
-    <div class="stat-number" id="usersCount">...</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">عدد المحافظ</div>
-    <div class="stat-number" id="walletsCount">...</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">طلبات شحن المحفظة المعلقة</div>
-    <div class="stat-number" id="pendingCount">0</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">طلبات الشراء</div>
-    <div class="stat-number" id="ordersCount">0</div>
-   </div>
-   <div class="stat">
-    <div class="stat-title">إجمالي الشحنات المعلقة</div>
-    <div class="stat-number" id="pendingAmount">0</div>
-   </div>
+   <div class="stat"><div class="stat-title">عدد العملاء</div><div class="stat-number" id="usersCount">...</div></div>
+   <div class="stat"><div class="stat-title">عدد المحافظ</div><div class="stat-number" id="walletsCount">...</div></div>
+   <div class="stat"><div class="stat-title">طلبات شحن المحفظة المعلقة</div><div class="stat-number" id="pendingCount">0</div></div>
+   <div class="stat"><div class="stat-title">طلبات الشراء</div><div class="stat-number" id="ordersCount">0</div></div>
+   <div class="stat"><div class="stat-title">إجمالي الشحنات المعلقة</div><div class="stat-number" id="pendingAmount">0</div></div>
   </div>
  </section>
 
@@ -165,12 +169,75 @@ header{padding:12px}.logo{font-size:18px}
  <section id="products" class="page">
   <div class="section">
    <div class="section-title">إدارة المنتجات والأسعار والأغلفة</div>
-   <p class="price-note">يمكنك تعديل سعر المنتج وطريقة الشحن وربط غلافه بصورة جديدة، ثم حفظ كل إعداد بشكل مستقل.</p>
+   <p class="price-note">يمكنك تعديل سعر المنتج وطريقة الشحن وربط غلافه بصورة جديدة.</p>
    <div class="price-tools">
     <input id="productSearch" class="price-search" type="search" placeholder="ابحث باسم المنتج أو القسم..." oninput="filterProducts()">
     <button class="refresh" onclick="loadProducts()">تحديث المنتجات</button>
    </div>
    <div id="productsContainer" class="loading">جاري تحميل المنتجات...</div>
+  </div>
+ </section>
+
+ <section id="inventory" class="page">
+  <div class="section">
+   <div class="section-title">إدارة مخزن KATRO SHOP</div>
+   <p class="price-note">اختر المنتج لتحديد نوع المخزون وإضافة الأكواد أو تعديل الكميات ومتابعة حالة المخزون.</p>
+
+   <div class="inventory-form">
+    <div class="full">
+     <label>اختر المنتج</label>
+     <select id="inventoryProduct" class="inventory-select" onchange="loadInventoryDetails()">
+      <option value="">جاري تحميل المنتجات...</option>
+     </select>
+    </div>
+    <div>
+     <label>نوع المخزن</label>
+     <select id="inventoryType" class="inventory-select">
+      <option value="none">بدون مخزون - تنفيذ يدوي</option>
+      <option value="codes">مخزن أكواد</option>
+      <option value="quantity">مخزن كميات</option>
+     </select>
+    </div>
+    <div>
+     <label>حد التنبيه عند انخفاض المخزون</label>
+     <input id="inventoryThreshold" class="inventory-input" type="number" min="0" value="5">
+    </div>
+    <div class="full">
+     <button class="save-method" style="width:100%" onclick="saveInventoryType()">حفظ إعدادات مخزن المنتج</button>
+    </div>
+   </div>
+
+   <div id="inventoryDetails" class="detail">اختر منتجاً لعرض بيانات مخزونه.</div>
+
+   <div id="inventoryCodeTools" style="display:none">
+    <h3 style="margin:18px 0 8px">إضافة أكواد جديدة</h3>
+    <p class="price-note">ضع كل كود في سطر منفصل. يمكنك إضافة مجموعة أكواد دفعة واحدة.</p>
+    <textarea id="inventoryCodesInput" class="inventory-textarea" placeholder="CODE-001&#10;CODE-002&#10;CODE-003"></textarea>
+    <div class="inventory-actions">
+     <button class="save-method" onclick="addInventoryCodes()">إضافة الأكواد إلى المخزن</button>
+     <button class="view" onclick="loadInventoryDetails()">تحديث الأكواد</button>
+    </div>
+   </div>
+
+   <div id="inventoryQuantityTools" style="display:none">
+    <h3 style="margin:18px 0 8px">تعديل كمية المخزون</h3>
+    <p class="price-note">استخدم رقماً موجباً لإضافة كمية، ورقماً سالباً لخصم كمية. لا يمكن خصم كمية محجوزة للطلبات.</p>
+    <div class="inventory-form">
+     <div>
+      <label>الكمية المراد إضافتها أو خصمها</label>
+      <input id="inventoryDelta" class="inventory-input" type="number" step="1" placeholder="مثال: 50 أو -5">
+     </div>
+     <div>
+      <label>ملاحظة الحركة</label>
+      <input id="inventoryNote" class="inventory-input" type="text" placeholder="مثال: إضافة مخزون جديد">
+     </div>
+    </div>
+    <button class="save-method" style="width:100%" onclick="adjustInventoryStock()">حفظ حركة المخزون</button>
+   </div>
+
+   <div class="inventory-warning">
+    تنبيه: الأكواد المحجوزة لا تظهر للعميل. تسليم الكود يتم فقط عند إكمال الطلب من لوحة الإدارة. لا تحذف أو تغيّر بيانات المخزن يدوياً من قاعدة البيانات.
+   </div>
   </div>
  </section>
 </div>
@@ -194,6 +261,9 @@ let allOrders=[];
 let allTopups=[];
 let currentOrderFilter="all";
 let currentTopupFilter="pending";
+let inventorySettings=[];
+let inventoryStocks=[];
+let inventoryCodes=[];
 
 const DELIVERY_METHODS=[
  {value:"auto",label:"تلقائي / النظام القديم"},
@@ -226,6 +296,7 @@ function showPage(id,btn){
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
+ if(id==="inventory")loadInventory();
 }
 async function checkAdmin(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
@@ -241,39 +312,24 @@ async function checkAdmin(){
  return true;
 }
 
-/* إحصائيات العملاء والمحافظ */
+/* الإحصائيات */
 async function loadStatistics(){
  const usersElement=document.getElementById("usersCount");
  const walletsElement=document.getElementById("walletsCount");
-
  usersElement.textContent="...";
  walletsElement.textContent="...";
-
  const [usersResult,walletsResult]=await Promise.all([
-  supabaseClient
-   .from("profiles")
-   .select("id",{count:"exact",head:true}),
-
-  supabaseClient
-   .from("wallets")
-   .select("*",{count:"exact",head:true})
+  supabaseClient.from("profiles").select("id",{count:"exact",head:true}),
+  supabaseClient.from("wallets").select("*",{count:"exact",head:true})
  ]);
-
  if(usersResult.error){
   usersElement.textContent="!";
   showError("تعذر حساب عدد العملاء: "+usersResult.error.message);
-  console.error("خطأ عد العملاء:",usersResult.error);
- }else{
-  usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
- }
-
+ }else usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
  if(walletsResult.error){
   walletsElement.textContent="!";
   showError("تعذر حساب عدد المحافظ: "+walletsResult.error.message);
-  console.error("خطأ عد المحافظ:",walletsResult.error);
- }else{
-  walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
- }
+ }else walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
 }
 
 function statusLabel(s,kind){
@@ -378,9 +434,7 @@ function renderOrders(){
   const c=document.createElement("div");c.className="card";
   let account={};
   try{
-   account=typeof x.account_info==="string"
-    ?JSON.parse(x.account_info||"{}")
-    :(x.account_info||{});
+   account=typeof x.account_info==="string"?JSON.parse(x.account_info||"{}"):(x.account_info||{});
   }catch(e){account={};}
   const details=[
    ["نوع الشحن",account.account_type],
@@ -391,10 +445,8 @@ function renderOrders(){
    ["رقم التواصل",x.contact_phone||account.contact_phone||account.phone],
    ["ID اللاعب",x.player_id||account.player_id]
   ];
-  const detailsHtml=details
-   .filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
-   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`)
-   .join("");
+  const detailsHtml=details.filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
+   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`).join("");
   c.innerHTML=`
    <div class="info">
     <h3>طلب شراء #${escapeHtml(x.order_number||x.id)}</h3>
@@ -410,26 +462,45 @@ function renderOrders(){
    </div>
    <div class="actions">
     ${x.status==="pending"?`<button class="view" onclick="updateOrder('${x.id}','processing')">بدء التنفيذ</button><button class="reject" onclick="rejectOrder('${x.id}')">رفض الطلب</button>`:""}
-    ${x.status==="processing"?`<button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب</button>`:""}
+    ${x.status==="processing"?`<button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب وتسليم الكود</button>`:""}
     ${["pending","processing"].includes(x.status)?`<button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري واسترداد المبلغ</button>`:""}
    </div>`;
   box.appendChild(c);
  });
 }
+
+/* مهم: إكمال الطلب من خلال RPC حتى يتم تسليم الكود أو خصم الكمية */
 async function updateOrder(id,status){
- const {error}=await supabaseClient.from("orders").update({status,updated_at:new Date().toISOString()}).eq("id",id);
+ if(status==="completed"){
+  if(!confirm("تأكيد إكمال الطلب؟ سيتم تسليم الأكواد المحجوزة للعميل أو تثبيت خصم الكمية."))return;
+  const {data,error}=await supabaseClient.rpc("admin_complete_order",{p_order_id:id});
+  if(error){showError("تعذر إكمال الطلب: "+error.message);return;}
+  if(data&&data.success===false){showError(data.message||"لم تتم عملية إكمال الطلب.");return;}
+  showSuccess("تم إكمال الطلب وتثبيت حركة المخزون.");
+  await Promise.all([loadOrders(),loadInventory()]);
+  return;
+ }
+ const {data,error}=await supabaseClient.from("orders").update({status,updated_at:new Date().toISOString()})
+ .eq("id",id).eq("status","pending").select("id").maybeSingle();
  if(error){showError("تعذر تحديث حالة الطلب: "+error.message);return;}
- showSuccess(status==="completed"?"تم إكمال الطلب.":"تم تحويل الطلب إلى قيد التنفيذ.");await loadOrders();
+ if(!data){showError("لم يتم تحديث الطلب. ربما تغيرت حالته.");return;}
+ showSuccess("تم تحويل الطلب إلى قيد التنفيذ.");await loadOrders();
 }
+
+/* الرفض: تحرير المخزون دون استرداد المبلغ */
 async function rejectOrder(id){
  const reason=prompt("اكتب سبب رفض الطلب:");
  if(reason===null)return;
- const {data,error}=await supabaseClient.from("orders")
- .update({status:"rejected",admin_note:reason.trim()||"تم رفض الطلب",updated_at:new Date().toISOString()})
- .eq("id",id).in("status",["pending","processing"]).select("id").maybeSingle();
+ if(!reason.trim()){showError("يجب كتابة سبب الرفض.");return;}
+ if(!confirm("تأكيد رفض الطلب؟ سيتم تحرير الكود أو الكمية المحجوزة، ولن يتم استرداد المبلغ."))return;
+ const {data,error}=await supabaseClient.rpc("admin_reject_order",{
+  p_order_id:id,
+  p_reason:reason.trim()
+ });
  if(error){showError("تعذر رفض الطلب: "+error.message);return;}
- if(!data){showError("لم يتم رفض الطلب. ربما تمت معالجته مسبقاً.");return;}
- showSuccess("تم رفض الطلب. لم يتم إرجاع أي مبلغ.");await loadOrders();
+ if(data&&data.success===false){showError(data.message||"لم تتم عملية الرفض.");return;}
+ showSuccess("تم رفض الطلب وتحرير المخزون دون استرداد المبلغ.");
+ await Promise.all([loadOrders(),loadInventory()]);
 }
 async function adminCancelOrder(id){
  if(!confirm("تأكيد الإلغاء الإداري؟ سيتم إعادة قيمة الطلب إلى محفظة العميل."))return;
@@ -443,7 +514,7 @@ async function adminCancelOrder(id){
  showSuccess("تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
  (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
  (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":""));
- await loadOrders();
+ await Promise.all([loadOrders(),loadInventory()]);
 }
 
 /* إدارة المنتجات والأسعار والأغلفة */
@@ -456,6 +527,7 @@ async function loadProducts(){
  if(error){box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';return;}
  adminProducts=data||[];
  renderAdminProducts(adminProducts);
+ fillInventoryProductSelect();
 }
 function getAdminImageUrl(value){
  const v=String(value||"").trim();
@@ -475,17 +547,14 @@ function renderAdminProducts(products){
   const d=document.createElement("p");
   d.textContent="القسم: "+(p.game_key||"غير محدد")+" | الحالة: "+(p.active?"متاح":"غير نشط")+(p.description?" | "+p.description:"");
   info.append(h,d);
-
   const wrap=document.createElement("div");
   const input=document.createElement("input");
   input.className="price-input";input.type="number";input.min="0";input.step="0.01";
   input.id="product-price-"+p.id;input.value=p.price??"";
   wrap.appendChild(input);
-
   const btn=document.createElement("button");
   btn.className="save-price";btn.textContent="حفظ السعر";
   btn.onclick=()=>saveProductPrice(p.id);
-
   const delivery=document.createElement("div");delivery.className="delivery-tools";
   const deliveryWrap=document.createElement("div");
   const label=document.createElement("label");
@@ -495,8 +564,7 @@ function renderAdminProducts(products){
   select.className="delivery-select";select.id="product-delivery-"+p.id;
   DELIVERY_METHODS.forEach(method=>{
    const option=document.createElement("option");
-   option.value=method.value;option.textContent=method.label;
-   select.appendChild(option);
+   option.value=method.value;option.textContent=method.label;select.appendChild(option);
   });
   select.value=DELIVERY_METHODS.some(m=>m.value===p.delivery_method)?p.delivery_method:"auto";
   deliveryWrap.append(label,select);
@@ -504,7 +572,6 @@ function renderAdminProducts(products){
   save.className="save-method";save.textContent="حفظ طريقة الطلب";
   save.onclick=()=>saveProductDeliveryMethod(p.id);
   delivery.append(deliveryWrap,save);
-
   const imageTools=document.createElement("div");imageTools.className="image-tools";
   const imageWrap=document.createElement("div");
   const imageLabel=document.createElement("label");
@@ -516,7 +583,6 @@ function renderAdminProducts(products){
   imageInput.placeholder="مثال: free_fire.png";
   imageInput.value=p.image_url||"";
   imageWrap.append(imageLabel,imageInput);
-
   const preview=document.createElement("img");
   preview.className="image-preview";preview.alt="معاينة الغلاف";
   preview.src=getAdminImageUrl(p.image_url);
@@ -526,14 +592,11 @@ function renderAdminProducts(products){
     encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#edf5ff"/><text x="50%" y="50%" text-anchor="middle" fill="#168bff" font-size="18">لا توجد معاينة</text></svg>');
   };
   imageInput.addEventListener("input",()=>{
-   preview.onerror=null;
-   preview.src=getAdminImageUrl(imageInput.value);
+   preview.onerror=null;preview.src=getAdminImageUrl(imageInput.value);
   });
-
   const imageSave=document.createElement("button");
   imageSave.className="save-image";imageSave.textContent="حفظ الغلاف";
   imageSave.onclick=()=>saveProductImage(p.id);
-
   imageTools.append(imageWrap,preview,imageSave);
   c.append(info,wrap,btn,delivery,imageTools);
   box.appendChild(c);
@@ -556,8 +619,7 @@ async function saveProductPrice(id){
  const btn=input.closest(".price-item").querySelector(".save-price");
  btn.disabled=true;btn.textContent="جارٍ الحفظ...";
  try{
-  const {data,error}=await supabaseClient.from("products")
-   .update({price}).eq("id",id).select("id,price").maybeSingle();
+  const {data,error}=await supabaseClient.from("products").update({price}).eq("id",id).select("id,price").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم تحديث المنتج. تحقق من صلاحيات RLS.");
   const p=adminProducts.find(x=>String(x.id)===String(id));
@@ -573,9 +635,7 @@ async function saveProductImage(id){
  const btn=input.closest(".image-tools").querySelector("button");
  btn.disabled=true;btn.textContent="جارٍ الحفظ...";
  try{
-  const {data,error}=await supabaseClient.from("products")
-   .update({image_url:imageUrl||null}).eq("id",id)
-   .select("id,image_url").maybeSingle();
+  const {data,error}=await supabaseClient.from("products").update({image_url:imageUrl||null}).eq("id",id).select("id,image_url").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم حفظ الغلاف. تحقق من صلاحيات RLS.");
   const p=adminProducts.find(x=>String(x.id)===String(id));
@@ -591,9 +651,7 @@ async function saveProductDeliveryMethod(id){
  const btn=select.closest(".delivery-tools").querySelector("button");
  btn.disabled=true;btn.textContent="جارٍ الحفظ...";
  try{
-  const {data,error}=await supabaseClient.from("products")
-   .update({delivery_method:method}).eq("id",id)
-   .select("id,delivery_method").maybeSingle();
+  const {data,error}=await supabaseClient.from("products").update({delivery_method:method}).eq("id",id).select("id,delivery_method").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم حفظ طريقة الطلب. تحقق من صلاحيات RLS.");
   const p=adminProducts.find(x=>String(x.id)===String(id));
@@ -601,6 +659,180 @@ async function saveProductDeliveryMethod(id){
   showSuccess("تم حفظ طريقة الطلب لهذا المنتج بنجاح.");
  }catch(e){showError("تعذر حفظ طريقة الطلب: "+e.message);}
  finally{btn.disabled=false;btn.textContent="حفظ طريقة الطلب";}
+}
+
+/* إدارة المخزن */
+function fillInventoryProductSelect(){
+ const select=document.getElementById("inventoryProduct");
+ const oldValue=select.value;
+ select.innerHTML='<option value="">اختر المنتج</option>';
+ adminProducts.forEach(p=>{
+  const option=document.createElement("option");
+  option.value=p.id;
+  option.textContent=(p.name||"منتج")+" (#"+p.id+")";
+  select.appendChild(option);
+ });
+ if(oldValue&&adminProducts.some(p=>String(p.id)===String(oldValue))){
+  select.value=oldValue;
+ }else if(adminProducts.length){
+  select.value=String(adminProducts[0].id);
+ }
+}
+async function loadInventory(){
+ if(!adminProducts.length){
+  await loadProducts();
+  if(!adminProducts.length)return;
+ }
+ const [settingsResult,stockResult,codesResult]=await Promise.all([
+  supabaseClient.from("inventory_settings").select("product_id,inventory_type,low_stock_threshold,enabled"),
+  supabaseClient.from("inventory_stock").select("product_id,on_hand,reserved"),
+  supabaseClient.from("inventory_codes").select("product_id,status")
+ ]);
+ const errors=[settingsResult.error,stockResult.error,codesResult.error].filter(Boolean);
+ if(errors.length){
+  showError("تعذر تحميل بيانات المخزن: "+errors.map(e=>e.message).join(" | "));
+  return;
+ }
+ inventorySettings=settingsResult.data||[];
+ inventoryStocks=stockResult.data||[];
+ inventoryCodes=codesResult.data||[];
+ fillInventoryProductSelect();
+ await loadInventoryDetails();
+}
+async function loadInventoryDetails(){
+ const id=document.getElementById("inventoryProduct").value;
+ const details=document.getElementById("inventoryDetails");
+ const codeTools=document.getElementById("inventoryCodeTools");
+ const quantityTools=document.getElementById("inventoryQuantityTools");
+ if(!id){
+  details.textContent="اختر منتجاً لعرض بيانات مخزونه.";
+  codeTools.style.display="none";quantityTools.style.display="none";return;
+ }
+ const setting=inventorySettings.find(x=>String(x.product_id)===String(id));
+ const stock=inventoryStocks.find(x=>String(x.product_id)===String(id));
+ const type=setting?.inventory_type||"none";
+ document.getElementById("inventoryType").value=type;
+ document.getElementById("inventoryThreshold").value=setting?.low_stock_threshold??5;
+ codeTools.style.display=type==="codes"?"block":"none";
+ quantityTools.style.display=type==="quantity"?"block":"none";
+
+ const codes=inventoryCodes.filter(x=>String(x.product_id)===String(id));
+ const available=codes.filter(x=>x.status==="available").length;
+ const reserved=codes.filter(x=>x.status==="reserved").length;
+ const delivered=codes.filter(x=>x.status==="delivered").length;
+ const onHand=Number(stock?.on_hand||0);
+ const stockReserved=Number(stock?.reserved||0);
+ const low=type==="codes"?available:Number(onHand-stockReserved);
+ const threshold=Number(setting?.low_stock_threshold??5);
+ const lowMessage=type!=="none"&&low<=threshold
+  ?'<div class="inventory-warning">تنبيه: المخزون وصل إلى حد التنبيه أو أقل. المتاح حالياً: '+low+'</div>'
+  :"";
+ let summary="";
+ if(type==="codes"){
+  summary=`
+   <div class="inventory-stats">
+    <div class="inventory-stat"><small>أكواد متاحة</small><strong>${available}</strong></div>
+    <div class="inventory-stat"><small>أكواد محجوزة</small><strong>${reserved}</strong></div>
+    <div class="inventory-stat"><small>أكواد تم تسليمها</small><strong>${delivered}</strong></div>
+    <div class="inventory-stat"><small>إجمالي الأكواد</small><strong>${codes.length}</strong></div>
+   </div>`;
+ }else if(type==="quantity"){
+  summary=`
+   <div class="inventory-stats">
+    <div class="inventory-stat"><small>إجمالي الكمية</small><strong>${onHand}</strong></div>
+    <div class="inventory-stat"><small>محجوزة</small><strong>${stockReserved}</strong></div>
+    <div class="inventory-stat"><small>متاحة للبيع</small><strong>${Math.max(0,onHand-stockReserved)}</strong></div>
+    <div class="inventory-stat"><small>حد التنبيه</small><strong>${threshold}</strong></div>
+   </div>`;
+ }else{
+  summary='<p>هذا المنتج لا يستخدم مخزوناً تلقائياً، ويتم تنفيذ طلباته يدوياً.</p>';
+ }
+ details.innerHTML=`
+  <b>نوع المخزن:</b> ${type==="codes"?"مخزن أكواد":type==="quantity"?"مخزن كميات":"بدون مخزون"}<br>
+  <b>حالة إعداد المخزن:</b> ${setting?(setting.enabled?"مفعّل":"معطّل"):"لم يتم إنشاء إعداد لهذا المنتج بعد"}
+  ${summary}${lowMessage}`;
+
+ if(type==="codes"){
+  const list=codes.slice().sort((a,b)=>String(b.status).localeCompare(String(a.status)));
+  if(list.length){
+   const ids=list.map(x=>x);
+   const {data:fullCodes,error}=await supabaseClient.from("inventory_codes")
+    .select("id,code,status,created_at")
+    .eq("product_id",id).order("created_at",{ascending:false}).limit(100);
+   if(error){
+    details.innerHTML+='<p style="color:#bd2525">تعذر تحميل قائمة الأكواد: '+escapeHtml(error.message)+'</p>';
+   }else{
+    let html='<div class="inventory-list">';
+    (fullCodes||[]).forEach(x=>{
+     const status=x.status==="available"?"متاح":x.status==="reserved"?"محجوز":"تم التسليم";
+     const cls=x.status==="available"?"code-available":x.status==="reserved"?"code-reserved":"code-delivered";
+     html+=`<div class="inventory-code"><span>${escapeHtml(x.code)}</span><b class="${cls}">${status}</b></div>`;
+    });
+    html+='</div>';
+    if(list.length>100)html+='<p class="price-note">يتم عرض آخر 100 كود فقط في هذه القائمة.</p>';
+    details.innerHTML+=html;
+   }
+  }else{
+   details.innerHTML+='<p class="price-note">لا توجد أكواد مضافة لهذا المنتج حتى الآن.</p>';
+  }
+ }
+}
+async function saveInventoryType(){
+ const id=document.getElementById("inventoryProduct").value;
+ const type=document.getElementById("inventoryType").value;
+ const threshold=Number(document.getElementById("inventoryThreshold").value);
+ if(!id){showError("اختر المنتج أولاً.");return;}
+ if(!Number.isInteger(threshold)||threshold<0){showError("أدخل حد تنبيه صحيحاً.");return;}
+ if(!confirm("تأكيد حفظ نوع مخزن هذا المنتج؟ تأكد من اختيار النوع الصحيح قبل إضافة المخزون."))return;
+ const {data,error}=await supabaseClient.rpc("admin_set_inventory_type",{
+  p_product_id:Number(id),
+  p_inventory_type:type,
+  p_low_stock_threshold:threshold
+ });
+ if(error){showError("تعذر حفظ نوع المخزن: "+error.message);return;}
+ if(data&&data.success===false){showError(data.message||"لم يتم حفظ إعداد المخزن.");return;}
+ showSuccess("تم حفظ إعداد مخزن المنتج.");
+ await loadInventory();
+}
+async function addInventoryCodes(){
+ const id=document.getElementById("inventoryProduct").value;
+ const input=document.getElementById("inventoryCodesInput");
+ const codes=input.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ if(!id){showError("اختر المنتج أولاً.");return;}
+ if(!codes.length){showError("أدخل كوداً واحداً على الأقل.");return;}
+ if(codes.length>5000){showError("الحد الأقصى 5000 كود في العملية الواحدة.");return;}
+ if(!confirm("تأكيد إضافة "+codes.length+" كود إلى مخزن هذا المنتج؟"))return;
+ const {data,error}=await supabaseClient.rpc("admin_add_inventory_codes",{
+  p_product_id:Number(id),
+  p_codes:codes
+ });
+ if(error){showError("تعذرت إضافة الأكواد: "+error.message);return;}
+ if(data&&data.success===false){showError(data.message||"لم تتم إضافة الأكواد.");return;}
+ input.value="";
+ showSuccess("تم إرسال الأكواد إلى المخزن بنجاح.");
+ await loadInventory();
+}
+async function adjustInventoryStock(){
+ const id=document.getElementById("inventoryProduct").value;
+ const deltaRaw=document.getElementById("inventoryDelta").value.trim();
+ const delta=Number(deltaRaw);
+ const note=document.getElementById("inventoryNote").value.trim();
+ if(!id){showError("اختر المنتج أولاً.");return;}
+ if(deltaRaw===""||!Number.isInteger(delta)||delta===0){
+  showError("أدخل كمية صحيحة غير صفرية. استخدم رقماً موجباً للإضافة أو سالباً للخصم.");return;
+ }
+ if(!confirm((delta>0?"إضافة ":"خصم ")+Math.abs(delta)+" من مخزون المنتج؟"))return;
+ const {data,error}=await supabaseClient.rpc("admin_adjust_inventory_stock",{
+  p_product_id:Number(id),
+  p_delta:delta,
+  p_note:note||null
+ });
+ if(error){showError("تعذر تعديل المخزون: "+error.message);return;}
+ if(data&&data.success===false){showError(data.message||"لم تتم حركة المخزون.");return;}
+ document.getElementById("inventoryDelta").value="";
+ document.getElementById("inventoryNote").value="";
+ showSuccess("تم تسجيل حركة المخزون بنجاح.");
+ await loadInventory();
 }
 
 /* وظائف عامة */
