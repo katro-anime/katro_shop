@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -35,97 +36,241 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11
 .detail-row span{color:#758095}.detail-row strong{text-align:left;overflow-wrap:anywhere;max-width:65%}
 .note{background:#fff8e8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
 .cancel-note{background:#f5eaff;color:#6b21a8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
-@media(max-width:480px){.detail-row{display:block}.detail-row strong{display:block;text-align:right;max-width:100%}}
+
+/* الأكواد المسلّمة */
+.delivered-box{
+ background:#eafaf0;
+ border:1px solid #b8e8c9;
+ border-radius:13px;
+ padding:14px;
+ margin-top:16px;
+}
+.delivered-title{
+ color:#14733b;
+ font-weight:bold;
+ margin-bottom:12px;
+}
+.delivered-code{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ background:white;
+ border:1px solid #dcefe2;
+ border-radius:10px;
+ padding:12px;
+ margin-top:9px;
+}
+.delivered-code strong{
+ direction:ltr;
+ text-align:left;
+ overflow-wrap:anywhere;
+ color:#172033;
+ font-family:monospace;
+ font-size:15px;
+}
+.copy-code{
+ background:#168bff;
+ color:white;
+ flex-shrink:0;
+}
+.code-loading,.code-error,.no-code{
+ padding:12px;
+ border-radius:10px;
+ margin-top:12px;
+ line-height:1.8;
+}
+.code-loading{background:#f0f5ff;color:#1756a8}
+.code-error{background:#fff0f0;color:#b42318}
+.no-code{background:#f4f6fa;color:#64748b}
+@media(max-width:480px){
+ .detail-row{display:block}
+ .detail-row strong{display:block;text-align:right;max-width:100%}
+ .delivered-code{align-items:flex-start}
+ .delivered-code strong{font-size:13px}
+}
 .site-cart-button{
-    position:fixed;
-    left:16px;
-    bottom:155px;
-    z-index:10000;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    background:#00b7ff;
-    color:#00131c;
-    text-decoration:none;
-    padding:12px 17px;
-    border-radius:999px;
-    font-weight:bold;
-    box-shadow:0 5px 18px rgba(0,0,0,.28);
+ position:fixed;left:16px;bottom:155px;z-index:10000;
+ display:flex;align-items:center;gap:8px;
+ background:#00b7ff;color:#00131c;text-decoration:none;
+ padding:12px 17px;border-radius:999px;font-weight:bold;
+ box-shadow:0 5px 18px rgba(0,0,0,.28);
 }
 .site-cart-count{
-    background:#ef4444;
-    color:#fff;
-    border-radius:50%;
-    min-width:23px;
-    height:23px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    padding:0 6px;
-    font-size:12px;
+ background:#ef4444;color:#fff;border-radius:50%;
+ min-width:23px;height:23px;display:inline-flex;
+ align-items:center;justify-content:center;padding:0 6px;font-size:12px;
 }
 </style>
 </head>
 <body>
-<header><div class="logo">KATRO <span>SHOP</span></div><a class="home" href="account.html">حسابي ↩</a></header>
+
+<header>
+ <div class="logo">KATRO <span>SHOP</span></div>
+ <a class="home" href="account.html">حسابي ↩</a>
+</header>
+
 <a class="site-cart-button" href="game.html?cart=1" aria-label="فتح سلة المشتريات">
-    🛒 السلة
-    <span class="site-cart-count" id="siteCartCount">0</span>
+ 🛒 السلة
+ <span class="site-cart-count" id="siteCartCount">0</span>
 </a>
+
 <main>
 <h1>📦 طلباتي</h1>
 <p class="subtitle">هنا تظهر جميع طلبات الشراء وطلبات شحن المحفظة في مكان واحد.</p>
-<div style="text-align:left;margin-bottom:14px"><button class="refresh-btn" onclick="loadOrders()">تحديث الطلبات ↻</button></div>
-<div id="orders" class="orders"><div class="loading">جاري تحميل طلباتك...</div></div>
+<div style="text-align:left;margin-bottom:14px">
+ <button class="refresh-btn" onclick="loadOrders()">تحديث الطلبات ↻</button>
+</div>
+<div id="orders" class="orders">
+ <div class="loading">جاري تحميل طلباتك...</div>
+</div>
 </main>
+
 <div id="detailsModal" class="modal" onclick="if(event.target===this)closeDetails()">
  <div class="modal-box">
-  <div class="modal-head"><h2 id="modalTitle">تفاصيل الطلب</h2><button class="close" onclick="closeDetails()">×</button></div>
+  <div class="modal-head">
+   <h2 id="modalTitle">تفاصيل الطلب</h2>
+   <button class="close" onclick="closeDetails()">×</button>
+  </div>
   <div id="detailsContent"></div>
  </div>
 </div>
+
 <script>
 const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
 const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const supabaseClient=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 let currentItems=[];
-function esc(v){return String(v??"—").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
-function dateText(v){if(!v)return "—";const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("ar-SD")}
-function money(v){return Number(v||0).toLocaleString("en-US")+" ج.س"}
+let currentCodes=[];
+
+function esc(v){
+ return String(v??"—")
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
+}
+
+function dateText(v){
+ if(!v)return "—";
+ const d=new Date(v);
+ return isNaN(d)?"—":d.toLocaleString("ar-SD");
+}
+
+function money(v){
+ return Number(v||0).toLocaleString("en-US")+" ج.س";
+}
+
 function orderStatus(s){
- const m={pending:["جديد","pending"],processing:["جارٍ التنفيذ","processing"],completed:["مكتمل","completed"],rejected:["مرفوض","rejected"],admin_cancelled:["ملغي إداريًا","admin-cancelled"]};
+ const m={
+  pending:["جديد","pending"],
+  processing:["جارٍ التنفيذ","processing"],
+  completed:["مكتمل","completed"],
+  rejected:["مرفوض","rejected"],
+  admin_cancelled:["ملغي إداريًا","admin-cancelled"]
+ };
  return m[s]||[s||"غير محدد",""];
 }
+
 function topupStatus(s){
- const m={pending:["قيد المراجعة","pending"],approved:["تمت الموافقة","completed"],rejected:["مرفوض","rejected"],admin_cancelled:["ملغي إداريًا","admin-cancelled"]};
+ const m={
+  pending:["قيد المراجعة","pending"],
+  approved:["تمت الموافقة","completed"],
+  rejected:["مرفوض","rejected"],
+  admin_cancelled:["ملغي إداريًا","admin-cancelled"]
+ };
  return m[s]||[s||"غير محدد",""];
 }
+
+/* تحميل الأكواد المسلّمة للطلبات المكتملة */
+async function loadDeliveredCodes(orders){
+ return Promise.all(
+  orders.map(async order=>{
+   if(order.status!=="completed"){
+    return {...order,_codes:[],_codesLoaded:false};
+   }
+
+   const {data,error}=await supabaseClient.rpc(
+    "get_my_delivered_order_codes",
+    {p_order_id:order.id}
+   );
+
+   if(error){
+    console.error("Delivered codes error:",order.id,error);
+    return {...order,_codes:[],_codesLoaded:true,_codesError:error.message};
+   }
+
+   return {
+    ...order,
+    _codes:Array.isArray(data)?data:[],
+    _codesLoaded:true
+   };
+  })
+ );
+}
+
 async function loadOrders(){
  const box=document.getElementById("orders");
  box.innerHTML='<div class="loading">جاري تحميل طلباتك...</div>';
- const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+
+ const {data:{session},error:sessionError}=
+  await supabaseClient.auth.getSession();
+
  if(sessionError||!session?.user){
-  box.innerHTML='<div class="notice">يجب تسجيل الدخول أولاً.<br><br><a href="login.html">تسجيل الدخول</a></div>';return;
+  box.innerHTML='<div class="notice">يجب تسجيل الدخول أولاً.<br><br><a href="login.html">تسجيل الدخول</a></div>';
+  return;
  }
+
  const uid=session.user.id;
+
  const [ordersResult,topupsResult]=await Promise.all([
-  supabaseClient.from("orders").select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at").eq("user_id",uid).order("created_at",{ascending:false}),
-  supabaseClient.from("topup_requests").select("id,request_number,user_id,amount,payment_method,sender_name,sender_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at").eq("user_id",uid).order("created_at",{ascending:false})
+  supabaseClient.from("orders")
+   .select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
+   .eq("user_id",uid)
+   .order("created_at",{ascending:false}),
+
+  supabaseClient.from("topup_requests")
+   .select("id,request_number,user_id,amount,payment_method,sender_name,sender_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
+   .eq("user_id",uid)
+   .order("created_at",{ascending:false})
  ]);
+
  if(ordersResult.error||topupsResult.error){
-  const errors=[ordersResult.error,topupsResult.error].filter(Boolean).map(e=>e.message);
-  box.innerHTML='<div class="error">تعذر تحميل بعض الطلبات:<br>'+errors.map(esc).join("<br>")+'</div>';return;
+  const errors=[ordersResult.error,topupsResult.error]
+   .filter(Boolean).map(e=>e.message);
+
+  box.innerHTML='<div class="error">تعذر تحميل بعض الطلبات:<br>'+
+   errors.map(esc).join("<br>")+'</div>';
+  return;
  }
- const orders=(ordersResult.data||[]).map(x=>({...x,_type:"order"}));
+
+ let orders=(ordersResult.data||[]).map(x=>({...x,_type:"order"}));
  const topups=(topupsResult.data||[]).map(x=>({...x,_type:"topup"}));
- currentItems=[...orders,...topups].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+
+ /* جلب الأكواد فقط للطلبات المكتملة */
+ orders=await loadDeliveredCodes(orders);
+
+ currentItems=[...orders,...topups].sort(
+  (a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)
+ );
+
  if(!currentItems.length){
-  box.innerHTML='<div class="empty">لا توجد طلبات شراء أو شحن محفظة في حسابك حتى الآن.</div>';return;
+  box.innerHTML='<div class="empty">لا توجد طلبات شراء أو شحن محفظة في حسابك حتى الآن.</div>';
+  return;
  }
+
  box.innerHTML="";
+
  currentItems.forEach((x,i)=>{
   const isTopup=x._type==="topup";
   const [label,cls]=isTopup?topupStatus(x.status):orderStatus(x.status);
+
   const title=isTopup?"شحن المحفظة":"شراء منتج";
   const number=isTopup?(x.request_number||x.id):(x.order_number||x.id);
   const mainLabel=isTopup?"المبلغ":"المنتج";
@@ -133,64 +278,203 @@ async function loadOrders(){
   const secondLabel=isTopup?"طريقة الدفع":"الكمية";
   const secondValue=isTopup?(x.payment_method||"—"):(x.quantity??"—");
   const total=isTopup?money(x.amount):money(x.total_price);
-  const card=document.createElement("article");card.className="order";
-  card.innerHTML='<div class="order-head"><div class="order-no">'+title+' #'+esc(number)+'</div><span class="status '+cls+'">'+esc(label)+'</span></div>'+
-   '<div class="summary"><div>'+mainLabel+'<strong>'+esc(mainValue)+'</strong></div><div>'+secondLabel+'<strong>'+esc(secondValue)+'</strong></div><div>الإجمالي<strong>'+esc(total)+'</strong></div><div>التاريخ<strong>'+esc(dateText(x.created_at))+'</strong></div></div>'+
-   (x.admin_cancel_reason?'<div class="cancel-note"><b>تم إلغاء الطلب إداريًا</b><br>السبب: '+esc(x.admin_cancel_reason)+'<br>التاريخ: '+esc(dateText(x.admin_cancelled_at))+'</div>':'')+
-   '<div class="order-foot"><span style="color:#788397;font-size:13px">عرض تفاصيل الطلب</span><button class="details-btn" onclick="showDetails('+i+')">مشاهدة التفاصيل</button></div>';
+
+  const card=document.createElement("article");
+  card.className="order";
+
+  card.innerHTML=
+   '<div class="order-head">'+
+    '<div class="order-no">'+title+' #'+esc(number)+'</div>'+
+    '<span class="status '+cls+'">'+esc(label)+'</span>'+
+   '</div>'+
+   '<div class="summary">'+
+    '<div>'+mainLabel+'<strong>'+esc(mainValue)+'</strong></div>'+
+    '<div>'+secondLabel+'<strong>'+esc(secondValue)+'</strong></div>'+
+    '<div>الإجمالي<strong>'+esc(total)+'</strong></div>'+
+    '<div>التاريخ<strong>'+esc(dateText(x.created_at))+'</strong></div>'+
+   '</div>'+
+   (x.admin_cancel_reason?
+    '<div class="cancel-note"><b>تم إلغاء الطلب إداريًا</b><br>السبب: '+
+    esc(x.admin_cancel_reason)+'<br>التاريخ: '+
+    esc(dateText(x.admin_cancelled_at))+'</div>':'')+
+   '<div class="order-foot">'+
+    '<span style="color:#788397;font-size:13px">عرض تفاصيل الطلب</span>'+
+    '<button class="details-btn" onclick="showDetails('+i+')">مشاهدة التفاصيل</button>'+
+   '</div>';
+
   box.appendChild(card);
  });
 }
-function addRow(label,value){return '<div class="detail-row"><span>'+esc(label)+'</span><strong>'+esc(value??"—")+'</strong></div>'}
+
+function addRow(label,value){
+ return '<div class="detail-row"><span>'+esc(label)+
+  '</span><strong>'+esc(value??"—")+'</strong></div>';
+}
+
+/* عرض الأكواد المسلّمة */
+function deliveredCodesHTML(order){
+ if(order.status!=="completed")return "";
+
+ if(order._codesError){
+  return '<div class="code-error">'+
+   '<strong>تعذر تحميل كود التسليم.</strong><br>'+
+   'يرجى تحديث الصفحة والمحاولة مرة أخرى.'+
+   '</div>';
+ }
+
+ const codes=order._codes||[];
+
+ if(!codes.length){
+  return '<div class="no-code">'+
+   '<strong>لم يتم العثور على كود لهذا الطلب.</strong><br>'+
+   'إذا كان المنتج يعتمد على الأكواد، يرجى التواصل مع المتجر.'+
+   '</div>';
+ }
+
+ currentCodes=codes.map(item=>item.code);
+
+ let html='<div class="delivered-box">'+
+  '<div class="delivered-title">🎉 أكواد المنتج المسلّمة</div>';
+
+ codes.forEach((item,index)=>{
+  html+='<div class="delivered-code">'+
+   '<strong>'+esc(item.code)+'</strong>'+
+   '<button class="copy-code" onclick="copyDeliveredCode('+index+')">نسخ الكود</button>'+
+   '</div>';
+ });
+
+ html+='</div>';
+ return html;
+}
+
+/* نسخ الكود */
+async function copyDeliveredCode(index){
+ const code=currentCodes[index];
+ if(!code)return;
+
+ try{
+  await navigator.clipboard.writeText(String(code));
+  alert("تم نسخ الكود بنجاح ✓");
+ }catch(error){
+  const area=document.createElement("textarea");
+  area.value=String(code);
+  area.style.position="fixed";
+  area.style.opacity="0";
+  document.body.appendChild(area);
+  area.select();
+
+  try{
+   document.execCommand("copy");
+   alert("تم نسخ الكود بنجاح ✓");
+  }catch(e){
+   alert("تعذر النسخ. يرجى تحديد الكود ونسخه يدوياً.");
+  }
+
+  area.remove();
+ }
+}
+
 function showDetails(i){
- const x=currentItems[i];if(!x)return;
+ const x=currentItems[i];
+ if(!x)return;
+
+ currentCodes=[];
+
  const isTopup=x._type==="topup";
  const [label]=isTopup?topupStatus(x.status):orderStatus(x.status);
+
  let html="";
+
  if(isTopup){
   document.getElementById("modalTitle").textContent="تفاصيل شحن المحفظة";
-  html=addRow("رقم طلب الشحن",x.request_number||x.id)+addRow("نوع الطلب","شحن المحفظة")+addRow("المبلغ",money(x.amount))+addRow("طريقة الدفع",x.payment_method)+addRow("اسم المرسل",x.sender_name)+addRow("هاتف المرسل",x.sender_phone)+addRow("حالة الطلب",label)+addRow("تاريخ الطلب",dateText(x.created_at));
+
+  html=
+   addRow("رقم طلب الشحن",x.request_number||x.id)+
+   addRow("نوع الطلب","شحن المحفظة")+
+   addRow("المبلغ",money(x.amount))+
+   addRow("طريقة الدفع",x.payment_method)+
+   addRow("اسم المرسل",x.sender_name)+
+   addRow("هاتف المرسل",x.sender_phone)+
+   addRow("حالة الطلب",label)+
+   addRow("تاريخ الطلب",dateText(x.created_at));
+
  }else{
   document.getElementById("modalTitle").textContent="تفاصيل طلب الشراء";
-  html=addRow("رقم الطلب",x.order_number||x.id)+addRow("نوع الطلب","شراء منتج")+addRow("المنتج",x.product_name)+addRow("القسم",x.game_key)+addRow("حالة الطلب",label)+addRow("الكمية",x.quantity)+addRow("سعر الوحدة",money(x.unit_price))+addRow("الإجمالي",money(x.total_price))+addRow("رقم اللاعب / UID",x.player_id)+addRow("رقم التواصل",x.contact_phone)+addRow("تاريخ الطلب",dateText(x.created_at));
+
+  html=
+   addRow("رقم الطلب",x.order_number||x.id)+
+   addRow("نوع الطلب","شراء منتج")+
+   addRow("المنتج",x.product_name)+
+   addRow("القسم",x.game_key)+
+   addRow("حالة الطلب",label)+
+   addRow("الكمية",x.quantity)+
+   addRow("سعر الوحدة",money(x.unit_price))+
+   addRow("الإجمالي",money(x.total_price))+
+   addRow("رقم اللاعب / UID",x.player_id)+
+   addRow("رقم التواصل",x.contact_phone)+
+   addRow("تاريخ الطلب",dateText(x.created_at));
+
   const info=x.account_info||{};
+
   if(info.account_type)html+=addRow("نوع الحساب",info.account_type);
   if(info.username)html+=addRow("اسم المستخدم",info.username);
   if(info.email)html+=addRow("البريد الإلكتروني",info.email);
   if(info.phone)html+=addRow("هاتف الحساب",info.phone);
   if(info.other)html+=addRow("معلومات إضافية",info.other);
+
+  /* الأكواد لا تظهر إلا إذا كان الطلب مكتملاً */
+  if(x.status==="completed"){
+   html+=deliveredCodesHTML(x);
+  }
  }
- if(x.admin_note)html+='<div class="note"><strong>ملاحظة المتجر:</strong><br>'+esc(x.admin_note)+'</div>';
- if(x.admin_cancel_reason)html+='<div class="cancel-note"><strong>سبب الإلغاء الإداري:</strong><br>'+esc(x.admin_cancel_reason)+'<br><small>تاريخ الإلغاء: '+esc(dateText(x.admin_cancelled_at))+'</small></div>';
+
+ if(x.admin_note){
+  html+='<div class="note"><strong>ملاحظة المتجر:</strong><br>'+
+   esc(x.admin_note)+'</div>';
+ }
+
+ if(x.admin_cancel_reason){
+  html+='<div class="cancel-note"><strong>سبب الإلغاء الإداري:</strong><br>'+
+   esc(x.admin_cancel_reason)+'<br><small>تاريخ الإلغاء: '+
+   esc(dateText(x.admin_cancelled_at))+'</small></div>';
+ }
+
  document.getElementById("detailsContent").innerHTML=html;
  document.getElementById("detailsModal").classList.add("show");
 }
-function closeDetails(){document.getElementById("detailsModal").classList.remove("show")}
+
+function closeDetails(){
+ document.getElementById("detailsModal").classList.remove("show");
+}
+
 loadOrders();
 </script>
+
 <script>
 (function(){
-    function refreshKatroCartCount(){
-        let items=[];
-        try{
-            items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
-            if(!Array.isArray(items))items=[];
-        }catch(e){
-            items=[];
-        }
+ function refreshKatroCartCount(){
+  let items=[];
 
-        const count=items.reduce(
-            (sum,item)=>sum+(Number(item.quantity)||1),0
-        );
+  try{
+   items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
+   if(!Array.isArray(items))items=[];
+  }catch(e){
+   items=[];
+  }
 
-        const badge=document.getElementById("siteCartCount");
-        if(badge)badge.textContent=String(count);
-    }
+  const count=items.reduce(
+   (sum,item)=>sum+(Number(item.quantity)||1),0
+  );
 
-    refreshKatroCartCount();
-    window.addEventListener("pageshow",refreshKatroCartCount);
-    window.addEventListener("storage",refreshKatroCartCount);
+  const badge=document.getElementById("siteCartCount");
+  if(badge)badge.textContent=String(count);
+ }
+
+ refreshKatroCartCount();
+ window.addEventListener("pageshow",refreshKatroCartCount);
+ window.addEventListener("storage",refreshKatroCartCount);
 })();
 </script>
+
 </body>
 </html>
