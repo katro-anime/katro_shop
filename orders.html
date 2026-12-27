@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>طلباتي | KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial;background:#f4f6fa;color:#172033}
@@ -13,42 +14,48 @@ header{background:#080b12;color:white;padding:20px;display:flex;justify-content:
 .logo{font-size:23px;font-weight:bold}.logo span{color:#00b7ff}
 a{color:#0875dc}.home{color:white;text-decoration:none;background:#172033;padding:10px;border-radius:10px}
 main{max-width:900px;margin:25px auto;padding:0 14px 50px}
-h1{font-size:27px}.subtitle{color:#778195;margin-bottom:22px;line-height:1.8}
+h1{font-size:27px}
+.subtitle{color:#778195;margin-bottom:22px;line-height:1.8}
 .orders{display:grid;gap:14px}
 .order,.notice,.empty,.loading,.error{background:white;border:1px solid #e5eaf1;border-radius:16px;padding:17px}
 .order-head,.order-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.order-head{margin-bottom:14px}.order-no{font-weight:bold;font-size:17px}
+.order-head{margin-bottom:14px}
+.order-no{font-weight:bold;font-size:17px}
 .status{font-size:12px;font-weight:bold;padding:7px 11px;border-radius:20px;background:#eef2f7}
-.pending{background:#fff4d9;color:#9a6500}.processing{background:#e8f1ff;color:#1756a8}
-.completed{background:#e3f8eb;color:#14733b}.rejected{background:#ffe8e8;color:#b42318}
+.pending{background:#fff4d9;color:#9a6500}
+.processing{background:#e8f1ff;color:#1756a8}
+.completed{background:#e3f8eb;color:#14733b}
+.rejected{background:#ffe8e8;color:#b42318}
 .admin-cancelled{background:#f3e8ff;color:#7e22ce}
 .summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#778195;font-size:14px}
 .summary strong{display:block;color:#172033;margin-top:5px;overflow-wrap:anywhere}
 .order-foot{margin-top:15px;padding-top:13px;border-top:1px solid #edf0f5}
 button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:bold}
-.details-btn{background:#0d6efd;color:white}.refresh-btn{background:#eaf2ff;color:#1554a3}
-.type-tag{font-size:12px;background:#eef2ff;color:#4338ca;padding:5px 9px;border-radius:8px;margin-inline-start:8px}
+.details-btn{background:#0d6efd;color:white}
+.refresh-btn{background:#eaf2ff;color:#1554a3}
 .modal{display:none;position:fixed;inset:0;background:#07101dcc;z-index:20;padding:15px;overflow:auto}
 .modal.show{display:flex;align-items:center;justify-content:center}
 .modal-box{background:white;width:100%;max-width:600px;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}
-.modal-head{display:flex;justify-content:space-between;align-items:center}.close{background:#eee;font-size:20px}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.close{background:#eee;font-size:20px}
 .detail-row{padding:12px 0;border-bottom:1px solid #edf0f5;display:flex;justify-content:space-between;gap:15px;line-height:1.7}
-.detail-row span{color:#758095}.detail-row strong{text-align:left;overflow-wrap:anywhere;max-width:65%}
+.detail-row span{color:#758095}
+.detail-row strong{text-align:left;overflow-wrap:anywhere;max-width:65%}
 .note{background:#fff8e8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
 .cancel-note{background:#f5eaff;color:#6b21a8;border-radius:10px;padding:12px;margin-top:14px;line-height:1.8}
 
-/* الأكواد المسلّمة */
-.delivered-box{
+/* الأكواد داخل بطاقة الطلب */
+.card-delivered{
  background:#eafaf0;
  border:1px solid #b8e8c9;
  border-radius:13px;
  padding:14px;
- margin-top:16px;
+ margin-top:15px;
 }
-.delivered-title{
+.card-delivered-title{
  color:#14733b;
  font-weight:bold;
- margin-bottom:12px;
+ margin-bottom:10px;
 }
 .delivered-code{
  display:flex;
@@ -74,35 +81,59 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11
  color:white;
  flex-shrink:0;
 }
-.code-loading,.code-error,.no-code{
+.code-error{
+ background:#fff0f0;
+ color:#b42318;
  padding:12px;
  border-radius:10px;
  margin-top:12px;
  line-height:1.8;
 }
-.code-loading{background:#f0f5ff;color:#1756a8}
-.code-error{background:#fff0f0;color:#b42318}
-.no-code{background:#f4f6fa;color:#64748b}
+.no-code{
+ background:#f4f6fa;
+ color:#64748b;
+ padding:12px;
+ border-radius:10px;
+ margin-top:12px;
+ line-height:1.8;
+}
+.site-cart-button{
+ position:fixed;
+ left:16px;
+ bottom:155px;
+ z-index:10000;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ background:#00b7ff;
+ color:#00131c;
+ text-decoration:none;
+ padding:12px 17px;
+ border-radius:999px;
+ font-weight:bold;
+ box-shadow:0 5px 18px rgba(0,0,0,.28);
+}
+.site-cart-count{
+ background:#ef4444;
+ color:#fff;
+ border-radius:50%;
+ min-width:23px;
+ height:23px;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ padding:0 6px;
+ font-size:12px;
+}
 @media(max-width:480px){
  .detail-row{display:block}
  .detail-row strong{display:block;text-align:right;max-width:100%}
  .delivered-code{align-items:flex-start}
  .delivered-code strong{font-size:13px}
 }
-.site-cart-button{
- position:fixed;left:16px;bottom:155px;z-index:10000;
- display:flex;align-items:center;gap:8px;
- background:#00b7ff;color:#00131c;text-decoration:none;
- padding:12px 17px;border-radius:999px;font-weight:bold;
- box-shadow:0 5px 18px rgba(0,0,0,.28);
-}
-.site-cart-count{
- background:#ef4444;color:#fff;border-radius:50%;
- min-width:23px;height:23px;display:inline-flex;
- align-items:center;justify-content:center;padding:0 6px;font-size:12px;
-}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -118,9 +149,11 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:11
 <main>
 <h1>📦 طلباتي</h1>
 <p class="subtitle">هنا تظهر جميع طلبات الشراء وطلبات شحن المحفظة في مكان واحد.</p>
+
 <div style="text-align:left;margin-bottom:14px">
  <button class="refresh-btn" onclick="loadOrders()">تحديث الطلبات ↻</button>
 </div>
+
 <div id="orders" class="orders">
  <div class="loading">جاري تحميل طلباتك...</div>
 </div>
@@ -146,7 +179,6 @@ const supabaseClient=window.supabase.createClient(
 );
 
 let currentItems=[];
-let currentCodes=[];
 
 function esc(v){
  return String(v??"—")
@@ -188,12 +220,12 @@ function topupStatus(s){
  return m[s]||[s||"غير محدد",""];
 }
 
-/* تحميل الأكواد المسلّمة للطلبات المكتملة */
+/* جلب الأكواد للطلبات المكتملة فقط */
 async function loadDeliveredCodes(orders){
  return Promise.all(
   orders.map(async order=>{
    if(order.status!=="completed"){
-    return {...order,_codes:[],_codesLoaded:false};
+    return {...order,_codes:[]};
    }
 
    const {data,error}=await supabaseClient.rpc(
@@ -203,20 +235,25 @@ async function loadDeliveredCodes(orders){
 
    if(error){
     console.error("Delivered codes error:",order.id,error);
-    return {...order,_codes:[],_codesLoaded:true,_codesError:error.message};
+    return {
+     ...order,
+     _codes:[],
+     _codesError:error.message
+    };
    }
 
    return {
     ...order,
-    _codes:Array.isArray(data)?data:[],
-    _codesLoaded:true
+    _codes:Array.isArray(data)?data:[]
    };
   })
  );
 }
 
+/* تحميل الطلبات */
 async function loadOrders(){
  const box=document.getElementById("orders");
+
  box.innerHTML='<div class="loading">جاري تحميل طلباتك...</div>';
 
  const {data:{session},error:sessionError}=
@@ -251,9 +288,10 @@ async function loadOrders(){
  }
 
  let orders=(ordersResult.data||[]).map(x=>({...x,_type:"order"}));
+
  const topups=(topupsResult.data||[]).map(x=>({...x,_type:"topup"}));
 
- /* جلب الأكواد فقط للطلبات المكتملة */
+ /* جلب الأكواد المسلّمة */
  orders=await loadDeliveredCodes(orders);
 
  currentItems=[...orders,...topups].sort(
@@ -269,14 +307,22 @@ async function loadOrders(){
 
  currentItems.forEach((x,i)=>{
   const isTopup=x._type==="topup";
-  const [label,cls]=isTopup?topupStatus(x.status):orderStatus(x.status);
+
+  const [label,cls]=isTopup?
+   topupStatus(x.status):orderStatus(x.status);
 
   const title=isTopup?"شحن المحفظة":"شراء منتج";
-  const number=isTopup?(x.request_number||x.id):(x.order_number||x.id);
+  const number=isTopup?
+   (x.request_number||x.id):(x.order_number||x.id);
+
   const mainLabel=isTopup?"المبلغ":"المنتج";
-  const mainValue=isTopup?money(x.amount):(x.product_name||"—");
+  const mainValue=isTopup?
+   money(x.amount):(x.product_name||"—");
+
   const secondLabel=isTopup?"طريقة الدفع":"الكمية";
-  const secondValue=isTopup?(x.payment_method||"—"):(x.quantity??"—");
+  const secondValue=isTopup?
+   (x.payment_method||"—"):(x.quantity??"—");
+
   const total=isTopup?money(x.amount):money(x.total_price);
 
   const card=document.createElement("article");
@@ -287,16 +333,22 @@ async function loadOrders(){
     '<div class="order-no">'+title+' #'+esc(number)+'</div>'+
     '<span class="status '+cls+'">'+esc(label)+'</span>'+
    '</div>'+
+
    '<div class="summary">'+
     '<div>'+mainLabel+'<strong>'+esc(mainValue)+'</strong></div>'+
     '<div>'+secondLabel+'<strong>'+esc(secondValue)+'</strong></div>'+
     '<div>الإجمالي<strong>'+esc(total)+'</strong></div>'+
     '<div>التاريخ<strong>'+esc(dateText(x.created_at))+'</strong></div>'+
    '</div>'+
+
+   /* عرض الأكواد مباشرة داخل البطاقة */
+   cardDeliveredCodesHTML(x,i)+
+
    (x.admin_cancel_reason?
     '<div class="cancel-note"><b>تم إلغاء الطلب إداريًا</b><br>السبب: '+
     esc(x.admin_cancel_reason)+'<br>التاريخ: '+
     esc(dateText(x.admin_cancelled_at))+'</div>':'')+
+
    '<div class="order-foot">'+
     '<span style="color:#788397;font-size:13px">عرض تفاصيل الطلب</span>'+
     '<button class="details-btn" onclick="showDetails('+i+')">مشاهدة التفاصيل</button>'+
@@ -306,18 +358,14 @@ async function loadOrders(){
  });
 }
 
-function addRow(label,value){
- return '<div class="detail-row"><span>'+esc(label)+
-  '</span><strong>'+esc(value??"—")+'</strong></div>';
-}
+/* الأكواد داخل بطاقة الطلب */
+function cardDeliveredCodesHTML(order,index){
 
-/* عرض الأكواد المسلّمة */
-function deliveredCodesHTML(order){
  if(order.status!=="completed")return "";
 
  if(order._codesError){
   return '<div class="code-error">'+
-   '<strong>تعذر تحميل كود التسليم.</strong><br>'+
+   '<strong>تعذر تحميل أكواد التسليم.</strong><br>'+
    'يرجى تحديث الصفحة والمحاولة مرة أخرى.'+
    '</div>';
  }
@@ -326,66 +374,79 @@ function deliveredCodesHTML(order){
 
  if(!codes.length){
   return '<div class="no-code">'+
-   '<strong>لم يتم العثور على كود لهذا الطلب.</strong><br>'+
-   'إذا كان المنتج يعتمد على الأكواد، يرجى التواصل مع المتجر.'+
+   '<strong>لا توجد أكواد مسلّمة لهذا الطلب.</strong>'+
    '</div>';
  }
 
- currentCodes=codes.map(item=>item.code);
+ let html=
+  '<div class="card-delivered">'+
+   '<div class="card-delivered-title">🎉 أكواد المنتج المسلّمة</div>';
 
- let html='<div class="delivered-box">'+
-  '<div class="delivered-title">🎉 أكواد المنتج المسلّمة</div>';
-
- codes.forEach((item,index)=>{
-  html+='<div class="delivered-code">'+
-   '<strong>'+esc(item.code)+'</strong>'+
-   '<button class="copy-code" onclick="copyDeliveredCode('+index+')">نسخ الكود</button>'+
+ codes.forEach((item,codeIndex)=>{
+  html+=
+   '<div class="delivered-code">'+
+    '<strong>'+esc(item.code)+'</strong>'+
+    '<button class="copy-code" onclick="copyCardCode('+index+','+codeIndex+')">نسخ الكود</button>'+
    '</div>';
  });
 
  html+='</div>';
+
  return html;
 }
 
 /* نسخ الكود */
-async function copyDeliveredCode(index){
- const code=currentCodes[index];
+async function copyCardCode(orderIndex,codeIndex){
+
+ const order=currentItems[orderIndex];
+ const code=order?order._codes?.[codeIndex]?.code:null;
+
  if(!code)return;
 
  try{
   await navigator.clipboard.writeText(String(code));
   alert("تم نسخ الكود بنجاح ✓");
- }catch(error){
+ }catch(e){
   const area=document.createElement("textarea");
   area.value=String(code);
   area.style.position="fixed";
   area.style.opacity="0";
+
   document.body.appendChild(area);
   area.select();
 
   try{
    document.execCommand("copy");
    alert("تم نسخ الكود بنجاح ✓");
-  }catch(e){
-   alert("تعذر النسخ. يرجى تحديد الكود ونسخه يدوياً.");
+  }catch(err){
+   alert("تعذر النسخ. يرجى نسخ الكود يدوياً.");
   }
 
   area.remove();
  }
 }
 
+function addRow(label,value){
+ return '<div class="detail-row"><span>'+
+  esc(label)+'</span><strong>'+
+  esc(value??"—")+'</strong></div>';
+}
+
+/* تفاصيل الطلب بدون تكرار الأكواد */
 function showDetails(i){
+
  const x=currentItems[i];
  if(!x)return;
 
- currentCodes=[];
-
  const isTopup=x._type==="topup";
- const [label]=isTopup?topupStatus(x.status):orderStatus(x.status);
+
+ const [label]=isTopup?
+  topupStatus(x.status):orderStatus(x.status);
 
  let html="";
 
  if(isTopup){
+
   document.getElementById("modalTitle").textContent="تفاصيل شحن المحفظة";
 
   html=
@@ -399,6 +460,7 @@ function showDetails(i){
    addRow("تاريخ الطلب",dateText(x.created_at));
 
  }else{
+
   document.getElementById("modalTitle").textContent="تفاصيل طلب الشراء";
 
   html=
@@ -421,11 +483,6 @@ function showDetails(i){
   if(info.email)html+=addRow("البريد الإلكتروني",info.email);
   if(info.phone)html+=addRow("هاتف الحساب",info.phone);
   if(info.other)html+=addRow("معلومات إضافية",info.other);
-
-  /* الأكواد لا تظهر إلا إذا كان الطلب مكتملاً */
-  if(x.status==="completed"){
-   html+=deliveredCodesHTML(x);
-  }
  }
 
  if(x.admin_note){
@@ -452,7 +509,9 @@ loadOrders();
 
 <script>
 (function(){
+
  function refreshKatroCartCount(){
+
   let items=[];
 
   try{
@@ -467,12 +526,15 @@ loadOrders();
   );
 
   const badge=document.getElementById("siteCartCount");
+
   if(badge)badge.textContent=String(count);
  }
 
  refreshKatroCartCount();
+
  window.addEventListener("pageshow",refreshKatroCartCount);
  window.addEventListener("storage",refreshKatroCartCount);
+
 })();
 </script>
 
