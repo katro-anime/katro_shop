@@ -3,22 +3,25 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
- <!-- KATRO SHOP Favicon -->
 <link rel="icon" type="image/jpeg" href="1.jpg">
 <link rel="apple-touch-icon" href="1.jpg">
 <meta name="theme-color" content="#168bff">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KATRO SHOP | كاترو شوب</title>
 <meta name="description" content="كاترو شوب - متجر سوداني لشحن الألعاب وشراء البطاقات الرقمية والخدمات الإلكترونية.">
-<meta name="theme-color" content="#168bff">
 <link rel="canonical" href="https://katro-anime.github.io/katro_shop/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://uwmrzvsygeoequscpinx.supabase.co">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#168bff;--dark:#172033;--muted:#8993a3;--bg:#f5f7fb;--line:#e9eef5}
 body{font-family:Cairo,Tahoma,sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
 a{text-decoration:none;color:inherit}
 button,input{font-family:inherit}
+
 header{background:#fff;padding:13px 15px 15px;box-shadow:0 3px 15px #1720330a;border-radius:0 0 20px 20px}
 .header-content{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-size:23px;font-weight:900;white-space:nowrap}
@@ -28,22 +31,27 @@ header{background:#fff;padding:13px 15px 15px;box-shadow:0 3px 15px #1720330a;bo
 .search-box{max-width:1100px;margin:13px auto 0}
 .search-box input{width:100%;padding:13px 17px;border:1px solid #edf0f5;background:#f7f9fc;border-radius:13px;outline:none;font-size:13px}
 .search-box input:focus{border-color:var(--blue);background:#fff}
+
 main{max-width:1100px;margin:auto;padding:17px 14px 110px}
+
 .slider{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:17px;background:#e5efff;margin-bottom:25px;touch-action:pan-y}
 .slider-track{display:flex;width:100%;height:100%;direction:ltr;transition:transform .45s ease}
 .slide{flex:0 0 100%;height:100%}
 .slide img{width:100%;height:100%;object-fit:contain;display:block}
 .slider-arrow{position:absolute;top:50%;transform:translateY(-50%);width:35px;height:35px;border:0;border-radius:50%;background:#00143788;color:#fff;font-size:19px}
-.slider-prev{right:10px}.slider-next{left:10px}
+.slider-prev{right:10px}
+.slider-next{left:10px}
 .slider-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:7px}
 .slider-dot{width:8px;height:8px;border:0;border-radius:20px;background:#ffffffb0}
 .slider-dot.active{width:23px;background:var(--blue)}
+
 .section-block{margin:25px 0 30px}
 .section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
 .heading-main{display:flex;align-items:center;gap:9px}
 .heading-mark{width:4px;height:22px;border-radius:5px;background:var(--blue)}
 .section-heading h2{font-size:17px;font-weight:900}
 .section-heading small{font-size:10px;color:var(--muted)}
+
 .category-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;direction:rtl}
 .category-rail::-webkit-scrollbar{display:none}
 .category-card{flex:0 0 125px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 3px 12px #00000007;transition:.2s}
@@ -52,32 +60,26 @@ main{max-width:1100px;margin:auto;padding:17px 14px 110px}
 .cover-placeholder{display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:36px;font-weight:900}
 .category-name{text-align:center;padding:8px 4px 9px;font-size:11px;font-weight:900;line-height:1.6}
 .category-count{display:block;color:var(--muted);font-size:9px;font-weight:600}
-.rail-hint{font-size:10px;color:#98a2b2;text-align:left;margin-top:-5px}
 .empty{background:#fff;border:1px dashed #dce4ee;border-radius:14px;padding:20px;text-align:center;color:var(--muted);font-size:12px}
+
 .menu-overlay{position:fixed;inset:0;background:#0008;z-index:5000;display:none}
 .menu-overlay.show{display:block}
 .side-menu{position:absolute;top:0;right:0;width:min(350px,88%);height:100%;background:#fff;overflow-y:auto}
 .menu-header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #eee}
 .close-menu{border:0;background:none;font-size:30px}
 .menu-item{display:flex;justify-content:space-between;align-items:center;padding:15px 19px;border-bottom:1px solid #eee;font-size:13px}
+
 .site-cart-button{position:fixed;left:15px;bottom:145px;z-index:3000;display:flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:30px;font-size:12px;font-weight:900;box-shadow:0 4px 15px #0003}
 .site-cart-count{background:#ef4444;color:#fff;border-radius:50%;min-width:21px;height:21px;display:inline-flex;align-items:center;justify-content:center}
+
 .whatsapp-float{position:fixed;left:16px;bottom:80px;width:52px;height:52px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;z-index:3000;box-shadow:0 4px 15px #0003}
+
 .bottom-nav{position:fixed;bottom:0;right:0;left:0;height:67px;background:#fff;border-top:1px solid #e8edf3;z-index:4000;box-shadow:0 -3px 13px #0000000c;padding-bottom:env(safe-area-inset-bottom)}
 .bottom-nav-inner{height:100%;max-width:600px;margin:auto;display:flex;justify-content:space-around;align-items:center}
 .nav-item{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#858b96;font-size:10px;font-weight:600}
 .nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:var(--blue);font-weight:800}
-footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px 18px 0 0}
-.footer-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
-.footer-title{font-size:16px;font-weight:900;margin-bottom:10px}
-.footer-title span{color:var(--blue)}
-.footer-text{font-size:11px;line-height:2;color:#737d8d}
-.footer-links{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#737d8d}
-.footer-socials{display:flex;gap:10px}
-.footer-social{width:39px;height:39px;background:#eff6ff;border-radius:11px;color:var(--blue);display:flex;align-items:center;justify-content:center}
-.footer-social svg{width:20px;height:20px;fill:currentColor}
-.footer-bottom{text-align:center;border-top:1px solid #edf0f5;margin:20px auto 0;padding-top:14px;font-size:10px;color:#8993a4;line-height:2}
+
 .ff-overlay{display:none;position:fixed;inset:0;background:#07152dcc;z-index:6000;padding:18px;align-items:center;justify-content:center}
 .ff-overlay.show{display:flex}
 .ff-box{width:min(440px,100%);background:#fff;border-radius:20px;padding:18px}
@@ -89,16 +91,17 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
 .ff-option img{width:100%;height:145px;object-fit:cover;display:block;background:#edf5ff}
 .ff-option strong{display:block;font-size:12px;margin:10px 3px}
 .ff-option span{display:block;color:var(--blue);font-size:10px;font-weight:900}
+
 @media(max-width:650px){
  main{padding:14px 11px 105px}
  .category-card{flex-basis:112px}
- .footer-grid{grid-template-columns:1fr 1fr;gap:20px 12px}
- .footer-brand-col{grid-column:1/-1}
  .slider{border-radius:13px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="header-content">
   <button class="menu-btn" onclick="openMenu()" aria-label="القائمة">☰</button>
@@ -112,7 +115,10 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
 
 <div class="menu-overlay" id="menuOverlay" onclick="if(event.target===this)closeMenu()">
  <div class="side-menu">
-  <div class="menu-header"><b>القائمة</b><button class="close-menu" onclick="closeMenu()">×</button></div>
+  <div class="menu-header">
+   <b>القائمة</b>
+   <button class="close-menu" onclick="closeMenu()">×</button>
+  </div>
   <a class="menu-item" href="index.html"><span>الرئيسية</span><span>‹</span></a>
   <a class="menu-item" href="#categories" onclick="closeMenu()"><span>تصفح الخدمات</span><span>‹</span></a>
   <a class="menu-item" href="wallet.html"><span>محفظتي</span><span>‹</span></a>
@@ -123,10 +129,15 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
 </div>
 
 <main>
+
  <div class="slider" id="mainSlider">
   <div class="slider-track" id="sliderTrack">
-   <div class="slide"><img src="banner1.jpg" alt="KATRO SHOP"></div>
-   <div class="slide"><img src="banner2.jpg" alt="عروض كاترو شوب"></div>
+   <div class="slide">
+    <img src="banner1.jpg" alt="KATRO SHOP" fetchpriority="high" decoding="async">
+   </div>
+   <div class="slide">
+    <img src="banner2.jpg" alt="عروض كاترو شوب" fetchpriority="high" decoding="async">
+   </div>
   </div>
   <button class="slider-arrow slider-prev" onclick="previousSlide()">❯</button>
   <button class="slider-arrow slider-next" onclick="nextSlide()">❮</button>
@@ -137,6 +148,7 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
  </div>
 
  <div id="categoriesView">
+
   <section class="section-block" id="categories">
    <div class="section-heading">
     <div class="heading-main"><span class="heading-mark"></span><h2>شحن الألعاب</h2></div>
@@ -144,6 +156,7 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
    </div>
    <div class="category-rail" id="gamesRail"></div>
   </section>
+
   <section class="section-block">
    <div class="section-heading">
     <div class="heading-main"><span class="heading-mark"></span><h2>البطاقات الرقمية</h2></div>
@@ -151,6 +164,7 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
    </div>
    <div class="category-rail" id="cardsRail"></div>
   </section>
+
   <section class="section-block">
    <div class="section-heading">
     <div class="heading-main"><span class="heading-mark"></span><h2>الاشتراكات والخدمات</h2></div>
@@ -158,6 +172,7 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
    </div>
    <div class="category-rail" id="subscriptionsRail"></div>
   </section>
+
   <section class="section-block">
    <div class="section-heading">
     <div class="heading-main"><span class="heading-mark"></span><h2>البطاقات المالية والمحافظ</h2></div>
@@ -165,6 +180,7 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
    </div>
    <div class="category-rail" id="walletsRail"></div>
   </section>
+
   <section class="section-block">
    <div class="section-heading">
     <div class="heading-main"><span class="heading-mark"></span><h2>خدمات الاتصالات</h2></div>
@@ -172,37 +188,8 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
    </div>
    <div class="category-rail" id="telecomRail"></div>
   </section>
- </div>
 
- <footer>
-  <div class="footer-grid">
-   <div class="footer-brand-col">
-    <div class="footer-title">KATRO <span>SHOP</span></div>
-    <p class="footer-text">متجر كاترو شوب السوداني، وجهتك لشحن الألعاب وشراء البطاقات الرقمية والخدمات الإلكترونية بسهولة وسرعة.</p>
-   </div>
-   <div>
-    <div class="footer-title">روابط هامة</div>
-    <div class="footer-links">
-     <a href="#categories">تسوق الآن</a>
-     <a href="https://wa.me/249924064977">تواصل معنا</a>
-     <a href="#privacy">سياسة الخصوصية</a>
-    </div>
-   </div>
-   <div>
-    <div class="footer-title">تابعنا على</div>
-    <div class="footer-socials">
-     <a class="footer-social" href="https://www.tiktok.com/@katro10k" aria-label="TikTok">
-      <svg viewBox="0 0 24 24"><path d="M19.6 6.2a5.4 5.4 0 0 1-3.3-3.4V2h-3.8v13.5a2.5 2.5 0 1 1-2.5-2.5c.4 0 .7.1 1 .2V9.3a6.3 6.3 0 1 0 5.3 6.2V9a9.2 9.2 0 0 0 5 1.5V6.7a5.5 5.5 0 0 1-1.7-.5z"/></svg>
-     </a>
-     <a class="footer-social" href="https://www.youtube.com/@katro10k" aria-label="YouTube">
-      <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.7V8.3l6.3 3.7z"/></svg>
-     </a>
-    </div>
-    <p class="footer-text" style="margin-top:8px">@katro10k</p>
-   </div>
-  </div>
-  <div class="footer-bottom" id="privacy">© <span id="year"></span> KATRO SHOP - جميع الحقوق محفوظة.<br>نحترم خصوصية زوار متجرنا 🇸🇩</div>
- </footer>
+ </div>
 </main>
 
 <div class="ff-overlay" id="freefireModal" onclick="if(event.target===this)closeFreefire()">
@@ -213,12 +200,12 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
   </div>
   <div class="ff-options">
    <a class="ff-option" href="game.html?g=freefire-account">
-    <img src="free_fire.png" alt="الشحن عبر الحساب">
+    <img src="free_fire.png" alt="الشحن عبر الحساب" decoding="async">
     <strong>الشحن عبر الحساب</strong>
     <span>اختيار الباقات ←</span>
    </a>
    <a class="ff-option" href="game.html?g=freefire-id">
-    <img src="freefired.jpg" alt="الشحن عبر ID">
+    <img src="freefired.jpg" alt="الشحن عبر ID" decoding="async">
     <strong>الشحن الفوري عبر ID</strong>
     <span>اختيار الباقات ←</span>
    </a>
@@ -226,9 +213,14 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
  </div>
 </div>
 
-<a class="site-cart-button" href="game.html?cart=1">🛒 السلة <span class="site-cart-count" id="siteCartCount">0</span></a>
-<a class="whatsapp-float" href="https://wa.me/249924064977" target="_blank" aria-label="واتساب">
- <svg viewBox="0 0 32 32" width="31" height="31" fill="currentColor"><path d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.53 1.75 6.5L3 29l6.68-1.75a12.96 12.96 0 0 0 6.36 1.66h.01c7.16 0 12.99-5.83 12.99-13S23.21 3 16.04 3zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.73 10.73 0 0 1-1.65-5.74c0-5.94 4.84-10.78 10.8-10.78 2.88 0 5.59 1.12 7.63 3.16a10.72 10.72 0 0 1 3.16 7.63c0 5.95-4.84 10.8-10.78 10.8z"/></svg>
+<a class="site-cart-button" href="game.html?cart=1">
+ 🛒 السلة <span class="site-cart-count" id="siteCartCount">0</span>
+</a>
+
+<a class="whatsapp-float" href="https://wa.me/249924064977" target="_blank" rel="noopener" aria-label="واتساب">
+ <svg viewBox="0 0 32 32" width="31" height="31" fill="currentColor">
+  <path d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.53 1.75 6.5L3 29l6.68-1.75a12.96 12.96 0 0 0 6.36 1.66h.01c7.16 0 12.99-5.83 12.99-13S23.21 3 16.04 3zm0 23.7h-.01a10.8 10.8 0 0 1-5.5-1.5l-.4-.24-3.97 1.04 1.06-3.87-.26-.4a10.73 10.73 0 0 1-1.65-5.74c0-5.94 4.84-10.78 10.8-10.78 2.88 0 5.59 1.12 7.63 3.16a10.72 10.72 0 0 1 3.16 7.63c0 5.95-4.84 10.8-10.78 10.8z"/>
+ </svg>
 </a>
 
 <nav class="bottom-nav">
@@ -253,12 +245,11 @@ footer{background:#fff;margin-top:30px;padding:27px 18px 20px;border-radius:18px
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL="https://uwmrzvsygeoequscpinx.supabase.co";
 const SUPABASE_KEY="sb_publishable_26b3KZpWkLqltiLTyTSpIg_gTgexDts";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-document.getElementById("year").textContent=new Date().getFullYear();
 
 const groups={
  games:[
@@ -298,33 +289,53 @@ const groups={
 };
 
 let allProducts=[];
+
 function norm(value){
  return String(value||"").trim().toLowerCase().replace(/_/g,"-").replace(/\s+/g,"");
 }
+
 function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#039;"
+ }[c]));
 }
+
 function productsForService(service){
- return allProducts.filter(p=>service.keys.some(k=>norm(k)===norm(p.game_key)));
+ return allProducts.filter(p=>
+  service.keys.some(k=>norm(k)===norm(p.game_key))
+ );
 }
+
 function renderGroup(groupName,elementId){
  const rail=document.getElementById(elementId);
  const services=groups[groupName];
+
  rail.innerHTML=services.map(service=>{
   const count=productsForService(service).length;
-  return `<a class="category-card" href="${service.key==="freefire"?"#freefire":`game.html?g=${encodeURIComponent(service.key)}`}"
-    ${service.key==="freefire"?'onclick="event.preventDefault();openFreefire()"':""}>
-    <img src="${esc(service.image)}"
-     alt="${esc(service.name)}"
-     loading="lazy"
-     decoding="async"
-     onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
-    <div class="category-name">${esc(service.name)}
-     <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
-    </div>
-   </a>`;
+
+  return `<a class="category-card"
+   href="${service.key==="freefire"?"#freefire":`game.html?g=${encodeURIComponent(service.key)}`}"
+   ${service.key==="freefire"?'onclick="event.preventDefault();openFreefire()"':""}>
+
+   <img src="${esc(service.image)}"
+    alt="${esc(service.name)}"
+    loading="eager"
+    fetchpriority="auto"
+    decoding="async"
+    onerror="this.outerHTML='<div class=&quot;cover-placeholder&quot;>${esc(service.icon)}</div>'">
+
+   <div class="category-name">
+    ${esc(service.name)}
+    <span class="category-count">${count.toLocaleString("en-US")} منتج</span>
+   </div>
+  </a>`;
  }).join("");
 }
+
 function renderAllGroups(){
  renderGroup("games","gamesRail");
  renderGroup("cards","cardsRail");
@@ -332,103 +343,134 @@ function renderAllGroups(){
  renderGroup("wallets","walletsRail");
  renderGroup("telecom","telecomRail");
 }
+
 function openFreefire(){
  document.getElementById("freefireModal").classList.add("show");
  document.body.style.overflow="hidden";
 }
+
 function closeFreefire(){
  document.getElementById("freefireModal").classList.remove("show");
  document.body.style.overflow="";
 }
+
 function openMenu(){
  document.getElementById("menuOverlay").classList.add("show");
  document.body.style.overflow="hidden";
 }
+
 function closeMenu(){
  document.getElementById("menuOverlay").classList.remove("show");
  document.body.style.overflow="";
 }
+
 function filterServices(){
  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+
  document.querySelectorAll(".category-card").forEach(card=>{
   card.style.display=!q||card.textContent.toLowerCase().includes(q)?"":"none";
  });
 }
+
 document.getElementById("searchInput").addEventListener("input",filterServices);
 
 function refreshCart(){
  let items=[];
+
  try{
   items=JSON.parse(localStorage.getItem("katro_cart")||"[]");
   if(!Array.isArray(items))items=[];
  }catch(e){}
+
  const count=items.reduce((sum,item)=>sum+(Number(item.quantity)||1),0);
+
  document.getElementById("siteCartCount").textContent=count.toLocaleString("en-US");
 }
+
 refreshCart();
 window.addEventListener("pageshow",refreshCart);
 window.addEventListener("storage",refreshCart);
 
 async function loadProducts(){
  try{
-  const {data,error}=await supabaseClient.from("products")
+  const {data,error}=await supabaseClient
+   .from("products")
    .select("game_key,active")
    .eq("active",true);
+
   if(error)throw error;
+
   allProducts=(data||[]).filter(p=>p.game_key);
+
   renderAllGroups();
   filterServices();
+
  }catch(error){
   console.error("Products loading error:",error);
-  document.querySelectorAll(".category-rail").forEach(rail=>{
-   rail.innerHTML='<div class="empty">تعذر تحميل الخدمات حالياً.</div>';
-  });
  }
 }
 
 /* السلايدر */
 let currentSlide=0,sliderTimer,startX=0;
+
 const track=document.getElementById("sliderTrack");
 const dots=document.querySelectorAll(".slider-dot");
+
 function updateSlider(){
  track.style.transform="translateX("+(-currentSlide*100)+"%)";
- dots.forEach((d,i)=>d.classList.toggle("active",i===currentSlide));
+
+ dots.forEach((d,i)=>{
+  d.classList.toggle("active",i===currentSlide);
+ });
 }
+
 function goToSlide(i){
  currentSlide=i;
  updateSlider();
  startSlider();
 }
+
 function nextSlide(){
  currentSlide=(currentSlide+1)%2;
  updateSlider();
 }
+
 function previousSlide(){
  currentSlide=(currentSlide+1)%2;
  updateSlider();
  startSlider();
 }
+
 function startSlider(){
  clearInterval(sliderTimer);
  sliderTimer=setInterval(nextSlide,4500);
 }
+
 const slider=document.getElementById("mainSlider");
-slider.addEventListener("touchstart",e=>{startX=e.touches[0].clientX},{passive:true});
+
+slider.addEventListener("touchstart",e=>{
+ startX=e.touches[0].clientX;
+},{passive:true});
+
 slider.addEventListener("touchend",e=>{
  const diff=e.changedTouches[0].clientX-startX;
+
  if(Math.abs(diff)>45){
   if(diff<0)nextSlide();
   else previousSlide();
  }
 },{passive:true});
+
 startSlider();
 
-// عرض أغلفة التصنيفات فور فتح الصفحة
+/* عرض جميع التصنيفات والأغلفة فور فتح الصفحة */
 renderAllGroups();
 
-// تحميل أعداد المنتجات في الخلفية
+/* تحميل بيانات المنتجات وتحديث الأعداد */
 loadProducts();
 </script>
+
 <script src="/katro_shop/footer.js"></script>
-</body></body>
- </html>
+
+</body>
+</html>
