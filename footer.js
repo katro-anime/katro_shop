@@ -1,135 +1,186 @@
 
 (() => {
+  if (document.getElementById("katro-footer")) return;
+
   const style = document.createElement("style");
 
   style.textContent = `
     #katro-footer {
-      background: #ffffff;
+      direction: rtl;
+      background: linear-gradient(145deg,#101827,#142b48);
       color: #fff;
       margin-top: 45px;
       border-top: 3px solid #168bff;
-      font-family: Tahoma, Arial, sans-serif;
-      direction: rtl;
+      font-family: Tahoma,Arial,sans-serif;
     }
 
-    #katro-footer * {
-      box-sizing: border-box;
-    }
+    #katro-footer * { box-sizing: border-box; }
 
-    #katro-footer .footer-container {
+    #katro-footer .ft-container {
       max-width: 1100px;
       margin: auto;
-      padding: 45px 24px 30px;
+      padding: 38px 20px 0;
     }
 
-    #katro-footer .footer-brand {
+    #katro-footer .ft-brand {
       text-align: center;
-      margin-bottom: 38px;
+      padding-bottom: 30px;
     }
 
-    #katro-footer .footer-logo {
+    #katro-footer .ft-logo {
       font-size: 30px;
       font-weight: 900;
-      color: #fff;
       letter-spacing: 1px;
     }
 
-    #katro-footer .footer-logo span {
-      color: #168bff;
+    #katro-footer .ft-logo span { color:#168bff; }
+
+    #katro-footer .ft-desc {
+      color:#c5d3e5;
+      line-height:1.9;
+      font-size:14px;
+      margin-top:12px;
     }
 
-    #katro-footer .footer-description {
-      color: #b9c5d8;
-      font-size: 15px;
-      line-height: 1.9;
-      margin-top: 12px;
+    #katro-footer .ft-line {
+      height:1px;
+      background:#ffffff20;
+      margin:20px 0 28px;
     }
 
-    #katro-footer .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 35px;
-      margin-bottom: 35px;
+    #katro-footer .ft-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:28px;
     }
 
-    #katro-footer .footer-title {
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 20px;
-      display: inline-block;
-      border-bottom: 3px solid #168bff;
-      padding-bottom: 9px;
+    #katro-footer .ft-heading {
+      font-size:17px;
+      font-weight:bold;
+      margin-bottom:18px;
+      position:relative;
+      padding-bottom:12px;
     }
 
-    #katro-footer .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 17px;
+    #katro-footer .ft-heading:after {
+      content:"";
+      position:absolute;
+      right:0;
+      bottom:0;
+      width:38px;
+      height:3px;
+      border-radius:5px;
+      background:#168bff;
     }
 
-    #katro-footer a {
-      color: #b9c5d8;
-      text-decoration: none;
-      transition: .2s;
+    #katro-footer .ft-links {
+      display:flex;
+      flex-direction:column;
+      gap:15px;
     }
 
-    #katro-footer a:hover {
-      color: #168bff;
+    #katro-footer .ft-links a {
+      color:#c5d3e5;
+      text-decoration:none;
+      font-size:14px;
+      transition:.2s;
     }
 
-    #katro-footer .footer-links a::before {
-      content: "›";
-      color: #168bff;
-      margin-left: 10px;
-      font-size: 20px;
+    #katro-footer .ft-links a:before {
+      content:"›";
+      color:#168bff;
+      font-size:20px;
+      margin-left:9px;
     }
 
-    #katro-footer .footer-social {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin: 25px 0 40px;
+    #katro-footer .ft-links a:hover {
+      color:#168bff;
+      transform:translateX(-3px);
     }
 
-    #katro-footer .social-link {
-      min-width: 55px;
-      height: 52px;
-      padding: 0 13px;
-      border: 1px solid #263d62;
-      border-radius: 12px;
-      background: #17243a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: bold;
+    #katro-footer .ft-social-title {
+      text-align:center;
+      font-weight:bold;
+      font-size:18px;
+      margin-bottom:20px;
     }
 
-    #katro-footer .footer-bottom {
-      border-top: 1px solid #34445c;
-      padding: 24px 12px;
-      text-align: center;
-      color: #aab8cc;
-      font-size: 14px;
-      line-height: 1.8;
+    #katro-footer .ft-social {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:13px;
+      margin-bottom:28px;
     }
 
-    @media (max-width: 600px) {
-      #katro-footer .footer-container {
-        padding: 38px 22px 25px;
-      }
+    #katro-footer .ft-social a {
+      width:52px;
+      height:52px;
+      border-radius:15px;
+      background:#ffffff12;
+      border:1px solid #ffffff20;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:.25s;
+      text-decoration:none;
+    }
 
-      #katro-footer .footer-grid {
-        gap: 28px;
-      }
+    #katro-footer .ft-social a:hover {
+      background:#168bff;
+      border-color:#168bff;
+      transform:translateY(-5px);
+    }
 
-      #katro-footer .footer-title {
-        font-size: 18px;
-      }
+    #katro-footer .ft-social svg {
+      width:25px;
+      height:25px;
+      fill:#fff;
+    }
 
-      #katro-footer .footer-description {
-        font-size: 14px;
+    #katro-footer .ft-phone {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      margin:0 auto 28px;
+      padding:13px 18px;
+      width:fit-content;
+      max-width:100%;
+      border:1px solid #168bff70;
+      border-radius:12px;
+      color:#fff;
+      text-decoration:none;
+      background:#168bff15;
+      font-weight:bold;
+      direction:ltr;
+    }
+
+    #katro-footer .ft-phone svg {
+      width:21px;
+      height:21px;
+      fill:#168bff;
+    }
+
+    #katro-footer .ft-bottom {
+      border-top:1px solid #ffffff20;
+      padding:20px 12px;
+      text-align:center;
+      color:#aebed2;
+      font-size:13px;
+      line-height:1.9;
+    }
+
+    @media(max-width:500px) {
+      #katro-footer .ft-container { padding:32px 18px 0; }
+      #katro-footer .ft-grid { gap:22px 15px; }
+      #katro-footer .ft-heading { font-size:15px; }
+      #katro-footer .ft-links a { font-size:13px; }
+      #katro-footer .ft-social { gap:10px; }
+      #katro-footer .ft-social a {
+        width:48px;
+        height:48px;
       }
     }
   `;
@@ -140,24 +191,24 @@
   footer.id = "katro-footer";
 
   footer.innerHTML = `
-    <div class="footer-container">
+    <div class="ft-container">
 
-      <div class="footer-brand">
-        <div class="footer-logo">
-          KATRO <span>SHOP</span>
-        </div>
-
-        <div class="footer-description">
+      <div class="ft-brand">
+        <div class="ft-logo">KATRO <span>SHOP</span></div>
+        <div class="ft-desc">
           متجر سوداني متخصص لبيع بطاقات الألعاب وشحن الألعاب
+          <br>
+          تسوّق بسهولة وأمان مع KATRO SHOP
         </div>
       </div>
 
-      <div class="footer-grid">
+      <div class="ft-line"></div>
+
+      <div class="ft-grid">
 
         <div>
-          <div class="footer-title">روابط مهمة</div>
-
-          <div class="footer-links">
+          <div class="ft-heading">روابط المتجر</div>
+          <div class="ft-links">
             <a href="/katro_shop/index.html">الرئيسية</a>
             <a href="/katro_shop/index.html">تسوّق الآن</a>
             <a href="/katro_shop/account.html">حسابي</a>
@@ -166,38 +217,67 @@
         </div>
 
         <div>
-          <div class="footer-title">خدمة العملاء</div>
-
-          <div class="footer-links">
+          <div class="ft-heading">خدمة العملاء</div>
+          <div class="ft-links">
             <a href="/katro_shop/wallet.html">المحفظة</a>
-            <a href="#contact">تواصل معنا</a>
-            <a href="#privacy">سياسة الخصوصية</a>
+            <a href="tel:0924064977">اتصل بنا</a>
+            <a href="https://wa.me/249924064977" target="_blank">واتساب</a>
           </div>
         </div>
 
       </div>
 
-      <div class="footer-title">تابعنا على</div>
+      <div class="ft-line"></div>
 
-      <div class="footer-social">
-        <a class="social-link" href="#" aria-label="TikTok">TikTok</a>
-        <a class="social-link" href="#" aria-label="WhatsApp">WhatsApp</a>
-        <a class="social-link" href="#" aria-label="Instagram">Instagram</a>
-        <a class="social-link" href="#" aria-label="YouTube">YouTube</a>
-        <a class="social-link" href="#" aria-label="Facebook">Facebook</a>
+      <div class="ft-social-title">تابعنا على منصات التواصل</div>
+
+      <div class="ft-social">
+
+        <a href="https://www.facebook.com/katro_shop"
+           target="_blank" aria-label="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.youtube.com/@katro10"
+           target="_blank" aria-label="YouTube">
+          <svg viewBox="0 0 24 24">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.instagram.com/"
+           target="_blank" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.5-3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+          </svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@katro10"
+           target="_blank" aria-label="TikTok">
+          <svg viewBox="0 0 24 24">
+            <path d="M19.6 5.2a5.8 5.8 0 0 1-3.5-3.5A7 7 0 0 1 15.8 0h-4.1v15.8a3.2 3.2 0 1 1-3.2-3.2c.4 0 .8.1 1.1.2V8.6a8 8 0 1 0 6.2 7.8V8.3a9.8 9.8 0 0 0 5.7 1.8V6a5.8 5.8 0 0 1-1.9-.8z"/>
+          </svg>
+        </a>
+
       </div>
+
+      <a class="ft-phone" href="tel:0924064977">
+        <svg viewBox="0 0 24 24">
+          <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17.9 17.9 0 0 1 3 3a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.5 1 1 0 0 1-.2 1z"/>
+        </svg>
+        0924064977
+      </a>
 
     </div>
 
-    <div class="footer-bottom">
-      © ${new Date().getFullYear()} KATRO SHOP. جميع الحقوق محفوظة.
+    <div class="ft-bottom">
+      © ${new Date().getFullYear()} KATRO SHOP
+      <br>
+      جميع الحقوق محفوظة
     </div>
   `;
 
-  const placeholder = document.getElementById("katro-footer");
-  if (placeholder) {
-    placeholder.replaceWith(footer);
-  } else {
-    document.body.appendChild(footer);
-  }
+  document.body.appendChild(footer);
 })();
