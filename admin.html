@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>لوحة الإدارة | KATRO SHOP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--blue:#168bff;--blue-dark:#0873dc;--text:#202938;--muted:#687386;--border:#e5eaf1;--bg:#f5f7fa}
@@ -87,6 +88,22 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .inventory-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .inventory-actions button{flex:1}
 .inventory-warning{background:#fff8e8;border:1px solid #f2dfad;color:#805b00;padding:11px;border-radius:9px;line-height:1.8;margin-top:12px}
+
+/* محافظ العملاء */
+.wallet-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:15px 0}
+.wallet-summary-card{background:#f7faff;border:1px solid #e1eaf5;border-radius:11px;padding:15px}
+.wallet-summary-card small{display:block;color:var(--muted);margin-bottom:8px}
+.wallet-summary-card strong{color:var(--blue);font-size:23px;overflow-wrap:anywhere}
+.wallet-search{width:100%;padding:12px;border:1px solid #dce3ec;border-radius:9px;font-family:inherit;margin:10px 0 15px}
+.wallet-table-wrap{width:100%;overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+.wallet-table{width:100%;border-collapse:collapse;min-width:520px;text-align:right}
+.wallet-table th{background:#f4f8fd;color:#526174;padding:13px;font-size:13px}
+.wallet-table td{padding:13px;border-top:1px solid #edf0f5;font-size:14px}
+.wallet-table tr:hover td{background:#fafcff}
+.wallet-number{direction:ltr;text-align:right;display:inline-block;color:#0873dc;font-weight:bold}
+.wallet-balance{color:#168348;font-weight:bold;white-space:nowrap}
+.wallet-user-name{font-weight:bold;color:#202938}
+
 @media(max-width:650px){
 .stats{grid-template-columns:1fr}
 .inventory-stats{grid-template-columns:1fr 1fr}
@@ -102,9 +119,12 @@ button:disabled{opacity:.5;cursor:not-allowed;transform:none}
 header{padding:12px}.logo{font-size:18px}
 .nav button{flex:1}
 .header-left button{padding:9px}
+.wallet-summary{grid-template-columns:1fr 1fr}
+.wallet-summary-card strong{font-size:19px}
 }
 </style>
 </head>
+
 <body>
 <header>
  <div class="logo">KATRO SHOP</div>
@@ -117,16 +137,19 @@ header{padding:12px}.logo{font-size:18px}
 <div class="container">
  <div id="errorBox" class="error"></div>
  <div id="successBox" class="success"></div>
+
  <div class="welcome">
   <h2>لوحة تحكم KATRO SHOP</h2>
   <p id="adminName">جاري التحقق من الحساب...</p>
  </div>
+
  <nav class="nav">
   <button class="active" onclick="showPage('home',this)">الرئيسية</button>
   <button onclick="showPage('orders',this)">طلبات الشراء</button>
   <button onclick="showPage('topups',this)">شحن المحفظة</button>
   <button onclick="showPage('products',this)">تعديل المنتجات</button>
   <button onclick="showPage('inventory',this)">إدارة المخزن</button>
+  <button onclick="showPage('wallets',this)">محافظ العملاء</button>
  </nav>
 
  <section id="home" class="page active">
@@ -240,6 +263,42 @@ header{padding:12px}.logo{font-size:18px}
    </div>
   </div>
  </section>
+
+ <!-- محافظ العملاء -->
+ <section id="wallets" class="page">
+  <div class="section">
+   <div class="section-title">محافظ عملاء KATRO SHOP</div>
+   <p class="price-note">عرض أسماء أصحاب المحافظ وأرقام محافظهم وأرصدتهم الحالية بالجنيه السوداني.</p>
+
+   <div class="wallet-summary">
+    <div class="wallet-summary-card">
+     <small>عدد المحافظ</small>
+     <strong id="customerWalletCount">...</strong>
+    </div>
+    <div class="wallet-summary-card">
+     <small>إجمالي أرصدة العملاء</small>
+     <strong id="customerWalletTotal">...</strong>
+    </div>
+   </div>
+
+   <input
+    id="walletSearch"
+    class="wallet-search"
+    type="search"
+    placeholder="ابحث باسم العميل أو رقم المحفظة..."
+    oninput="filterCustomerWallets()"
+   >
+
+   <div id="customerWalletsContainer" class="loading">
+    اضغط على تحديث المحافظ لعرض البيانات.
+   </div>
+
+   <button class="refresh" style="width:100%;margin-top:15px" onclick="loadCustomerWallets()">
+    تحديث المحافظ
+   </button>
+  </div>
+ </section>
+
 </div>
 
 <div id="proofModal" class="modal" onclick="if(event.target===this)closeProof()">
@@ -264,6 +323,7 @@ let currentTopupFilter="pending";
 let inventorySettings=[];
 let inventoryStocks=[];
 let inventoryCodes=[];
+let customerWallets=[];
 
 const DELIVERY_METHODS=[
  {value:"auto",label:"تلقائي / النظام القديم"},
@@ -279,35 +339,62 @@ const DELIVERY_METHODS=[
 function escapeHtml(v){
  return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
+
 function formatDate(v){
  return v?new Date(v).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):"غير متوفر";
 }
+
 function showError(m){
- const e=document.getElementById("errorBox");e.textContent=m;e.style.display="block";
+ const e=document.getElementById("errorBox");
+ e.textContent=m;
+ e.style.display="block";
  document.getElementById("successBox").style.display="none";
 }
+
 function showSuccess(m){
- const e=document.getElementById("successBox");e.textContent=m;e.style.display="block";
+ const e=document.getElementById("successBox");
+ e.textContent=m;
+ e.style.display="block";
  document.getElementById("errorBox").style.display="none";
  setTimeout(()=>e.style.display="none",4500);
 }
+
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
  btn.classList.add("active");
+
  if(id==="inventory")loadInventory();
+ if(id==="wallets")loadCustomerWallets();
 }
+
 async function checkAdmin(){
  const {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
- if(sessionError||!session){location.href="login.html";return false;}
+
+ if(sessionError||!session){
+  location.href="login.html";
+  return false;
+ }
+
  currentUser=session.user;
- const {data:p,error}=await supabaseClient.from("profiles").select("full_name,role").eq("id",currentUser.id).single();
- if(error||!p){showError("تعذر قراءة بيانات الحساب: "+(error?.message||""));return false;}
+
+ const {data:p,error}=await supabaseClient
+  .from("profiles")
+  .select("full_name,role")
+  .eq("id",currentUser.id)
+  .single();
+
+ if(error||!p){
+  showError("تعذر قراءة بيانات الحساب: "+(error?.message||""));
+  return false;
+ }
+
  if(p.role!=="admin"){
   document.body.innerHTML="<h2 style='padding:40px;text-align:center;color:#111'>غير مصرح: هذا الحساب ليس حساب مدير.</h2>";
   return false;
  }
+
  document.getElementById("adminName").textContent="مرحباً "+(p.full_name||"مدير المتجر");
  return true;
 }
@@ -316,30 +403,195 @@ async function checkAdmin(){
 async function loadStatistics(){
  const usersElement=document.getElementById("usersCount");
  const walletsElement=document.getElementById("walletsCount");
+
  usersElement.textContent="...";
  walletsElement.textContent="...";
+
  const [usersResult,walletsResult]=await Promise.all([
   supabaseClient.from("profiles").select("id",{count:"exact",head:true}),
   supabaseClient.from("wallets").select("*",{count:"exact",head:true})
  ]);
+
  if(usersResult.error){
   usersElement.textContent="!";
   showError("تعذر حساب عدد العملاء: "+usersResult.error.message);
- }else usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
+ }else{
+  usersElement.textContent=Number(usersResult.count||0).toLocaleString("en-US");
+ }
+
  if(walletsResult.error){
   walletsElement.textContent="!";
   showError("تعذر حساب عدد المحافظ: "+walletsResult.error.message);
- }else walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
+ }else{
+  walletsElement.textContent=Number(walletsResult.count||0).toLocaleString("en-US");
+ }
+}
+
+/* محافظ العملاء */
+async function loadCustomerWallets(){
+ const box=document.getElementById("customerWalletsContainer");
+
+ box.innerHTML='<div class="loading">جاري تحميل محافظ العملاء...</div>';
+ document.getElementById("customerWalletCount").textContent="...";
+ document.getElementById("customerWalletTotal").textContent="...";
+
+ try{
+  let wallets=[];
+  let from=0;
+  const pageSize=1000;
+
+  // تحميل المحافظ على دفعات
+  while(true){
+   const {data,error}=await supabaseClient
+    .from("wallets")
+    .select("user_id,balance")
+    .order("user_id",{ascending:true})
+    .range(from,from+pageSize-1);
+
+   if(error)throw error;
+
+   const batch=data||[];
+   wallets=wallets.concat(batch);
+
+   if(batch.length<pageSize)break;
+   from+=pageSize;
+  }
+
+  if(!wallets.length){
+   customerWallets=[];
+   document.getElementById("customerWalletCount").textContent="0";
+   document.getElementById("customerWalletTotal").textContent="0 ج.س";
+   renderCustomerWallets();
+   return;
+  }
+
+  const userIds=[...new Set(wallets.map(w=>w.user_id).filter(Boolean))];
+  let profiles=[];
+
+  // جلب بيانات أصحاب المحافظ على دفعات
+  for(let i=0;i<userIds.length;i+=200){
+   const ids=userIds.slice(i,i+200);
+
+   const {data,error}=await supabaseClient
+    .from("profiles")
+    .select("id,full_name,wallet_number")
+    .in("id",ids);
+
+   if(error)throw error;
+   profiles=profiles.concat(data||[]);
+  }
+
+  const profileMap=new Map(
+   profiles.map(p=>[String(p.id),p])
+  );
+
+  customerWallets=wallets.map(w=>{
+   const profile=profileMap.get(String(w.user_id))||{};
+
+   return {
+    user_id:w.user_id,
+    full_name:profile.full_name||"اسم غير متوفر",
+    wallet_number:profile.wallet_number,
+    balance:Number(w.balance||0)
+   };
+  });
+
+  document.getElementById("customerWalletCount").textContent=
+   customerWallets.length.toLocaleString("en-US");
+
+  const total=customerWallets.reduce((sum,w)=>sum+w.balance,0);
+
+  document.getElementById("customerWalletTotal").textContent=
+   total.toLocaleString("en-US")+" ج.س";
+
+  renderCustomerWallets();
+
+ }catch(error){
+  customerWallets=[];
+
+  box.innerHTML=
+   '<div class="empty">تعذر تحميل محافظ العملاء: '+
+   escapeHtml(error.message)+
+   '</div>';
+
+  showError("تعذر تحميل المحافظ: "+error.message);
+ }
+}
+
+function renderCustomerWallets(list=customerWallets){
+ const box=document.getElementById("customerWalletsContainer");
+
+ if(!list.length){
+  box.innerHTML='<div class="empty">لا توجد محافظ مطابقة للبحث.</div>';
+  return;
+ }
+
+ let html=`
+  <div class="wallet-table-wrap">
+   <table class="wallet-table">
+    <thead>
+     <tr>
+      <th>صاحب المحفظة</th>
+      <th>رقم المحفظة</th>
+      <th>الرصيد</th>
+     </tr>
+    </thead>
+    <tbody>
+ `;
+
+ list.forEach(w=>{
+  const walletNumber=
+   w.wallet_number!==null&&w.wallet_number!==undefined
+    ?String(w.wallet_number)
+    :"غير متوفر";
+
+  html+=`
+   <tr>
+    <td><span class="wallet-user-name">${escapeHtml(w.full_name)}</span></td>
+    <td><span class="wallet-number">${escapeHtml(walletNumber)}</span></td>
+    <td><span class="wallet-balance">${w.balance.toLocaleString("en-US")} ج.س</span></td>
+   </tr>
+  `;
+ });
+
+ html+=`
+    </tbody>
+   </table>
+  </div>
+ `;
+
+ box.innerHTML=html;
+}
+
+function filterCustomerWallets(){
+ const search=document.getElementById("walletSearch").value.trim().toLowerCase();
+
+ const filtered=customerWallets.filter(w=>{
+  const name=String(w.full_name||"").toLowerCase();
+  const number=String(w.wallet_number??"").toLowerCase();
+
+  return name.includes(search)||number.includes(search);
+ });
+
+ renderCustomerWallets(filtered);
 }
 
 function statusLabel(s,kind){
  if(s==="admin_cancelled")return ["ملغي إداريًا","admin-cancelled"];
+
  if(kind==="topup"){
   if(s==="pending")return ["قيد المراجعة","pending"];
   if(s==="approved")return ["مكتمل","completed"];
   return [s||"غير محدد",""];
  }
- const map={pending:["جديد","pending"],processing:["جاري التنفيذ","processing"],completed:["مكتمل","completed"],rejected:["مرفوض","rejected"]};
+
+ const map={
+  pending:["جديد","pending"],
+  processing:["جاري التنفيذ","processing"],
+  completed:["مكتمل","completed"],
+  rejected:["مرفوض","rejected"]
+ };
+
  return map[s]||[s||"غير محدد",""];
 }
 
@@ -347,29 +599,50 @@ function statusLabel(s,kind){
 async function loadTopups(){
  const box=document.getElementById("topupsContainer");
  box.innerHTML='<div class="loading">جاري تحميل الطلبات...</div>';
+
  const {data,error}=await supabaseClient.from("topup_requests")
  .select("id,request_number,user_id,amount,payment_method,sender_name,sender_phone,proof_url,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
  .order("created_at",{ascending:false});
- if(error){box.innerHTML='<div class="empty">تعذر تحميل طلبات الشحن: '+escapeHtml(error.message)+'</div>';return;}
+
+ if(error){
+  box.innerHTML='<div class="empty">تعذر تحميل طلبات الشحن: '+escapeHtml(error.message)+'</div>';
+  return;
+ }
+
  allTopups=data||[];
+
  const pending=allTopups.filter(x=>x.status==="pending");
  document.getElementById("pendingCount").textContent=pending.length;
- document.getElementById("pendingAmount").textContent=pending.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-US")+" ج.س";
+
+ document.getElementById("pendingAmount").textContent=
+  pending.reduce((s,x)=>s+Number(x.amount||0),0).toLocaleString("en-US")+" ج.س";
+
  renderTopups();
 }
+
 function filterTopups(status,btn){
  currentTopupFilter=status;
  document.querySelectorAll("#topupTabs button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");renderTopups();
+ btn.classList.add("active");
+ renderTopups();
 }
+
 function renderTopups(){
  const box=document.getElementById("topupsContainer");
  const data=allTopups.filter(x=>x.status===currentTopupFilter);
- if(!data.length){box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';return;}
+
+ if(!data.length){
+  box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';
+  return;
+ }
+
  box.innerHTML="";
+
  data.forEach(x=>{
   const [label,cls]=statusLabel(x.status,"topup");
-  const c=document.createElement("div");c.className="card";
+  const c=document.createElement("div");
+  c.className="card";
+
   c.innerHTML=`
    <div class="row"><div class="info">
     <h3>طلب شحن #${escapeHtml(x.request_number||x.id)}</h3>
@@ -386,56 +659,109 @@ function renderTopups(){
     ${x.proof_url?`<button class="view" onclick='showProof(${JSON.stringify(x.proof_url)})'>مشاهدة الإيصال</button>`:""}
     ${x.status==="pending"?`<button class="approve" onclick="approveTopup('${x.id}')">اعتماد الشحن</button><button class="admin-cancel" onclick="cancelTopup('${x.id}')">إلغاء</button>`:""}
    </div>`;
+
   box.appendChild(c);
  });
 }
+
 async function approveTopup(id){
  if(!confirm("هل أنت متأكد من اعتماد طلب الشحن؟ سيتم إضافة المبلغ إلى محفظة العميل."))return;
+
  const {error}=await supabaseClient.rpc("approve_topup_request",{p_request_id:id});
- if(error){showError("تعذر اعتماد الشحن: "+error.message);return;}
- showSuccess("تم اعتماد الشحن وإضافة الرصيد.");await loadTopups();
+
+ if(error){
+  showError("تعذر اعتماد الشحن: "+error.message);
+  return;
+ }
+
+ showSuccess("تم اعتماد الشحن وإضافة الرصيد.");
+ await loadTopups();
 }
+
 async function cancelTopup(id){
  if(!confirm("تأكيد إلغاء طلب شحن المحفظة؟ لن تتم إضافة أي مبلغ إلى محفظة العميل."))return;
+
  const reason=prompt("اكتب سبب الإلغاء الإداري:");
  if(reason===null)return;
- if(!reason.trim()){showError("يجب كتابة سبب الإلغاء.");return;}
- const payload={status:"admin_cancelled",admin_cancel_reason:reason.trim(),admin_cancelled_at:new Date().toISOString(),admin_cancelled_by:currentUser.id};
- const {data,error}=await supabaseClient.from("topup_requests").update(payload).eq("id",id).eq("status","pending").select("id").maybeSingle();
- if(error){showError("تعذر إلغاء طلب الشحن: "+error.message);return;}
- if(!data){showError("لم يتم إلغاء الطلب. ربما تغيرت حالته أو لا تملك صلاحية التعديل.");return;}
- showSuccess("تم إلغاء طلب الشحن. لم تتم أي حركة مالية.");await loadTopups();
+ if(!reason.trim()){
+  showError("يجب كتابة سبب الإلغاء.");
+  return;
+ }
+
+ const payload={
+  status:"admin_cancelled",
+  admin_cancel_reason:reason.trim(),
+  admin_cancelled_at:new Date().toISOString(),
+  admin_cancelled_by:currentUser.id
+ };
+
+ const {data,error}=await supabaseClient.from("topup_requests")
+ .update(payload).eq("id",id).eq("status","pending").select("id").maybeSingle();
+
+ if(error){
+  showError("تعذر إلغاء طلب الشحن: "+error.message);
+  return;
+ }
+
+ if(!data){
+  showError("لم يتم إلغاء الطلب. ربما تغيرت حالته أو لا تملك صلاحية التعديل.");
+  return;
+ }
+
+ showSuccess("تم إلغاء طلب الشحن. لم تتم أي حركة مالية.");
+ await loadTopups();
 }
 
 /* طلبات الشراء */
 async function loadOrders(){
  const box=document.getElementById("ordersContainer");
  box.innerHTML='<div class="loading">جاري تحميل الطلبات...</div>';
+
  const {data,error}=await supabaseClient.from("orders")
  .select("id,order_number,user_id,product_name,game_key,quantity,unit_price,total_price,player_id,account_info,contact_phone,status,admin_note,admin_cancel_reason,admin_cancelled_at,created_at")
  .order("created_at",{ascending:false});
- if(error){box.innerHTML='<div class="empty">تعذر تحميل طلبات الشراء: '+escapeHtml(error.message)+'</div>';return;}
+
+ if(error){
+  box.innerHTML='<div class="empty">تعذر تحميل طلبات الشراء: '+escapeHtml(error.message)+'</div>';
+  return;
+ }
+
  allOrders=data||[];
  document.getElementById("ordersCount").textContent=allOrders.length;
  renderOrders();
 }
+
 function filterOrders(status,btn){
  currentOrderFilter=status;
  document.querySelectorAll("#orderTabs button").forEach(b=>b.classList.remove("active"));
- btn.classList.add("active");renderOrders();
+ btn.classList.add("active");
+ renderOrders();
 }
+
 function renderOrders(){
  const box=document.getElementById("ordersContainer");
  const data=currentOrderFilter==="all"?allOrders:allOrders.filter(x=>x.status===currentOrderFilter);
- if(!data.length){box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';return;}
+
+ if(!data.length){
+  box.innerHTML='<div class="empty">لا توجد طلبات في هذا القسم</div>';
+  return;
+ }
+
  box.innerHTML="";
+
  data.forEach(x=>{
   const [label,cls]=statusLabel(x.status,"order");
-  const c=document.createElement("div");c.className="card";
+  const c=document.createElement("div");
+  c.className="card";
+
   let account={};
+
   try{
    account=typeof x.account_info==="string"?JSON.parse(x.account_info||"{}"):(x.account_info||{});
-  }catch(e){account={};}
+  }catch(e){
+   account={};
+  }
+
   const details=[
    ["نوع الشحن",account.account_type],
    ["طريقة الطلب",account.delivery_method],
@@ -445,8 +771,12 @@ function renderOrders(){
    ["رقم التواصل",x.contact_phone||account.contact_phone||account.phone],
    ["ID اللاعب",x.player_id||account.player_id]
   ];
-  const detailsHtml=details.filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
-   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`).join("");
+
+  const detailsHtml=details
+   .filter(item=>item[1]!==null&&item[1]!==undefined&&String(item[1]).trim()!=="")
+   .map(item=>`<p><b>${escapeHtml(item[0])}:</b> ${escapeHtml(item[1])}</p>`)
+   .join("");
+
   c.innerHTML=`
    <div class="info">
     <h3>طلب شراء #${escapeHtml(x.order_number||x.id)}</h3>
@@ -465,55 +795,115 @@ function renderOrders(){
     ${x.status==="processing"?`<button class="approve" onclick="updateOrder('${x.id}','completed')">إكمال الطلب وتسليم الكود</button>`:""}
     ${["pending","processing"].includes(x.status)?`<button class="admin-cancel" onclick="adminCancelOrder('${x.id}')">إلغاء إداري واسترداد المبلغ</button>`:""}
    </div>`;
+
   box.appendChild(c);
  });
 }
 
-/* مهم: إكمال الطلب من خلال RPC حتى يتم تسليم الكود أو خصم الكمية */
+/* إكمال الطلب من خلال RPC */
 async function updateOrder(id,status){
  if(status==="completed"){
   if(!confirm("تأكيد إكمال الطلب؟ سيتم تسليم الأكواد المحجوزة للعميل أو تثبيت خصم الكمية."))return;
+
   const {data,error}=await supabaseClient.rpc("admin_complete_order",{p_order_id:id});
-  if(error){showError("تعذر إكمال الطلب: "+error.message);return;}
-  if(data&&data.success===false){showError(data.message||"لم تتم عملية إكمال الطلب.");return;}
+
+  if(error){
+   showError("تعذر إكمال الطلب: "+error.message);
+   return;
+  }
+
+  if(data&&data.success===false){
+   showError(data.message||"لم تتم عملية إكمال الطلب.");
+   return;
+  }
+
   showSuccess("تم إكمال الطلب وتثبيت حركة المخزون.");
   await Promise.all([loadOrders(),loadInventory()]);
   return;
  }
- const {data,error}=await supabaseClient.from("orders").update({status,updated_at:new Date().toISOString()})
+
+ const {data,error}=await supabaseClient.from("orders")
+ .update({status,updated_at:new Date().toISOString()})
  .eq("id",id).eq("status","pending").select("id").maybeSingle();
- if(error){showError("تعذر تحديث حالة الطلب: "+error.message);return;}
- if(!data){showError("لم يتم تحديث الطلب. ربما تغيرت حالته.");return;}
- showSuccess("تم تحويل الطلب إلى قيد التنفيذ.");await loadOrders();
+
+ if(error){
+  showError("تعذر تحديث حالة الطلب: "+error.message);
+  return;
+ }
+
+ if(!data){
+  showError("لم يتم تحديث الطلب. ربما تغيرت حالته.");
+  return;
+ }
+
+ showSuccess("تم تحويل الطلب إلى قيد التنفيذ.");
+ await loadOrders();
 }
 
 /* الرفض: تحرير المخزون دون استرداد المبلغ */
 async function rejectOrder(id){
  const reason=prompt("اكتب سبب رفض الطلب:");
  if(reason===null)return;
- if(!reason.trim()){showError("يجب كتابة سبب الرفض.");return;}
+ if(!reason.trim()){
+  showError("يجب كتابة سبب الرفض.");
+  return;
+ }
+
  if(!confirm("تأكيد رفض الطلب؟ سيتم تحرير الكود أو الكمية المحجوزة، ولن يتم استرداد المبلغ."))return;
+
  const {data,error}=await supabaseClient.rpc("admin_reject_order",{
   p_order_id:id,
   p_reason:reason.trim()
  });
- if(error){showError("تعذر رفض الطلب: "+error.message);return;}
- if(data&&data.success===false){showError(data.message||"لم تتم عملية الرفض.");return;}
+
+ if(error){
+  showError("تعذر رفض الطلب: "+error.message);
+  return;
+ }
+
+ if(data&&data.success===false){
+  showError(data.message||"لم تتم عملية الرفض.");
+  return;
+ }
+
  showSuccess("تم رفض الطلب وتحرير المخزون دون استرداد المبلغ.");
  await Promise.all([loadOrders(),loadInventory()]);
 }
+
 async function adminCancelOrder(id){
  if(!confirm("تأكيد الإلغاء الإداري؟ سيتم إعادة قيمة الطلب إلى محفظة العميل."))return;
+
  const reason=prompt("اكتب سبب الإلغاء الإداري:");
  if(reason===null)return;
- if(!reason.trim()){showError("يجب كتابة سبب الإلغاء.");return;}
- const {data,error}=await supabaseClient.rpc("admin_cancel_order",{p_order_id:id,p_reason:reason.trim()});
- if(error){showError("تعذر إلغاء الطلب واسترداد المبلغ: "+error.message);return;}
- if(data&&data.success===false){showError(data.message||"لم تتم عملية الإلغاء.");return;}
- const refund=data?.refund_amount,balance=data?.new_balance;
- showSuccess("تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
- (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
- (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":""));
+ if(!reason.trim()){
+  showError("يجب كتابة سبب الإلغاء.");
+  return;
+ }
+
+ const {data,error}=await supabaseClient.rpc("admin_cancel_order",{
+  p_order_id:id,
+  p_reason:reason.trim()
+ });
+
+ if(error){
+  showError("تعذر إلغاء الطلب واسترداد المبلغ: "+error.message);
+  return;
+ }
+
+ if(data&&data.success===false){
+  showError(data.message||"لم تتم عملية الإلغاء.");
+  return;
+ }
+
+ const refund=data?.refund_amount;
+ const balance=data?.new_balance;
+
+ showSuccess(
+  "تم إلغاء الطلب وإرجاع المبلغ إلى محفظة العميل."+
+  (refund!==undefined?" قيمة الاسترداد: "+Number(refund).toLocaleString("en-US")+" ج.س.":"")+
+  (balance!==undefined?" الرصيد الجديد: "+Number(balance).toLocaleString("en-US")+" ج.س.":"")
+ );
+
  await Promise.all([loadOrders(),loadInventory()]);
 }
 
@@ -521,14 +911,21 @@ async function adminCancelOrder(id){
 async function loadProducts(){
  const box=document.getElementById("productsContainer");
  box.innerHTML='<div class="loading">جاري تحميل المنتجات...</div>';
+
  const {data,error}=await supabaseClient.from("products")
  .select("id,game_key,name,description,price,active,delivery_method,image_url")
  .order("game_key",{ascending:true}).order("id",{ascending:true});
- if(error){box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';return;}
+
+ if(error){
+  box.innerHTML='<div class="empty">تعذر تحميل المنتجات: '+escapeHtml(error.message)+'</div>';
+  return;
+ }
+
  adminProducts=data||[];
  renderAdminProducts(adminProducts);
  fillInventoryProductSelect();
 }
+
 function getAdminImageUrl(value){
  const v=String(value||"").trim();
  if(!v)return "";
@@ -536,183 +933,300 @@ function getAdminImageUrl(value){
  if(v.startsWith("//"))return location.protocol+v;
  return "https://raw.githubusercontent.com/katro-anime/katro_shop/main/"+v.replace(/^\/+/,"");
 }
+
 function renderAdminProducts(products){
  const box=document.getElementById("productsContainer");
- if(!products.length){box.innerHTML='<div class="empty">لا توجد منتجات مطابقة.</div>';return;}
+
+ if(!products.length){
+  box.innerHTML='<div class="empty">لا توجد منتجات مطابقة.</div>';
+  return;
+ }
+
  box.innerHTML="";
+
  products.forEach(p=>{
-  const c=document.createElement("div");c.className="card price-item";
-  const info=document.createElement("div");info.className="price-product-info";
-  const h=document.createElement("h3");h.textContent=p.name||("منتج #"+p.id);
+  const c=document.createElement("div");
+  c.className="card price-item";
+
+  const info=document.createElement("div");
+  info.className="price-product-info";
+
+  const h=document.createElement("h3");
+  h.textContent=p.name||("منتج #"+p.id);
+
   const d=document.createElement("p");
   d.textContent="القسم: "+(p.game_key||"غير محدد")+" | الحالة: "+(p.active?"متاح":"غير نشط")+(p.description?" | "+p.description:"");
+
   info.append(h,d);
+
   const wrap=document.createElement("div");
   const input=document.createElement("input");
-  input.className="price-input";input.type="number";input.min="0";input.step="0.01";
-  input.id="product-price-"+p.id;input.value=p.price??"";
+
+  input.className="price-input";
+  input.type="number";
+  input.min="0";
+  input.step="0.01";
+  input.id="product-price-"+p.id;
+  input.value=p.price??"";
+
   wrap.appendChild(input);
+
   const btn=document.createElement("button");
-  btn.className="save-price";btn.textContent="حفظ السعر";
+  btn.className="save-price";
+  btn.textContent="حفظ السعر";
   btn.onclick=()=>saveProductPrice(p.id);
-  const delivery=document.createElement("div");delivery.className="delivery-tools";
+
+  const delivery=document.createElement("div");
+  delivery.className="delivery-tools";
+
   const deliveryWrap=document.createElement("div");
   const label=document.createElement("label");
   label.htmlFor="product-delivery-"+p.id;
   label.textContent="طريقة تنفيذ الطلب لهذا المنتج";
+
   const select=document.createElement("select");
-  select.className="delivery-select";select.id="product-delivery-"+p.id;
+  select.className="delivery-select";
+  select.id="product-delivery-"+p.id;
+
   DELIVERY_METHODS.forEach(method=>{
    const option=document.createElement("option");
-   option.value=method.value;option.textContent=method.label;select.appendChild(option);
+   option.value=method.value;
+   option.textContent=method.label;
+   select.appendChild(option);
   });
+
   select.value=DELIVERY_METHODS.some(m=>m.value===p.delivery_method)?p.delivery_method:"auto";
+
   deliveryWrap.append(label,select);
+
   const save=document.createElement("button");
-  save.className="save-method";save.textContent="حفظ طريقة الطلب";
+  save.className="save-method";
+  save.textContent="حفظ طريقة الطلب";
   save.onclick=()=>saveProductDeliveryMethod(p.id);
+
   delivery.append(deliveryWrap,save);
-  const imageTools=document.createElement("div");imageTools.className="image-tools";
+
+  const imageTools=document.createElement("div");
+  imageTools.className="image-tools";
+
   const imageWrap=document.createElement("div");
   const imageLabel=document.createElement("label");
+
   imageLabel.htmlFor="product-image-"+p.id;
   imageLabel.textContent="رابط غلاف المنتج أو اسم ملف الصورة";
+
   const imageInput=document.createElement("input");
-  imageInput.className="image-url";imageInput.type="text";
+  imageInput.className="image-url";
+  imageInput.type="text";
   imageInput.id="product-image-"+p.id;
   imageInput.placeholder="مثال: free_fire.png";
   imageInput.value=p.image_url||"";
+
   imageWrap.append(imageLabel,imageInput);
+
   const preview=document.createElement("img");
-  preview.className="image-preview";preview.alt="معاينة الغلاف";
+  preview.className="image-preview";
+  preview.alt="معاينة الغلاف";
   preview.src=getAdminImageUrl(p.image_url);
+
   preview.onerror=()=>{
    preview.onerror=null;
    preview.src="data:image/svg+xml;charset=UTF-8,"+
     encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#edf5ff"/><text x="50%" y="50%" text-anchor="middle" fill="#168bff" font-size="18">لا توجد معاينة</text></svg>');
   };
+
   imageInput.addEventListener("input",()=>{
-   preview.onerror=null;preview.src=getAdminImageUrl(imageInput.value);
+   preview.onerror=null;
+   preview.src=getAdminImageUrl(imageInput.value);
   });
+
   const imageSave=document.createElement("button");
-  imageSave.className="save-image";imageSave.textContent="حفظ الغلاف";
+  imageSave.className="save-image";
+  imageSave.textContent="حفظ الغلاف";
   imageSave.onclick=()=>saveProductImage(p.id);
+
   imageTools.append(imageWrap,preview,imageSave);
   c.append(info,wrap,btn,delivery,imageTools);
   box.appendChild(c);
  });
 }
+
 function filterProducts(){
  const t=document.getElementById("productSearch").value.trim().toLowerCase();
+
  renderAdminProducts(adminProducts.filter(p=>
   String(p.name||"").toLowerCase().includes(t)||
   String(p.game_key||"").toLowerCase().includes(t)||
   String(p.id).includes(t)
  ));
 }
+
 async function saveProductPrice(id){
  const input=document.getElementById("product-price-"+id);
- const raw=input.value.trim(),price=Number(raw);
+ const raw=input.value.trim();
+ const price=Number(raw);
+
  if(raw===""||!Number.isFinite(price)||price<0){
-  showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");input.focus();return;
+  showError("أدخل سعراً صحيحاً يساوي صفراً أو أكثر.");
+  input.focus();
+  return;
  }
+
  const btn=input.closest(".price-item").querySelector(".save-price");
- btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+ btn.disabled=true;
+ btn.textContent="جارٍ الحفظ...";
+
  try{
-  const {data,error}=await supabaseClient.from("products").update({price}).eq("id",id).select("id,price").maybeSingle();
+  const {data,error}=await supabaseClient.from("products")
+   .update({price}).eq("id",id).select("id,price").maybeSingle();
+
   if(error)throw error;
   if(!data)throw new Error("لم يتم تحديث المنتج. تحقق من صلاحيات RLS.");
+
   const p=adminProducts.find(x=>String(x.id)===String(id));
   if(p)p.price=data.price;
-  input.value=data.price;showSuccess("تم تحديث سعر المنتج بنجاح.");
- }catch(e){showError("تعذر تحديث السعر: "+e.message);}
- finally{btn.disabled=false;btn.textContent="حفظ السعر";}
+
+  input.value=data.price;
+  showSuccess("تم تحديث سعر المنتج بنجاح.");
+
+ }catch(e){
+  showError("تعذر تحديث السعر: "+e.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="حفظ السعر";
+ }
 }
+
 async function saveProductImage(id){
  const input=document.getElementById("product-image-"+id);
  if(!input)return;
+
  const imageUrl=input.value.trim();
  const btn=input.closest(".image-tools").querySelector("button");
- btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+
+ btn.disabled=true;
+ btn.textContent="جارٍ الحفظ...";
+
  try{
-  const {data,error}=await supabaseClient.from("products").update({image_url:imageUrl||null}).eq("id",id).select("id,image_url").maybeSingle();
+  const {data,error}=await supabaseClient.from("products")
+   .update({image_url:imageUrl||null}).eq("id",id)
+   .select("id,image_url").maybeSingle();
+
   if(error)throw error;
   if(!data)throw new Error("لم يتم حفظ الغلاف. تحقق من صلاحيات RLS.");
+
   const p=adminProducts.find(x=>String(x.id)===String(id));
   if(p)p.image_url=data.image_url;
+
   showSuccess("تم حفظ غلاف المنتج بنجاح.");
- }catch(e){showError("تعذر حفظ الغلاف: "+e.message);}
- finally{btn.disabled=false;btn.textContent="حفظ الغلاف";}
+
+ }catch(e){
+  showError("تعذر حفظ الغلاف: "+e.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="حفظ الغلاف";
+ }
 }
+
 async function saveProductDeliveryMethod(id){
  const select=document.getElementById("product-delivery-"+id);
  if(!select)return;
+
  const method=select.value;
  const btn=select.closest(".delivery-tools").querySelector("button");
- btn.disabled=true;btn.textContent="جارٍ الحفظ...";
+
+ btn.disabled=true;
+ btn.textContent="جارٍ الحفظ...";
+
  try{
-  const {data,error}=await supabaseClient.from("products").update({delivery_method:method}).eq("id",id).select("id,delivery_method").maybeSingle();
+  const {data,error}=await supabaseClient.from("products")
+   .update({delivery_method:method}).eq("id",id)
+   .select("id,delivery_method").maybeSingle();
+
   if(error)throw error;
   if(!data)throw new Error("لم يتم حفظ طريقة الطلب. تحقق من صلاحيات RLS.");
+
   const p=adminProducts.find(x=>String(x.id)===String(id));
   if(p)p.delivery_method=data.delivery_method;
+
   showSuccess("تم حفظ طريقة الطلب لهذا المنتج بنجاح.");
- }catch(e){showError("تعذر حفظ طريقة الطلب: "+e.message);}
- finally{btn.disabled=false;btn.textContent="حفظ طريقة الطلب";}
+
+ }catch(e){
+  showError("تعذر حفظ طريقة الطلب: "+e.message);
+ }finally{
+  btn.disabled=false;
+  btn.textContent="حفظ طريقة الطلب";
+ }
 }
 
 /* إدارة المخزن */
 function fillInventoryProductSelect(){
  const select=document.getElementById("inventoryProduct");
  const oldValue=select.value;
+
  select.innerHTML='<option value="">اختر المنتج</option>';
+
  adminProducts.forEach(p=>{
   const option=document.createElement("option");
   option.value=p.id;
   option.textContent=(p.name||"منتج")+" (#"+p.id+")";
   select.appendChild(option);
  });
+
  if(oldValue&&adminProducts.some(p=>String(p.id)===String(oldValue))){
   select.value=oldValue;
  }else if(adminProducts.length){
   select.value=String(adminProducts[0].id);
  }
 }
+
 async function loadInventory(){
  if(!adminProducts.length){
   await loadProducts();
   if(!adminProducts.length)return;
  }
+
  const [settingsResult,stockResult,codesResult]=await Promise.all([
   supabaseClient.from("inventory_settings").select("product_id,inventory_type,low_stock_threshold,enabled"),
   supabaseClient.from("inventory_stock").select("product_id,on_hand,reserved"),
   supabaseClient.from("inventory_codes").select("product_id,status")
  ]);
+
  const errors=[settingsResult.error,stockResult.error,codesResult.error].filter(Boolean);
+
  if(errors.length){
   showError("تعذر تحميل بيانات المخزن: "+errors.map(e=>e.message).join(" | "));
   return;
  }
+
  inventorySettings=settingsResult.data||[];
  inventoryStocks=stockResult.data||[];
  inventoryCodes=codesResult.data||[];
+
  fillInventoryProductSelect();
  await loadInventoryDetails();
 }
+
 async function loadInventoryDetails(){
  const id=document.getElementById("inventoryProduct").value;
  const details=document.getElementById("inventoryDetails");
  const codeTools=document.getElementById("inventoryCodeTools");
  const quantityTools=document.getElementById("inventoryQuantityTools");
+
  if(!id){
   details.textContent="اختر منتجاً لعرض بيانات مخزونه.";
-  codeTools.style.display="none";quantityTools.style.display="none";return;
+  codeTools.style.display="none";
+  quantityTools.style.display="none";
+  return;
  }
+
  const setting=inventorySettings.find(x=>String(x.product_id)===String(id));
  const stock=inventoryStocks.find(x=>String(x.product_id)===String(id));
  const type=setting?.inventory_type||"none";
+
  document.getElementById("inventoryType").value=type;
  document.getElementById("inventoryThreshold").value=setting?.low_stock_threshold??5;
+
  codeTools.style.display=type==="codes"?"block":"none";
  quantityTools.style.display=type==="quantity"?"block":"none";
 
@@ -720,14 +1234,18 @@ async function loadInventoryDetails(){
  const available=codes.filter(x=>x.status==="available").length;
  const reserved=codes.filter(x=>x.status==="reserved").length;
  const delivered=codes.filter(x=>x.status==="delivered").length;
+
  const onHand=Number(stock?.on_hand||0);
  const stockReserved=Number(stock?.reserved||0);
  const low=type==="codes"?available:Number(onHand-stockReserved);
  const threshold=Number(setting?.low_stock_threshold??5);
+
  const lowMessage=type!=="none"&&low<=threshold
   ?'<div class="inventory-warning">تنبيه: المخزون وصل إلى حد التنبيه أو أقل. المتاح حالياً: '+low+'</div>'
   :"";
+
  let summary="";
+
  if(type==="codes"){
   summary=`
    <div class="inventory-stats">
@@ -747,6 +1265,7 @@ async function loadInventoryDetails(){
  }else{
   summary='<p>هذا المنتج لا يستخدم مخزوناً تلقائياً، ويتم تنفيذ طلباته يدوياً.</p>';
  }
+
  details.innerHTML=`
   <b>نوع المخزن:</b> ${type==="codes"?"مخزن أكواد":type==="quantity"?"مخزن كميات":"بدون مخزون"}<br>
   <b>حالة إعداد المخزن:</b> ${setting?(setting.enabled?"مفعّل":"معطّل"):"لم يتم إنشاء إعداد لهذا المنتج بعد"}
@@ -754,22 +1273,28 @@ async function loadInventoryDetails(){
 
  if(type==="codes"){
   const list=codes.slice().sort((a,b)=>String(b.status).localeCompare(String(a.status)));
+
   if(list.length){
-   const ids=list.map(x=>x);
    const {data:fullCodes,error}=await supabaseClient.from("inventory_codes")
     .select("id,code,status,created_at")
     .eq("product_id",id).order("created_at",{ascending:false}).limit(100);
+
    if(error){
     details.innerHTML+='<p style="color:#bd2525">تعذر تحميل قائمة الأكواد: '+escapeHtml(error.message)+'</p>';
    }else{
     let html='<div class="inventory-list">';
+
     (fullCodes||[]).forEach(x=>{
      const status=x.status==="available"?"متاح":x.status==="reserved"?"محجوز":"تم التسليم";
      const cls=x.status==="available"?"code-available":x.status==="reserved"?"code-reserved":"code-delivered";
+
      html+=`<div class="inventory-code"><span>${escapeHtml(x.code)}</span><b class="${cls}">${status}</b></div>`;
     });
+
     html+='</div>';
+
     if(list.length>100)html+='<p class="price-note">يتم عرض آخر 100 كود فقط في هذه القائمة.</p>';
+
     details.innerHTML+=html;
    }
   }else{
@@ -777,60 +1302,123 @@ async function loadInventoryDetails(){
   }
  }
 }
+
 async function saveInventoryType(){
  const id=document.getElementById("inventoryProduct").value;
  const type=document.getElementById("inventoryType").value;
  const threshold=Number(document.getElementById("inventoryThreshold").value);
- if(!id){showError("اختر المنتج أولاً.");return;}
- if(!Number.isInteger(threshold)||threshold<0){showError("أدخل حد تنبيه صحيحاً.");return;}
+
+ if(!id){
+  showError("اختر المنتج أولاً.");
+  return;
+ }
+
+ if(!Number.isInteger(threshold)||threshold<0){
+  showError("أدخل حد تنبيه صحيحاً.");
+  return;
+ }
+
  if(!confirm("تأكيد حفظ نوع مخزن هذا المنتج؟ تأكد من اختيار النوع الصحيح قبل إضافة المخزون."))return;
+
  const {data,error}=await supabaseClient.rpc("admin_set_inventory_type",{
   p_product_id:Number(id),
   p_inventory_type:type,
   p_low_stock_threshold:threshold
  });
- if(error){showError("تعذر حفظ نوع المخزن: "+error.message);return;}
- if(data&&data.success===false){showError(data.message||"لم يتم حفظ إعداد المخزن.");return;}
+
+ if(error){
+  showError("تعذر حفظ نوع المخزن: "+error.message);
+  return;
+ }
+
+ if(data&&data.success===false){
+  showError(data.message||"لم يتم حفظ إعداد المخزن.");
+  return;
+ }
+
  showSuccess("تم حفظ إعداد مخزن المنتج.");
  await loadInventory();
 }
+
 async function addInventoryCodes(){
  const id=document.getElementById("inventoryProduct").value;
  const input=document.getElementById("inventoryCodesInput");
  const codes=input.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
- if(!id){showError("اختر المنتج أولاً.");return;}
- if(!codes.length){showError("أدخل كوداً واحداً على الأقل.");return;}
- if(codes.length>5000){showError("الحد الأقصى 5000 كود في العملية الواحدة.");return;}
+
+ if(!id){
+  showError("اختر المنتج أولاً.");
+  return;
+ }
+
+ if(!codes.length){
+  showError("أدخل كوداً واحداً على الأقل.");
+  return;
+ }
+
+ if(codes.length>5000){
+  showError("الحد الأقصى 5000 كود في العملية الواحدة.");
+  return;
+ }
+
  if(!confirm("تأكيد إضافة "+codes.length+" كود إلى مخزن هذا المنتج؟"))return;
+
  const {data,error}=await supabaseClient.rpc("admin_add_inventory_codes",{
   p_product_id:Number(id),
   p_codes:codes
  });
- if(error){showError("تعذرت إضافة الأكواد: "+error.message);return;}
- if(data&&data.success===false){showError(data.message||"لم تتم إضافة الأكواد.");return;}
+
+ if(error){
+  showError("تعذرت إضافة الأكواد: "+error.message);
+  return;
+ }
+
+ if(data&&data.success===false){
+  showError(data.message||"لم تتم إضافة الأكواد.");
+  return;
+ }
+
  input.value="";
  showSuccess("تم إرسال الأكواد إلى المخزن بنجاح.");
  await loadInventory();
 }
+
 async function adjustInventoryStock(){
  const id=document.getElementById("inventoryProduct").value;
  const deltaRaw=document.getElementById("inventoryDelta").value.trim();
  const delta=Number(deltaRaw);
  const note=document.getElementById("inventoryNote").value.trim();
- if(!id){showError("اختر المنتج أولاً.");return;}
- if(deltaRaw===""||!Number.isInteger(delta)||delta===0){
-  showError("أدخل كمية صحيحة غير صفرية. استخدم رقماً موجباً للإضافة أو سالباً للخصم.");return;
+
+ if(!id){
+  showError("اختر المنتج أولاً.");
+  return;
  }
+
+ if(deltaRaw===""||!Number.isInteger(delta)||delta===0){
+  showError("أدخل كمية صحيحة غير صفرية. استخدم رقماً موجباً للإضافة أو سالباً للخصم.");
+  return;
+ }
+
  if(!confirm((delta>0?"إضافة ":"خصم ")+Math.abs(delta)+" من مخزون المنتج؟"))return;
+
  const {data,error}=await supabaseClient.rpc("admin_adjust_inventory_stock",{
   p_product_id:Number(id),
   p_delta:delta,
   p_note:note||null
  });
- if(error){showError("تعذر تعديل المخزون: "+error.message);return;}
- if(data&&data.success===false){showError(data.message||"لم تتم حركة المخزون.");return;}
+
+ if(error){
+  showError("تعذر تعديل المخزون: "+error.message);
+  return;
+ }
+
+ if(data&&data.success===false){
+  showError(data.message||"لم تتم حركة المخزون.");
+  return;
+ }
+
  document.getElementById("inventoryDelta").value="";
  document.getElementById("inventoryNote").value="";
+
  showSuccess("تم تسجيل حركة المخزون بنجاح.");
  await loadInventory();
 }
@@ -838,6 +1426,7 @@ async function adjustInventoryStock(){
 /* وظائف عامة */
 async function loadAll(){
  if(!await checkAdmin())return;
+
  await Promise.all([
   loadStatistics(),
   loadTopups(),
@@ -845,18 +1434,22 @@ async function loadAll(){
   loadProducts()
  ]);
 }
+
 function showProof(url){
  document.getElementById("proofImage").src=url;
  document.getElementById("proofModal").style.display="flex";
 }
+
 function closeProof(){
  document.getElementById("proofModal").style.display="none";
  document.getElementById("proofImage").src="";
 }
+
 async function logout(){
  await supabaseClient.auth.signOut();
  location.href="login.html";
 }
+
 document.addEventListener("DOMContentLoaded",loadAll);
 </script>
 </body>
