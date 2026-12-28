@@ -4,7 +4,7 @@
 
   style.textContent = `
     #katro-footer {
-      background: #101827;
+      background: #ffffff;
       color: #fff;
       margin-top: 45px;
       border-top: 3px solid #168bff;
