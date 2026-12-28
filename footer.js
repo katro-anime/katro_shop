@@ -1,4 +1,3 @@
-
 (() => {
   if (document.getElementById("katro-footer")) return;
 
