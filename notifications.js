@@ -28,7 +28,7 @@
   const root = document.createElement("div");
   root.id = "katro-notify-root";
   root.innerHTML = `
-    <button id="katro-notify-bell" type="button" aria-label="الإشعارات">♧<span id="katro-notify-count">0</span></button>
+    <button id="katro-notify-bell" type="button" aria-label="الإشعارات">🔔<span id="katro-notify-count">0</span></button>
     <div id="katro-notify-panel">
       <div class="katro-n-head"><span>الإشعارات</span><button id="katro-notify-readall" type="button">تعليم الكل كمقروء</button></div>
       <div id="katro-notify-list"><div class="katro-n-empty">جاري التحميل...</div></div>
