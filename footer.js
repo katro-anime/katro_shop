@@ -306,4 +306,9 @@
   `;
 
   document.body.appendChild(footer);
+
+  const notificationsScript = document.createElement("script");
+  notificationsScript.src = "/katro_shop/notifications.js";
+  notificationsScript.defer = true;
+  document.body.appendChild(notificationsScript);
 })();
